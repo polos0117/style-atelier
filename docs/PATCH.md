@@ -3,6 +3,11 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-11-29 · claude · 외형 문구 늘리기 core v9
+- core/v9/vocab.json — 사용자 「e넣고 2번만 먼저하자」 → 시험 H 12장 → 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」. 새 값(눈 fox · doe · sleepy · double_lid, 눈썹 straight_short · thick_arched · faint, 코 snub · pointed_tip, 입 m_lip · downturned · cat_mouth, 얼굴형 baby_face, 표식 sun_kissed · mole_cheek)과 새 칸 FACE_DESIGN cheeks · eye_spacing · eye_detail
+- core/README.md — v9 줄 · tests/core.cjs — v9 글 · 보조개 없음
+- sync — 일곱 공방 블록을 v9 로(공방 표에 열쇠가 있어야 들어간다 — 삼국지부터)
+
 ## 2026-11-29 · claude · 얼굴 낱말 core v8
 - core/v8/vocab.json — 사용자 2026-11-29 「얼굴이 다 비슷비슷한 느낌」 → 네 공방 시험 A~G(72장) → 「e로 할건데」 → 「e넣고 2번만 먼저하자」. 얼굴 낱말에서 「of natural size」 를 빼고 모양이 보이는 말로(눈 · 눈썹 · 코 · 입 · 얼굴형), 넓적해지는 말은 v7 그대로, 눈 크기 보통은 빈 글, 나이 줄의 soft contours 뺌. 열쇠는 그대로
 - core/README.md — v8 줄

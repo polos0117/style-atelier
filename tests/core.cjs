@@ -31,6 +31,11 @@ assert.equal(C.FACE_DESIGN.impression.fierce, 'a fierce, wild ferocity');
 assert.equal(Object.keys(C.FACE_DESIGN.impression).length, 31);
 assert.equal(C.FACE_DESIGN.impression.seductive, 'a seductive, smouldering allure — a slow, inviting gaze');
 assert(!/smirk|laugh|open[- ]mouth|teeth/.test(Object.values(C.FACE_DESIGN.impression).join(' ')), '인상 글에 웃음 · 비웃음 말 없음(입 다문 미소만)');
+/* v9 (2026-11-29 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」) — 새 값 · 새 칸 셋, 보조개 없음 */
+assert.equal(C.VOCAB_EN.eyes.sleepy, 'sleepy, half-lidded eyes'); assert.equal(C.VOCAB_EN.lips.cat_mouth, 'a cat-like mouth with upturned corners');
+assert.deepEqual(Object.keys(C.FACE_DESIGN.cheeks), ['high', 'full', 'lean']); assert.deepEqual(Object.keys(C.FACE_DESIGN.eye_spacing), ['close', 'wide']); assert.deepEqual(Object.keys(C.FACE_DESIGN.eye_detail), ['aegyo_sal', 'long_lashes', 'heavy_lids']);
+assert(['cheeks', 'eye_spacing', 'eye_detail'].every(k => C.FACE_DESIGN.param[k]), 'v9 새 칸 param');
+assert(!/dimple/.test(JSON.stringify(C)), 'v9 — 보조개 없음(사용자 「보조개는 없는게 낫겠어」)');
 for (const t of ['FACE_DESIGN', 'EXPRESSION_DETAIL', 'VOCAB_EN']) assert(C[t] && typeof C[t] === 'object' && Object.keys(C[t]).length, t);
 assert(!('head' in C.FACE_DESIGN), 'FACE_DESIGN.head 는 공방 몫');
 assert.equal(C.FACE_DESIGN.skin_tone.golden_tan, 'light warm-beige skin with a golden undertone');
