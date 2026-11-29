@@ -3,6 +3,11 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-11-29 · claude · 머리 설계 칸 core v10 — 가르마 · 머리 길이
+- core/v10/vocab.json — 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고 다른 공방도 같이 작업해줘」. FACE_DESIGN.parting · hair_length · param 둘
+- core/README.md — v10 줄 · tests/core.cjs — v10 칸
+- sync — 일곱 공방 블록을 v10 으로(공방 표에 열쇠가 있어야 들어간다)
+
 ## 2026-11-29 · claude · 일상컷 사건 — 풀이를 공용 모듈로
 - shared/lib/casual-tree-v2.js — 사용자 「다른 공방에도 적용해줘」(일상컷 사건). 포켓몬공방 lib/casual-plan.js 의 사건 풀이 · 조건 · 후보를 공용 모듈로 옮겼다: EVENT_FRAMES · eventRowOf(표 events 열쇠 · 틀 사건 「<틀>.<소품>」) · propFits · eventOk(frames · ofams · types · 장소 특징 · places · weather · times · 틀 소품) · eventCands(손으로 쓴 사건 + 틀마다 하나). 네 공방(pkm · element · sam · city)에 sync.
 
