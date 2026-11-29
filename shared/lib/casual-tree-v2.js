@@ -722,6 +722,48 @@
     return true;
   }
   function moments(t, scene) { return (t.v2.moments || []).filter(function (r) { return momentOk(t, scene, r); }).map(function (r) { return r.key; }); }
+  /* 사건(2026-11-29 사용자 「일상컷 구분을 엄청 많이 해놨는데도 겹치는 느낌이 많은 원인 … 특별한 상황에 대한 설정이 없는것 같아」 → 「5가지 다 넣어도 좋을 거 같은 아이디어네」 ·
+     「다른 공방에도 적용해줘」 — 포켓몬공방 lib/casual-plan.js 에서 옮겼다). 표 events · event_templates · event_prop_skip(공방마다 data/casual-tree-v2.json).
+     사건 열쇠는 표 events 의 key, 또는 틀 사건 「<틀>.<소품>」(event_templates × props — {prop} 한국어 이름 · {her} 「her <소품 — a · an · the 를 뗀 것>」 · {her_gift} 소품 영어 이름).
+     조건: frames(없으면 EVENT_FRAMES — 넓은 컷) · ofams(그 의상 계열 컷만) · types(sub.types — 캐릭터 무리: pkm 타입 · 원소 갈래 …) · 장소 특징 needs · needs_any · not_has · eras(auxOk) · places(@묶음 · #특징) · weather · times · 틀은 그 장소에 있는 소품만(rx · not_rx · event_prop_skip) */
+  var EVENT_FRAMES = ['environmental', 'full_body', 'three_quarter'];
+  function eventRowOf(t, key) {
+    var v2 = t && t.v2 ? t.v2 : t;
+    if (!v2 || !key) return null;
+    var r = by(v2.events || [], key);
+    if (r) return r;
+    var i = String(key).indexOf('.'); if (i < 0) return null;
+    var tp = by(v2.event_templates || [], key.slice(0, i)), pr = tp && by(v2.props || [], key.slice(i + 1));
+    if (!tp || !pr) return null;
+    var noun = String(pr.en || pr.key).replace(/^(a|an|the)\s+/i, ''), fillT = function (x) { return String(x).replace(/\{her\}/g, 'her ' + noun).replace(/\{her_gift\}/g, pr.en || noun).replace(/\{prop\}/g, pr.ko || noun); };
+    return Object.assign({}, tp, { key: key, template: tp.key, prop: pr.key, ko: fillT(tp.ko), en: fillT(tp.en), world: tp.world ? fillT(tp.world) : '' });
+  }
+  /* 틀에 끼울 수 있는 소품 — rx(그 꼴만) · not_rx(그 꼴은 빼고) · event_prop_skip(손에 쥐는 물건이 아닌 것 — 모든 틀) */
+  function propFits(t, tp, pr) {
+    var en = pr.en || '', sk = t.v2.event_prop_skip;
+    return !(sk && new RegExp(sk, 'i').test(en)) && (!tp.rx || new RegExp(tp.rx, 'i').test(en)) && !(tp.not_rx && new RegExp(tp.not_rx, 'i').test(en));
+  }
+  function eventOk(t, c, r, sub) {
+    if (!r || !c) return false;
+    if (r.types && !(sub && (sub.types || []).some(function (x) { return has(r.types, x); }))) return false;
+    if (!has(r.frames || EVENT_FRAMES, c.frame)) return false;
+    if (r.ofams && !has(r.ofams, c.ofam)) return false;
+    if (r.prop) { var pr = prop(t, r.prop); if (!pr || !propAt(t, pr, c.place, c.era) || !propFits(t, r, pr)) return false; }
+    if (!auxOk(t, c, Object.assign({}, r, { frames: null }))) return false;
+    if (r.places && !has(expand(t, r.places), c.place)) return false;
+    if (r.weather && !has(r.weather, c.weather || '')) return false;
+    if (r.times && !has(r.times, c.time || '')) return false;
+    return true;
+  }
+  /* 그 컷에 되는 사건 후보 — 손으로 쓴 사건 전부 + 틀마다 하나(그 장소에 있는 소품 가운데 rnd 로). 틀이 소품 수만큼 후보를 차지하지 않게 */
+  function eventCands(t, c, rnd, sub) {
+    var out = (t.v2.events || []).filter(function (r) { return eventOk(t, c, r, sub); });
+    (t.v2.event_templates || []).forEach(function (tp) {
+      var ps = (t.v2.props || []).filter(function (pr) { return propAt(t, pr, c.place, c.era) && propFits(t, tp, pr); });
+      for (var k = ps.length; k > 0; k--) { var j = Math.floor(rnd() * k), r = eventRowOf(t, tp.key + '.' + ps[j].key); if (r && eventOk(t, c, r, sub)) { out.push(r); return; } ps.splice(j, 1); }
+    });
+    return out;
+  }
   function aux(t, scene, kind) { return (t.v2[kind] || []).filter(function (r) { return auxOk(t, scene, r); }).map(function (r) { return r.key; }); }
   /* 계획기가 한 컷의 빛 · 날씨 · 머리 · 화면 자리를 고른다(표 ambience 의 조건, 2026-11-13 — 전엔 계획기가 이 칸들을 한 번도 안 채워 그림의 빛이 한 가지였다).
      opts.times · opts.hairs — 그 공방의 시간대 · 머리 열쇠 목록, opts.used — 같은 묶음이 벌써 쓴 값({ time: { morning: 1 } … }, 덜 쓴 쪽을 고른다). 돌려주는 칸만 장면에 얹는다 */
@@ -833,7 +875,7 @@
   /* 화면비 → [가로, 세로]. 모르는 값은 2:3 */
   function aspectSize(t, aspect) { var S = aspectSizes(t), s = S[aspect] || S['2:3'] || ASPECT_SIZES['2:3']; return [s[0], s[1]]; }
 
-  root.AtelierCasualTreeV2 = { aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, spreadStyles: spreadStyles, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText,
+  root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, spreadStyles: spreadStyles, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText,
     era: era, place: place, family: family, item: item, posture: posture, support: support, hand: hand, leg: leg, prop: prop, use: use, preset: preset,
     frame: frame, lens: lens, placeHas: placeHas, placeOk: placeOk, bannedV2: bannedV2, companionAt: companionAt, animalsAt: animalsAt, expand: expand, propAt: propAt, farBanned: farBanned, features: features, awkward: awkward,
     candidates: candidates, allPlaces: allPlaces, weatherAwkward: weatherAwkward, useFits: useFits, uses: uses, sceneFeatures: sceneFeatures, signatureHold: signatureHold, FEATURES: FEATURES, propSides: propSides, why: why, choices: choices, unlocked: unlocked, repair: repair, set: set,

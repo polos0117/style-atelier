@@ -3,6 +3,9 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-11-29 · claude · 일상컷 사건 — 풀이를 공용 모듈로
+- shared/lib/casual-tree-v2.js — 사용자 「다른 공방에도 적용해줘」(일상컷 사건). 포켓몬공방 lib/casual-plan.js 의 사건 풀이 · 조건 · 후보를 공용 모듈로 옮겼다: EVENT_FRAMES · eventRowOf(표 events 열쇠 · 틀 사건 「<틀>.<소품>」) · propFits · eventOk(frames · ofams · types · 장소 특징 · places · weather · times · 틀 소품) · eventCands(손으로 쓴 사건 + 틀마다 하나). 네 공방(pkm · element · sam · city)에 sync.
+
 ## 2026-11-29 · claude · 외형 문구 늘리기 core v9
 - core/v9/vocab.json — 사용자 「e넣고 2번만 먼저하자」 → 시험 H 12장 → 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」. 새 값(눈 fox · doe · sleepy · double_lid, 눈썹 straight_short · thick_arched · faint, 코 snub · pointed_tip, 입 m_lip · downturned · cat_mouth, 얼굴형 baby_face, 표식 sun_kissed · mole_cheek)과 새 칸 FACE_DESIGN cheeks · eye_spacing · eye_detail
 - core/README.md — v9 줄 · tests/core.cjs — v9 글 · 보조개 없음
