@@ -60,10 +60,11 @@
   /* 코스튬 필수 컷에 안 쓰는 프레이밍 — 버전1 표의 costume_required.not_frames(버전1 모듈 costumeNo) */
   function costumeNo(t, scene, frame) { var C = root.AtelierCasualTree; return !!(C && C.costumeNo && C.costumeNo(t.v1, scene, frame)); }
 
-  /* needs 는 다, needs_any 는 하나 이상 — 장소의 받침으로 */
+  /* needs 는 다, needs_any 는 하나 이상, not_has 는 하나도 없게 — 장소의 받침으로 */
   function placeOk(row, hs) {
     var n = row.needs || [], a = row.needs_any || [];
     for (var i = 0; i < n.length; i++) if (!has(hs, n[i])) return false;
+    if (row.not_has && row.not_has.some(function (x) { return has(hs, x); })) return false;   /* 있으면 안 되는 특징(2026-11-29 — 배 위 aboard 에선 물에 몸 담그기 · 물에 뜨기 없음) */
     return !a.length || a.some(function (x) { return has(hs, x); });
   }
   /* 장소 목록 — * 는 모든 장소, @묶음 은 그 묶음의 모든 장소, #특징 은 그 특징이 있는 모든 장소, !장소 · !#특징 · !@묶음 은 뺀다 */
