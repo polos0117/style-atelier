@@ -5,7 +5,7 @@ const LATEST = VERS[VERS.length - 1], C = JSON.parse(fs.readFileSync(path.join(R
 for (const v of VERS) assert.equal(JSON.parse(fs.readFileSync(path.join(ROOT, 'core', v, 'vocab.json'), 'utf8')).version, v, v + ' 폴더 판 이름');
 assert.equal(C.version, LATEST);
 /* v2 (2026-11-11 「넣어주고」) — 긴 얼굴 글. 눈 small · 인상 fierce 는 v1 글 그대로(「그대로 두고」) */
-assert.equal(C.VOCAB_EN.face_shape.long, 'gently long oval face');
+assert(C.VOCAB_EN.face_shape.long.startsWith('gently long oval face'), 'v2 긴 얼굴 글(v8 — 「with a slender jaw」 붙음)');
 /* v6 (2026-11-12 「공통으로 다 넣어주면 돼」) — 삼국지에서 만든 체형 두 열쇠 */
 assert.equal(C.VOCAB_EN.body.lean_toned, 'lean and toned — a slim, firm waist with softly defined vertical abs and lightly sculpted arms and shoulders, a full bust');
 assert.equal(C.VOCAB_EN.body.petite_voluptuous, 'petite and short in stature yet voluptuous — a very full, heavy bust, a narrow waist and generously rounded hips on a small, compact frame, with realistic thighs and legs');
@@ -16,12 +16,16 @@ assert(C.FRAME && ['s1', 's2', 's3', 's4', 's5', 'anatomy', 'avoid'].every(k => 
 assert.equal(C.FRAME.s1, '1. STYLE'); assert(C.FRAME.s3.includes('{costume}') && C.FRAME.s3.includes('{genre}') && C.FRAME.avoid.includes('{list}'), 'FRAME 자리 표');
 /* v3 (2026-11-11 「정리하는 김에 깔끔하게」) — 각진 얼굴 · 광대 · 웃는 입 글 */
 /* v7 (2026-11-20 「이건 지금 고치자」) — 얼굴 낱말에서 크기 말을 빼고 모양 · 방향만(각진 얼굴 · 웃는 입 · 눈 크기 글도) */
-assert.equal(C.VOCAB_EN.face_shape.square_soft, 'face with soft jaw angles that taper gently toward a rounded chin, not wide from the front');
+/* v8 (2026-11-29 「e넣고 2번만 먼저하자」) — 「of natural size」 를 빼고 모양이 보이는 말로, 넓적해지는 말(넓은 코 · 입 · 얼굴)은 v7 그대로, 눈 크기 보통은 빈 글, 나이 줄에 soft contours 없음 */
+assert.equal(C.VOCAB_EN.face_shape.square_soft, 'face with a defined, gently squared jawline and a firm chin, not wide from the front');
 assert.equal(C.VOCAB_EN.nose.broad_soft, 'a nose with a soft, rounded tip and natural width');
-assert.equal(C.VOCAB_EN.eyes.round_large, 'rounder almond eyes of natural size');
-assert.equal(C.VOCAB_EN.face_shape.angular, 'refined face with a clean, softly tapered outline');
-assert.equal(C.VOCAB_EN.lips.wide_smile, 'a mouth of natural width whose corners lift easily');
-assert.equal(C.FACE_DESIGN.eye_size.small, 'eyes on the smaller side of natural');
+assert.equal(C.VOCAB_EN.eyes.round_large, 'round, open eyes');
+assert.equal(C.VOCAB_EN.eyes.monolid_long, 'long monolid eyes with no visible eyelid crease');
+assert.equal(C.VOCAB_EN.face_shape.angular, 'angular face with defined cheekbones, a clean jaw angle and slight hollows under the cheekbones');
+assert.equal(C.VOCAB_EN.lips.wide_smile, 'a generous mouth whose corners lift easily');
+assert.equal(C.FACE_DESIGN.eye_size.small, 'smaller eyes');
+assert(!JSON.stringify(C.VOCAB_EN).includes('of natural size') && !Object.values(C.FACE_DESIGN.age).some(s => /contours/.test(s)), 'v8 — of natural size · soft contours 없음');
+assert(!/\bwide (nose|face)|broad nose/.test(JSON.stringify([C.VOCAB_EN.face_shape, C.VOCAB_EN.nose, C.VOCAB_EN.lips])), 'v8 — 넓적해지는 말 없음');
 assert.equal(C.FACE_DESIGN.impression.fierce, 'a fierce, wild ferocity');
 /* v7 더함(2026-11-23 「다 넣어주고 공방 다 적용해줘」) — 인상 열네 열쇠(섹시 · 도발 · 퇴폐 · 팜파탈 …), 있던 열일곱 글은 그대로 */
 assert.equal(Object.keys(C.FACE_DESIGN.impression).length, 31);
@@ -30,12 +34,12 @@ assert(!/smirk|laugh|open[- ]mouth|teeth/.test(Object.values(C.FACE_DESIGN.impre
 for (const t of ['FACE_DESIGN', 'EXPRESSION_DETAIL', 'VOCAB_EN']) assert(C[t] && typeof C[t] === 'object' && Object.keys(C[t]).length, t);
 assert(!('head' in C.FACE_DESIGN), 'FACE_DESIGN.head 는 공방 몫');
 assert.equal(C.FACE_DESIGN.skin_tone.golden_tan, 'light warm-beige skin with a golden undertone');
-assert.equal(C.FACE_DESIGN.eye_size.medium, 'eyes of natural size');
+assert.equal(C.FACE_DESIGN.eye_size.medium, '', 'v8 — 눈 크기 보통은 빈 글(조립부가 건너뛴다)');
 const strings = []; (function walk(o) { for (const v of Object.values(o)) typeof v === 'string' ? strings.push(v) : walk(v); })(C);
-assert(strings.every(s => s.trim() === s && s.length), '빈 글 · 앞뒤 빈칸 없음');
+assert(strings.every(s => s.trim() === s && (s.length || s === C.FACE_DESIGN.eye_size.medium)), '빈 글 · 앞뒤 빈칸 없음(눈 크기 보통만 빈 글)');
 assert(!strings.some(s => /realistically proportioned|golden tan skin/.test(s)) && !Object.values(C.FACE_DESIGN.age).some(s => /cheekbones/.test(s)), '오늘 뺀 말(사실형 눈 비율 · golden tan · 나이 줄의 광대)이 돌아오지 않았다');
 let n = 0;
-for (const r of ['sam-atelier', 'element-atelier', 'pkm-atelier', 'game-atelier', 'book-atelier', 'myth-atelier']) {
+for (const r of ['sam-atelier', 'element-atelier', 'city-atelier', 'pkm-atelier', 'game-atelier', 'book-atelier', 'myth-atelier']) {
   const d = path.join(ROOT, '..', r); if (!fs.existsSync(d)) continue;
   const x = cp.spawnSync('node', [path.join(ROOT, 'core/sync.cjs'), d, '--check'], { encoding: 'utf8' });
   assert.equal(x.status, 0, r + ' 블록이 원본과 다르다\n' + x.stdout); n++;
