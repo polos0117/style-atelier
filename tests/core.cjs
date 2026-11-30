@@ -39,6 +39,8 @@ assert(!/dimple/.test(JSON.stringify(C)), 'v9 — 보조개 없음(사용자 「
 /* v10 (2026-11-29 「둘 다 넣어주고」) — 가르마 · 머리 길이 */
 assert.deepEqual(Object.keys(C.FACE_DESIGN.parting), ['center', 'off_center', 'deep_side', 'none']); assert.deepEqual(Object.keys(C.FACE_DESIGN.hair_length), ['chin', 'shoulder', 'mid_back', 'waist']);
 assert(C.FACE_DESIGN.param.parting && C.FACE_DESIGN.param.hair_length, 'v10 param');
+/* v11 (2026-11-29 「응 추천대로해주고」) — 체형 여섯 · 헤어스타일 열둘 */
+assert.equal(Object.keys(C.VOCAB_EN.body).length, 24); assert(C.VOCAB_EN.hair.french_braid && C.VOCAB_EN.hair.side_shaved_braid && C.VOCAB_EN.body.wasp_waist, 'v11 열쇠');
 for (const t of ['FACE_DESIGN', 'EXPRESSION_DETAIL', 'VOCAB_EN']) assert(C[t] && typeof C[t] === 'object' && Object.keys(C[t]).length, t);
 assert(!('head' in C.FACE_DESIGN), 'FACE_DESIGN.head 는 공방 몫');
 assert.equal(C.FACE_DESIGN.skin_tone.golden_tan, 'light warm-beige skin with a golden undertone');
