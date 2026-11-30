@@ -678,12 +678,20 @@
     if (o.slot) { var busy = slotsBusy(t, scene); if (o.slot.some(function (x) { return has(busy, x); })) return false; }
     return true;
   }
-  /* 지시문 말 — 「styled with a soft glossy satin finish, sleeves pushed up to the elbows and a slim leather belt at the waist」. 없으면 '' */
+  /* 지시문 말 — 「styled with a soft glossy satin finish, sleeves pushed up to the elbows and a slim leather belt at the waist」. 없으면 ''.
+     line 이 붙은 축(무늬 pattern — line 'color')은 여기 안 싣는다 — 옷 색 줄에 엮는다(patternText) */
   function styleText(t, scene) {
     var S = (t.v2 && t.v2.outfit_style) || {}, st = (scene && scene.ostyle) || {}, out = [];
-    (S.order || []).forEach(function (ax) { var A = (S.axes || {})[ax], o = A && st[ax] ? by(A.options, st[ax]) : null; if (o) out.push(o.en); });
+    (S.order || []).forEach(function (ax) { var A = (S.axes || {})[ax], o = A && !A.line && st[ax] ? by(A.options, st[ax]) : null; if (o && o.en) out.push(o.en); });
     if (!out.length) return '';
     return 'styled with ' + (out.length > 1 ? out.slice(0, -1).join(', ') + ' and ' + out[out.length - 1] : out[0]);
+  }
+  /* 무늬(2026-11-29 사용자 「갈래나 의상, 색상등을 더 늘릴 수 있음 좋을것 같아」 → 「1~5 다 해줘」 4. 무늬) — 표 outfit_style.axes.pattern(line 'color').
+     옷 색 줄에 「in <색> with <무늬>」 로 엮는다 — 줄 수는 그대로. 민무늬(en 없음) · 무늬 없는 옷 · 색 묶음이 그 자체로 무늬(colorKey 'pattern')면 '' */
+  function patternText(t, scene, colorKey) {
+    var S = (t.v2 && t.v2.outfit_style) || {}, A = (S.axes || {}).pattern, k = scene && scene.ostyle && scene.ostyle.pattern;
+    if (!A || !k || colorKey === 'pattern') return '';
+    var o = by(A.options, k); return (o && o.en) || '';
   }
   /* 한 묶음 — 축마다 rate 몫으로 얹고, 묶음 + 앞 기록(old)에서 덜 쓴 것부터. 맞는 꾸밈(이미 있는 scene.ostyle)은 둔다 */
   function spreadStyles(t, scenes, rnd, old, opts) {
@@ -699,8 +707,14 @@
         var A = S.axes[ax], ok = styleOpts(t, sc, ax, opts), keys = ok.map(function (o) { return o.key; });
         if (prev[ax] && keys.indexOf(prev[ax]) >= 0) { st[ax] = prev[ax]; used[ax][st[ax]] = (used[ax][st[ax]] || 0) + 1; return; }
         if (!keys.length || rnd() >= (A.rate == null ? 0.5 : A.rate)) return;
-        var cnt = function (k) { return used[ax][k] || 0; }, min = Math.min.apply(null, keys.map(cnt)), pool = keys.filter(function (k) { return cnt(k) === min; });
-        st[ax] = pool[Math.floor(rnd() * pool.length)]; used[ax][st[ax]] = (used[ax][st[ax]] || 0) + 1;
+        /* weight(2026-11-29 무늬 — 민무늬가 자주 나오게): 무게가 있는 축은 쓴 횟수 ÷ 무게가 가장 작은 것에서 1 안쪽인 값들 가운데 무게 비례로 뽑는다
+           (새 묶음 — 다 0 — 에서도 민무늬가 무게만큼 자주, 무늬는 한 번 쓰면 다른 무늬가 먼저). 무게가 없는 축은 전과 같다(가장 덜 쓴 것 가운데 고르게) */
+        var wt = function (k) { var o = by(A.options, k); return (o && o.weight > 0) ? o.weight : 1; };
+        var weighted = (A.options || []).some(function (o) { return o.weight > 0; });
+        var cnt = function (k) { return (used[ax][k] || 0) / wt(k); }, min = Math.min.apply(null, keys.map(cnt)), pool = keys.filter(function (k) { return weighted ? cnt(k) < min + 1 : cnt(k) === min; });
+        if (weighted) { var tot = pool.reduce(function (s, k) { return s + wt(k); }, 0), x = rnd() * tot, i = 0; for (; i < pool.length - 1; i++) { x -= wt(pool[i]); if (x < 0) break; } st[ax] = pool[i]; }
+        else st[ax] = pool[Math.floor(rnd() * pool.length)];
+        used[ax][st[ax]] = (used[ax][st[ax]] || 0) + 1;
       });
       if (Object.keys(st).length) sc.ostyle = st; else delete sc.ostyle;
     });
@@ -743,11 +757,19 @@
     var en = pr.en || '', sk = t.v2.event_prop_skip;
     return !(sk && new RegExp(sk, 'i').test(en)) && (!tp.rx || new RegExp(tp.rx, 'i').test(en)) && !(tp.not_rx && new RegExp(tp.not_rx, 'i').test(en));
   }
+  /* 옷 특징 조건(2026-11-29 사용자 「일상컷 쪽에는 어떤걸 더 추가하는게 좋을까?」 → 「1~5 다 해줘」 1. 사건 다듬기) — outfit(그 특징이 다 있어야: 돌 틈에 낀 굽 = heels) ·
+     not_outfit(그 특징이 하나도 없어야: 전력 질주 · 다이빙 · 정상 오르기에 하이힐 · 웨딩 X). 특징은 sceneFeatures(옷 계열 기본 + 옷마다 더하기 · 빼기) */
+  function eventOutfitOk(t, c, r) {
+    if (!r.outfit && !r.not_outfit) return true;
+    var fs = sceneFeatures(t, c), need = [].concat(r.outfit || []);
+    return need.every(function (x) { return has(fs, x); }) && !(r.not_outfit || []).some(function (x) { return has(fs, x); });
+  }
   function eventOk(t, c, r, sub) {
     if (!r || !c) return false;
     if (r.types && !(sub && (sub.types || []).some(function (x) { return has(r.types, x); }))) return false;
     if (!has(r.frames || EVENT_FRAMES, c.frame)) return false;
     if (r.ofams && !has(r.ofams, c.ofam)) return false;
+    if (!eventOutfitOk(t, c, r)) return false;
     if (r.prop) { var pr = prop(t, r.prop); if (!pr || !propAt(t, pr, c.place, c.era) || !propFits(t, r, pr)) return false; }
     if (!auxOk(t, c, Object.assign({}, r, { frames: null }))) return false;
     if (r.places && !has(expand(t, r.places), c.place)) return false;
@@ -875,7 +897,7 @@
   /* 화면비 → [가로, 세로]. 모르는 값은 2:3 */
   function aspectSize(t, aspect) { var S = aspectSizes(t), s = S[aspect] || S['2:3'] || ASPECT_SIZES['2:3']; return [s[0], s[1]]; }
 
-  root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, spreadStyles: spreadStyles, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText,
+  root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText,
     era: era, place: place, family: family, item: item, posture: posture, support: support, hand: hand, leg: leg, prop: prop, use: use, preset: preset,
     frame: frame, lens: lens, placeHas: placeHas, placeOk: placeOk, bannedV2: bannedV2, companionAt: companionAt, animalsAt: animalsAt, expand: expand, propAt: propAt, farBanned: farBanned, features: features, awkward: awkward,
     candidates: candidates, allPlaces: allPlaces, weatherAwkward: weatherAwkward, useFits: useFits, uses: uses, sceneFeatures: sceneFeatures, signatureHold: signatureHold, FEATURES: FEATURES, propSides: propSides, why: why, choices: choices, unlocked: unlocked, repair: repair, set: set,
