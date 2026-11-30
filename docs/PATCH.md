@@ -3,6 +3,10 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-11-30 · claude · core v12 — 길고 가는 눈은 뜬 눈으로
+- 사용자 「이거봐봐 완전 못생겼잖아」(GPT 세션 베이징 사이버펑크 · 제갈량 메카 1안 — 긴 홑꺼풀 눈이 실눈 · 눈 감은 웃음으로) → 「응 고쳐서 다시 그리는데 gpt 세션에서도 그려봐야겠어」
+- core/v12/vocab.json(새) · core/README.md · tests/core.cjs — 눈 monolid_long · fox · phoenix 에 「fully open with the (whole) iris visible, not squinting」, EXPRESSION_DETAIL.half_smile 「eyes open」, FACE_DESIGN.impression.decadent 「heavy-lidded eyes」 → 「a cool, unhurried gaze with eyes fully open」. 일곱 공방 sync
+
 ## 2026-11-30 · claude · 일상컷 확장 — 사건 다듬기 · 사건 · 갈래 · 색 · 무늬 · 옷 결
 - shared/lib/casual-tree-v2.js — 사용자 「일상컷 쪽에는 어떤걸 더 추가하는게 좋을까? … 사건을 추가했더니 좀 더 재밌는 장면들이 많이 나오던데, 이걸 다듬고 더 추가하는것도 좋을거 같아. 그리고 갈래나 의상, 색상등을 더 늘릴 수 있음 좋을것 같아.」 → 「1~5 다 해줘.」(2026-11-29). 사건 옷 특징 조건 `outfit` · `not_outfit`(eventOutfitOk — eventOk 가 본다), 무늬 축(`line` 이 붙은 축은 styleText 에서 빼고 patternText 로 옷 색 줄에), spreadStyles 의 값 무게 `weight`(쓴 횟수 ÷ 무게). 표에 그 칸이 없으면 전과 같다.
 - sync — 도시 · 삼국지 · 원소 · 포켓몬 네 공방 사본(공방마다 표 · 조립부 · 검사는 그 공방 커밋). shared/README.md — 「일상컷 확장」 한 줄.

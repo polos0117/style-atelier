@@ -20,7 +20,7 @@ assert.equal(C.FRAME.s1, '1. STYLE'); assert(C.FRAME.s3.includes('{costume}') &&
 assert.equal(C.VOCAB_EN.face_shape.square_soft, 'face with a defined, gently squared jawline and a firm chin, not wide from the front');
 assert.equal(C.VOCAB_EN.nose.broad_soft, 'a nose with a soft, rounded tip and natural width');
 assert.equal(C.VOCAB_EN.eyes.round_large, 'round, open eyes');
-assert.equal(C.VOCAB_EN.eyes.monolid_long, 'long monolid eyes with no visible eyelid crease');
+assert.equal(C.VOCAB_EN.eyes.monolid_long, 'long monolid eyes with no visible eyelid crease, fully open with the whole iris visible, not squinting');   /* v12 — 뜬 눈 */
 assert.equal(C.VOCAB_EN.face_shape.angular, 'angular face with defined cheekbones, a clean jaw angle and slight hollows under the cheekbones');
 assert.equal(C.VOCAB_EN.lips.wide_smile, 'a generous mouth whose corners lift easily');
 assert.equal(C.FACE_DESIGN.eye_size.small, 'smaller eyes');
@@ -41,6 +41,9 @@ assert.deepEqual(Object.keys(C.FACE_DESIGN.parting), ['center', 'off_center', 'd
 assert(C.FACE_DESIGN.param.parting && C.FACE_DESIGN.param.hair_length, 'v10 param');
 /* v11 (2026-11-29 「응 추천대로해주고」) — 체형 여섯 · 헤어스타일 열둘 */
 assert.equal(Object.keys(C.VOCAB_EN.body).length, 24); assert(C.VOCAB_EN.hair.french_braid && C.VOCAB_EN.hair.side_shaved_braid && C.VOCAB_EN.body.wasp_waist, 'v11 열쇠');
+/* v12 (2026-11-30 「응 고쳐서 다시 그리는데」) — 길고 가는 눈 낱말은 뜬 눈으로 */
+for (const k of ['monolid_long', 'fox', 'phoenix']) assert(/fully open/.test(C.VOCAB_EN.eyes[k]) && /not squinting/.test(C.VOCAB_EN.eyes[k]), 'v12 ' + k);
+assert(/eyes open/.test(C.EXPRESSION_DETAIL.half_smile) && !/heavy-lidded/.test(C.FACE_DESIGN.impression.decadent), 'v12 half_smile · decadent');
 for (const t of ['FACE_DESIGN', 'EXPRESSION_DETAIL', 'VOCAB_EN']) assert(C[t] && typeof C[t] === 'object' && Object.keys(C[t]).length, t);
 assert(!('head' in C.FACE_DESIGN), 'FACE_DESIGN.head 는 공방 몫');
 assert.equal(C.FACE_DESIGN.skin_tone.golden_tan, 'light warm-beige skin with a golden undertone');
