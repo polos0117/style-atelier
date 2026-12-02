@@ -44,6 +44,9 @@ assert.equal(Object.keys(C.VOCAB_EN.body).length, 24); assert(C.VOCAB_EN.hair.fr
 /* v12 (2026-11-30 「응 고쳐서 다시 그리는데」) — 길고 가는 눈 낱말은 뜬 눈으로 */
 for (const k of ['monolid_long', 'fox', 'phoenix']) assert(/fully open/.test(C.VOCAB_EN.eyes[k]) && /not squinting/.test(C.VOCAB_EN.eyes[k]), 'v12 ' + k);
 assert(/eyes open/.test(C.EXPRESSION_DETAIL.half_smile) && !/heavy-lidded/.test(C.FACE_DESIGN.impression.decadent), 'v12 half_smile · decadent');
+/* v13 (2026-12-02 「눈 색 작업해줘」) — 평범한 갈색 눈, 노랗게 그리지 않게 */
+for (const k of ['dark_brown', 'chestnut_brown', 'soft_brown']) assert(/not amber or gold/.test(C.VOCAB_EN.eye_color[k]), 'v13 ' + k);
+assert(C.VOCAB_EN.eye_color.black_brown && C.VOCAB_EN.eye_color.grey_brown && /not yellow/.test(C.VOCAB_EN.eye_color.hazel), 'v13 갈색 · 헤이즐');
 for (const t of ['FACE_DESIGN', 'EXPRESSION_DETAIL', 'VOCAB_EN']) assert(C[t] && typeof C[t] === 'object' && Object.keys(C[t]).length, t);
 assert(!('head' in C.FACE_DESIGN), 'FACE_DESIGN.head 는 공방 몫');
 assert.equal(C.FACE_DESIGN.skin_tone.golden_tan, 'light warm-beige skin with a golden undertone');

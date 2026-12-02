@@ -3,6 +3,10 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-02 · claude · core v13 — 갈색 눈
+- 사용자 「4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 대전 먼저 올리고 눈 색 작업해줘」
+- core/v13/vocab.json(새) · core/README.md · tests/core.cjs — 눈 색 dark_brown 글 고침 · chestnut_brown · black_brown · soft_brown · grey_brown 새 열쇠(「not amber or gold」), hazel 「green-brown, not yellow」. 일곱 공방 sync
+
 ## 2026-11-30 · claude · core v12 — 길고 가는 눈은 뜬 눈으로
 - 사용자 「이거봐봐 완전 못생겼잖아」(GPT 세션 베이징 사이버펑크 · 제갈량 메카 1안 — 긴 홑꺼풀 눈이 실눈 · 눈 감은 웃음으로) → 「응 고쳐서 다시 그리는데 gpt 세션에서도 그려봐야겠어」
 - core/v12/vocab.json(새) · core/README.md · tests/core.cjs — 눈 monolid_long · fox · phoenix 에 「fully open with the (whole) iris visible, not squinting」, EXPRESSION_DETAIL.half_smile 「eyes open」, FACE_DESIGN.impression.decadent 「heavy-lidded eyes」 → 「a cool, unhurried gaze with eyes fully open」. 일곱 공방 sync
