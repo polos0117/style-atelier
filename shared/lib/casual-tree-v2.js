@@ -43,6 +43,16 @@
   function support(t, k) { return by(t.v2.supports, k); }
   function hand(t, k) { return by(t.v2.hands, k); }
   function leg(t, k) { return by(t.v2.legs, k); }
+  /* 다리 줄 글(2026-12-03 사용자 「몸은 뒤를 보고 누웠는데 … 다리도 이상하네」 → 「아 정확히는 다리가 이상한거네」 — 삼국 유선 일상7, 옆으로 누운 몸에 「one knee drawn up, the other leg resting flat」 만 있어
+     한쪽 무릎은 세우고 다른 다리는 몸 뒤로 접혀 한 몸으로 안 읽혔다). 누운 자세는 다리 칸의 by_posture(그 자세에서의 글 — 어느 쪽으로 눕고 어느 다리가 위인지)를,
+     다리 칸이 비었는데 다리가 보이는 컷이면 자세의 legs_en 을, 몸 방향(가까운 쪽 front · front_3q / 먼 쪽 far)마다 자세의 legs_turn 을 붙인다 */
+  function legText(t, scene) {
+    var lg = leg(t, scene.legs), po = posture(t, scene.posture), f = frame(t, scene.frame), bd = by(t.v2.body, scene.body);
+    if (!f || !f.legs) return '';
+    var text = lg ? ((lg.by_posture || {})[scene.posture] || lg.en) : (po && po.legs_en) || '';
+    var turn = text && po && po.legs_turn && bd ? (bd.far ? po.legs_turn.far : bd.profile_face ? '' : po.legs_turn.near) : '';
+    return text ? text + (turn ? ', ' + turn : '') : '';
+  }
   function prop(t, k) { return by(t.v2.props, k); }
   function use(t, k) { return by(t.v2.prop_uses, k); }
   function preset(t, k) { return by(t.v2.presets, k); }
@@ -232,13 +242,17 @@
         r = by(t.v2.body, value);
         if (!r) return { code: 'unknown' };
         if (has(bannedV2(t, 'body'), value)) return { code: 'banned' };
+        /* 등을 대고 눕는 자세(기대 눕기 · 공기매트 · 물 위)는 뒤쪽 몸이 안 된다 — 등을 보이려면 몸을 뒤집어야 한다(2026-12-03, 자세 not_bodies) */
+        if (po && has(po.not_bodies, value)) return { code: 'posture' };
         return r.far && farBanned(t, scene.frame) ? { code: 'far' } : null;
       }
       case 'head': {
         r = by(t.v2.head, value);
         if (!r) return { code: 'unknown' };
         /* 옆모습 몸에서 고개를 옆으로 돌리면 카메라 쪽 — 몸까지 돌았다(MGS 일상4) */
-        return has(r.not_bodies, scene.body) ? { code: 'body' } : null;
+        if (has(r.not_bodies, scene.body)) return { code: 'body' };
+        /* 누운 몸이 등을 다 보이면(back) 어깨 너머 돌아보기는 고개가 반 바퀴 넘게 꺾인다 — 뒤 3/4 에서만(2026-12-03, 자세 lookback_not_bodies) */
+        return r.look_back && po && has(po.lookback_not_bodies, scene.body) ? { code: 'posture' } : null;
       }
       case 'camera': {
         r = by(t.v2.camera, value);
@@ -764,12 +778,22 @@
     var fs = sceneFeatures(t, c), need = [].concat(r.outfit || []);
     return need.every(function (x) { return has(fs, x); }) && !(r.not_outfit || []).some(function (x) { return has(fs, x); });
   }
+  /* 아이가 곁에 나오는 사건 컷의 옷(2026-12-03 — 놀이터 일상컷 배경에 아이들 · 비치는 레오타드로 누운 여자가 같이 나왔다): 드러내는 옷 계열(표 kids_place.event_not_ofams —
+     란제리 · 수영복 · 목욕 · 역할극 · 코스튬 · 코스프레 …) · 드러내는 옷 특징(event_not_features — 목선 · 핀업 · 수영복 · 속옷) · 상황 노출이 아닌 컷만. 한복 · 오피스 같은 덮인 옷은 된다 */
+  function kidsOutfitOk(t, c) {
+    var K = t.v2.kids_place || {}, fs = sceneFeatures(t, c);
+    if (has(K.event_not_ofams, c.ofam)) return false;
+    var it = item(t, c.ofam, c.item), en = c.outfit || (it && it.en) || '';   /* 옷 글에 드러내는 말(event_not_words — 크롭 · 비침 · 미니 · 홀터 …)이 있어도 안 된다 */
+    if (K.event_not_words && new RegExp(K.event_not_words, 'i').test(en)) return false;
+    return !c.situ && !(K.event_not_features || []).some(function (x) { return has(fs, x); });
+  }
   function eventOk(t, c, r, sub) {
     if (!r || !c) return false;
     if (r.types && !(sub && (sub.types || []).some(function (x) { return has(r.types, x); }))) return false;
     if (!has(r.frames || EVENT_FRAMES, c.frame)) return false;
     if (r.ofams && !has(r.ofams, c.ofam)) return false;
     if (!eventOutfitOk(t, c, r)) return false;
+    if (r.kids && !kidsOutfitOk(t, c)) return false;   /* 아이가 나오는 사건(kids, 2026-12-03) — 놀이터(k_kids)와 같은 덮인 옷만 */
     if (r.prop) { var pr = prop(t, r.prop); if (!pr || !propAt(t, pr, c.place, c.era) || !propFits(t, r, pr)) return false; }
     if (!auxOk(t, c, Object.assign({}, r, { frames: null }))) return false;
     if (r.places && !has(expand(t, r.places), c.place)) return false;
@@ -898,7 +922,7 @@
   function aspectSize(t, aspect) { var S = aspectSizes(t), s = S[aspect] || S['2:3'] || ASPECT_SIZES['2:3']; return [s[0], s[1]]; }
 
   root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText,
-    era: era, place: place, family: family, item: item, posture: posture, support: support, hand: hand, leg: leg, prop: prop, use: use, preset: preset,
+    era: era, place: place, family: family, item: item, posture: posture, support: support, hand: hand, leg: leg, legText: legText, kidsOutfitOk: kidsOutfitOk, prop: prop, use: use, preset: preset,
     frame: frame, lens: lens, placeHas: placeHas, placeOk: placeOk, bannedV2: bannedV2, companionAt: companionAt, animalsAt: animalsAt, expand: expand, propAt: propAt, farBanned: farBanned, features: features, awkward: awkward,
     candidates: candidates, allPlaces: allPlaces, weatherAwkward: weatherAwkward, useFits: useFits, uses: uses, sceneFeatures: sceneFeatures, signatureHold: signatureHold, FEATURES: FEATURES, propSides: propSides, why: why, choices: choices, unlocked: unlocked, repair: repair, set: set,
     applyPreset: applyPreset, presetOk: presetOk, presets: presets, random: random, isV1: isV1, fromV1: fromV1 };
