@@ -5,7 +5,7 @@
   { "src": "lib/casual-tree-v2.js", "dest": "lib/casual-tree-v2.js", "ateliers": ["city-atelier", "sam-atelier", "element-atelier", "pkm-atelier", "bestiary-atelier"] },
   { "src": "lib/fill-view.js", "dest": "lib/fill-view.js", "ateliers": ["city-atelier", "sam-atelier", "element-atelier", "pkm-atelier"] },
   { "src": "lib/fill-core.js", "dest": "lib/fill-core.js", "ateliers": ["city-atelier", "sam-atelier", "element-atelier", "pkm-atelier", "polos0117.github.io"], "dests": { "polos0117.github.io": "fill-core.js" } },
-  { "src": "lib/favorites.js", "dest": "lib/favorites.js", "ateliers": ["atelier", "city-atelier", "sam-atelier", "element-atelier", "pkm-atelier", "game-atelier", "book-atelier", "myth-atelier", "polos0117.github.io"], "dests": { "polos0117.github.io": "favorites.js" } },
+  { "src": "lib/favorites.js", "dest": "lib/favorites.js", "ateliers": ["atelier", "city-atelier", "sam-atelier", "element-atelier", "pkm-atelier", "game-atelier", "book-atelier", "myth-atelier", "bestiary-atelier", "polos0117.github.io"], "dests": { "polos0117.github.io": "favorites.js" } },
   { "src": "lib/splash.js", "dest": "lib/splash.js", "ateliers": ["city-atelier", "element-atelier"] },
   { "src": "lib/splash.css", "dest": "lib/splash.css", "ateliers": ["city-atelier", "element-atelier"] }
  ]

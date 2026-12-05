@@ -3,6 +3,9 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-05 · claude · 공용 즐겨찾기 — 신수 공방도 받는다
+- shared/manifest.json — lib/favorites.js 받는 곳에 bestiary-atelier(신수 도감 크게 보기의 즐겨찾기, 사용자 「응 옮겨서 만들어줘」)
+
 ## 2026-12-05 · claude · 공용 일상컷 모듈을 신수 공방도 받는다
 - shared/manifest.json — casual-tree.js · casual-tree-v2.js 받는 곳에 bestiary-atelier 를 더했다(신수 공방 일상컷 계획 — 사용자 2026-12-05 결정). 사본은 바이트 그대로, node tests/shared.cjs 통과
 
