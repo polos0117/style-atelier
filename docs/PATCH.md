@@ -3,6 +3,10 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-06 · claude · core v14 — 나이 nineteen(열아홉 성인)
+- 사용자 「성인 나이 지시에 nineteen years old adult 도 만들어줘」
+- core/v14/vocab.json(새) · core/README.md — FACE_DESIGN.age 에 nineteen 「AGE: nineteen years old adult — a fresh, youthful adult face; no facial lines.」. 일곱 공방 sync(prompt-spec.js?v=core14)
+
 ## 2026-12-05 · claude · 공용 즐겨찾기 — 신수 공방도 받는다
 - shared/manifest.json — lib/favorites.js 받는 곳에 bestiary-atelier(신수 도감 크게 보기의 즐겨찾기, 사용자 「응 옮겨서 만들어줘」)
 
