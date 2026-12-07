@@ -1,95 +1,3 @@
-/* BEGIN generated outfit-variations runtime */
-/* Versioned garment finishing. The source description and functional features are
-   immutable; legacy axis maps are deliberately not migrated on load. */
-(function (root) {
-  'use strict';
-  var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
-  function identity(s) {
-    var c = s.cosplay || {};
-    return [s.ofam || '', s.item || '', c.source || '', c.game || '', c.character || '', c.cut || ''].join('|');
-  }
-  function base(t, s) {
-    var f = (t.v1.outfits || []).find(function (f) { return f.key === s.ofam; });
-    var it = f && (f.items || []).find(function (it) { return it.key === s.item; });
-    if (!it) return null;
-    var co = s.cosplay && s.cosplay.outfit;
-    return { row: it, en: co && co.key === s.item ? co.en : it.en, identity: identity(s) };
-  }
-  function garmentFeatures(t, s) {
-    var co = s.cosplay && s.cosplay.outfit;
-    if (co && co.key === s.item && Array.isArray(co.features)) return co.features.filter(function (f) { return typeof f === 'string' && f !== 'glasses'; });
-    var table = t.v2.outfit_features || {}, fs = ((table.defaults || {})[s.ofam] || []).slice();
-    ((table.add || {})[s.item] || []).forEach(function (f) { if (fs.indexOf(f) < 0) fs.push(f); });
-    return fs.filter(function (f) { return f !== 'glasses' && ((table.remove || {})[s.item] || []).indexOf(f) < 0; });
-  }
-  function custom(s) { return !!(s.sfree || s.ofree || s.xfree || String(s.outfit || '').trim()); }
-  function saved(s) {
-    var st = s && s.ostyle;
-    return st && st.version === 2 && st.base && st.base.identity === identity(s) && !custom(s) && Array.isArray(st.options) && st.options.every(function (o) { return o && typeof o.en === 'string'; }) && typeof st.prefix === 'string' && typeof st.preserve === 'string' ? st : null;
-  }
-  function eligible(t, s) {
-    var p = t.v2.outfit_variations, b = base(t, s);
-    if (!p || !b || custom(s) || b.row.legacy) return null;
-    if (s.ofam === 'game_cosplay' && (!s.cosplay || !s.cosplay.outfit || s.cosplay.outfit.key !== s.item || s.cosplay.cut === 'faithful')) return null;
-    var profile = p.profiles[s.ofam + '/' + s.item];
-    return profile && !profile.skip ? { policy: p, profile: profile, base: b } : null;
-  }
-  function options(t, s, axis, opts, selected) {
-    var e = eligible(t, s); if (!e) return [];
-    var tags = e.profile.tags, picked = selected || [];
-    return e.policy.options.filter(function (o) {
-      if (axis && o.axis !== axis) return false;
-      if (o.identity === false && e.profile.identity) return false;
-      if ((o.needs || []).some(function (k) { return tags.indexOf(k) < 0; })) return false;
-      if ((o.blocks || []).some(function (k) { return tags.indexOf(k) >= 0; })) return false;
-      if (picked.some(function (p) { return p.axis === o.axis || p.group === o.group || (p.excludes || []).indexOf(o.key) >= 0 || (o.excludes || []).indexOf(p.key) >= 0; })) return false;
-      return !opts || !opts.ok || opts.ok(o.en, s);
-    });
-  }
-  function spread(t, scenes, rnd, old, opts) {
-    rnd = rnd || Math.random; var used = {};
-    (old || []).forEach(function (s) { var st = saved(s); if (st) st.options.forEach(function (o) { used[o.key] = (used[o.key] || 0) + 1; }); });
-    (scenes || []).forEach(function (s) {
-      if (!s) return;
-      // Old records keep their exact axis map. New snapshots also never reroll on load.
-      if (s.ostyle && s.ostyle.version !== 2) return;
-      var st = saved(s);
-      if (st) { st.options.forEach(function (o) { used[o.key] = (used[o.key] || 0) + 1; }); return; }
-      delete s.ostyle;
-      var e = eligible(t, s); if (!e) return;
-      var chosen = [];
-      for (var i = 0; i < (e.profile.identity ? e.policy.max_identity_options : e.policy.max_options); i++) {
-        if (rnd() >= e.policy.rate) break;
-        var pool = options(t, s, null, opts, chosen); if (!pool.length) break;
-        var min = Math.min.apply(null, pool.map(function (o) { return used[o.key] || 0; }));
-        pool = pool.filter(function (o) { return (used[o.key] || 0) === min; });
-        var o = pool[Math.min(pool.length - 1, Math.floor(rnd() * pool.length))];
-        chosen.push(clone(o)); used[o.key] = (used[o.key] || 0) + 1;
-      }
-      if (chosen.length) s.ostyle = { version: 2, base: { identity: e.base.identity, en: e.base.en, features: garmentFeatures(t, s) }, options: chosen,
-        prefix: e.policy.prefix, preserve: e.policy.preserve };
-    });
-    return scenes;
-  }
-  function text(s) {
-    var st = saved(s); if (!st || !st.options.length) return '';
-    return st.prefix + st.options.map(function (o) { return o.en; }).join('; ') + '. ' + st.preserve;
-  }
-  function features(s, original) {
-    // Finishes do not create straps, pockets, collars or legwear. Never infer
-    // pose features from decorative words such as "stitching" or "lace".
-    var st = saved(s);
-    if (!st || !Array.isArray(st.base.features)) return original.slice();
-    return st.base.features.slice().concat(original.indexOf('glasses') >= 0 ? ['glasses'] : []);
-  }
-  function row(s, current) {
-    var st = saved(s);
-    return st && current && typeof st.base.en === 'string' ? Object.assign({}, current, { en: st.base.en }) : current;
-  }
-  function clean(s) { if (s.ostyle && s.ostyle.version === 2 && !saved(s)) delete s.ostyle; return s; }
-  root.AtelierOutfitVariations = { row: row, identity: identity, saved: saved, options: options, spread: spread, text: text, features: features, clean: clean };
-})(typeof window !== 'undefined' ? window : globalThis);
-/* END generated outfit-variations runtime */
 /* 일상컷 트리 버전2 — data/casual-tree-v2.json 을 읽어 칸마다 고를 수 있는 것을 거른다(2026-10-30, docs/CASUAL_TREE_V2.md).
    시대 → 장소 → 의상 계열 → 옷 → 몸 자세 → 받침 → 프레이밍 → 몸 방향 · 머리 방향 · 카메라 높이 → 오른손 → 왼손 → 소품 동작 → 다리 → 시선.
    시대 · 장소 · 의상 · 옷은 버전1 표(data/casual-tree.json)를 그대로 읽는다 — 하는 일과 장소의 받는 의상은 쓰지 않는다(의상은 시대만 거르고, 어색한 조합은 ⚠ 표시).
@@ -131,7 +39,6 @@
   function place(t, k) { return memo(t, 'place', k, function () { return by(allPlaces(t), k); }); }
   function family(t, k) { return by(t.v1.outfits, k); }
   function item(t, fam, k) { var f = family(t, fam); return f ? by(f.items, k) : null; }
-  function sceneItem(t, scene) { return root.AtelierOutfitVariations.row(scene, item(t, scene.ofam, scene.item)); }
   function posture(t, k) { return by(t.v2.postures, k); }
   function support(t, k) { return by(t.v2.supports, k); }
   function hand(t, k) { return by(t.v2.hands, k); }
@@ -208,9 +115,6 @@
   /* glasses — 옷이 아니라 장면의 「안경」 표시(ofeat). 안경을 쓴 장면에서만 「안경 고쳐 쓰기」 */
   var FEATURES = ['pocket', 'strap', 'collar', 'glasses', 'cleavage', 'sportswear', 'swimsuit', 'underlayer', 'allure', 'undies', 'heels', 'legwear'];   /* allure · undies · heels · legwear(2026-11-27 사용자 「도발적이고 뇌쇄적인 포즈나 의상」 — 핀업 자세 · 속옷 위로 윗옷 입고 벗기 · 하이힐 · 스타킹) */   /* cleavage · sportswear · swimsuit · underlayer(2026-11-25) — 가슴 사이 물건 · 요가 · 조깅 · 헤엄 · 공기매트 · 무기 · 갑옷 손질(삼국지) */
   function sceneFeatures(t, scene) {
-    return root.AtelierOutfitVariations.features(scene, baseSceneFeatures(t, scene));
-  }
-  function baseSceneFeatures(t, scene) {
     if (String(scene.outfit || '').trim()) return (scene.ofeat || []).filter(function (x) { return has(FEATURES, x); });
     var chosen = scene.cosplay && scene.cosplay.outfit;
     if (chosen && chosen.key === scene.item && Array.isArray(chosen.features)) return chosen.features.filter(function (x) { return typeof x === 'string'; }).concat(has(scene.ofeat, 'glasses') ? ['glasses'] : []);
@@ -503,7 +407,7 @@
     });
     /* 옷은 프레이밍보다 먼저 고르지만, 가까운 컷이 허리 아래 옷을 거른다 */
     if (next.item && !unlocked(next, 'item') && why(t, next, 'item', next.item, game)) next.item = '';
-    return root.AtelierOutfitVariations.clean(next);
+    return next;
   }
   /* 칸 하나를 바꾼다 — 두 손 자세는 다른 손도 같은 값, 두 손 자세를 풀면 다른 손은 다시 고른다.
      두 손 소품 동작에서 한 손을 풀면 남은 손은 소품을 든 채 한 손 동작으로 바뀐다. 손 · 소품을 바꾸면 추천의 소품 꼴은 푼다 */
@@ -514,7 +418,6 @@
     }
     var next = Object.assign({}, scene), h;
     next[key] = value;
-    if (['ofam', 'item', 'outfit'].indexOf(key) >= 0 && value !== scene[key]) delete next.ostyle;
     if (key === 'right' || key === 'left') {
       var o = other(key), was = hand(t, scene[key]);
       h = hand(t, value);
@@ -563,8 +466,6 @@
     ['era', 'place', 'ofam', 'item', 'use', 'preset', 'kind'].concat(BODY).forEach(function (k) { if (!has(locks, k)) next[k] = ''; });
     next = repair(t, next, game, pickR);
     if (!has(locks, 'item')) { var its = choices(t, next, 'item', game); next.item = its.length ? pickR(its) : ''; }
-    if (!has(locks, 'item')) delete next.ostyle;
-    if (opts.styles !== false) spreadStyles(t, [next], rnd, [], opts);
     var free = BODY.filter(function (k) { return !has(locks, k); });
     if (opts.preset !== false && free.length === BODY.length) {
       var list = presets(t, next, game);
@@ -749,7 +650,6 @@
     var b = styleBase(t, scene); return !(b.fam.cosplay || STYLE_SKIP.test(scene.ofam));
   }
   function styleOpts(t, scene, axis, opts) {
-    if (t.v2.outfit_variations) return root.AtelierOutfitVariations.options(t, scene, axis, opts);
     var S = (t.v2 && t.v2.outfit_style) || {}, A = (S.axes || {})[axis]; opts = opts || {};
     if (!A || !styleable(t, scene)) return [];
     var en = styleBase(t, scene).en, re = function (s) { return s ? new RegExp(s, 'i') : null; }, ac = re(A.clash);
@@ -801,7 +701,6 @@
   /* 지시문 말 — 「styled with a soft glossy satin finish, sleeves pushed up to the elbows and a slim leather belt at the waist」. 없으면 ''.
      line 이 붙은 축(무늬 pattern — line 'color')은 여기 안 싣는다 — 옷 색 줄에 엮는다(patternText) */
   function styleText(t, scene) {
-    if (scene && scene.ostyle && scene.ostyle.version === 2) return root.AtelierOutfitVariations.text(scene);
     var S = (t.v2 && t.v2.outfit_style) || {}, st = (scene && scene.ostyle) || {}, out = [];
     (S.order || []).forEach(function (ax) { var A = (S.axes || {})[ax], o = A && !A.line && st[ax] ? by(A.options, st[ax]) : null; if (o && o.en) out.push(o.en); });
     if (!out.length) return '';
@@ -816,7 +715,6 @@
   }
   /* 한 묶음 — 축마다 rate 몫으로 얹고, 묶음 + 앞 기록(old)에서 덜 쓴 것부터. 맞는 꾸밈(이미 있는 scene.ostyle)은 둔다 */
   function spreadStyles(t, scenes, rnd, old, opts) {
-    if (t.v2.outfit_variations) return root.AtelierOutfitVariations.spread(t, scenes, rnd, old, opts);
     rnd = rnd || Math.random; opts = opts || {};
     var S = (t.v2 && t.v2.outfit_style) || {}, used = {};
     (S.order || []).forEach(function (ax) { used[ax] = {}; });
@@ -1087,7 +985,7 @@
   function aspectSize(t, aspect) { var S = aspectSizes(t), s = S[aspect] || S['2:3'] || ASPECT_SIZES['2:3']; return [s[0], s[1]]; }
 
   root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventPose: eventPose, eventRepose: eventRepose, EVENT_POSE_OK: EVENT_POSE_OK, EVENT_BODY_OFF: EVENT_BODY_OFF, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText,
-    era: era, place: place, family: family, item: item, sceneItem: sceneItem, posture: posture, support: support, hand: hand, leg: leg, legText: legText, kidsOutfitOk: kidsOutfitOk, prop: prop, use: use, preset: preset,
+    era: era, place: place, family: family, item: item, posture: posture, support: support, hand: hand, leg: leg, legText: legText, kidsOutfitOk: kidsOutfitOk, prop: prop, use: use, preset: preset,
     frame: frame, lens: lens, placeHas: placeHas, placeOk: placeOk, bannedV2: bannedV2, companionAt: companionAt, animalsAt: animalsAt, expand: expand, propAt: propAt, farBanned: farBanned, features: features, awkward: awkward,
     candidates: candidates, allPlaces: allPlaces, weatherAwkward: weatherAwkward, useFits: useFits, uses: uses, sceneFeatures: sceneFeatures, signatureHold: signatureHold, FEATURES: FEATURES, propSides: propSides, why: why, choices: choices, unlocked: unlocked, repair: repair, set: set,
     applyPreset: applyPreset, presetOk: presetOk, presets: presets, random: random, isV1: isV1, fromV1: fromV1 };

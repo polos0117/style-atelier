@@ -3,6 +3,11 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-07 · claude · 세계 의상 변형 · 일상컷 의상 꾸밈 되돌림
+
+- shared/lib/casual-tree-v2.js · shared/README.md — 공용 원본을 꾸밈 패치 전으로, shared/lib/outfit-variations.js · world-wardrobe.js · data 두 표 · sync 두 개 · docs 두 문서 · 검사 세 개 지움
+- 왜 — 사용자 「일상컷, 세계컷 다 되돌리고」. 시험 그림(공방 화풍 · 2.6)에서 마감 문구가 그림에 안 드러나고, 새 꾸밈이 옛 꾸밈(outfit_style — 소재 · 입은 모양 · 핏 · 겹쳐 입기 · 장신구 · 무늬)을 밀어내 새 계획에 안 쓰였다. 위 두 gpt 칸은 기록으로 남긴다. 코스튬 재단 연결(같은 날 06:00)은 그대로
+
 ## 2026-12-07 · gpt · 세계 의상 구성과 마감 선택
 
 - `shared/data/world-wardrobe.json`, `shared/lib/world-wardrobe.js`, `shared/world-wardrobe-sync.cjs` — 세계/재료/기존 지정에 맞는 구성 12종·마감 13종, 스냅샷 재현과 여섯 공방 동기화.
