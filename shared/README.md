@@ -34,3 +34,7 @@
 `lib/outfit-variations.js`와 `data/outfit-variations.json`은 여섯 공방의 의상 보호·마감 정책 원본이다. 보조 런타임은 단독 실행 검사와 구형 게임 생성기를 위해 C2(그리고 게임 prompt-game)의 `generated outfit-variations runtime` 블록에 포함한다. 생성 블록을 직접 고치지 않는다.
 
 변경 후 `node shared/wardrobe-sync.cjs` → `node shared/sync.cjs` → `node shared/wardrobe-sync.cjs --check` → `node tests/outfit-variations.cjs` 순서로 맞춘다. 게임의 C2 전체는 계속 독립 사본이며 보조 블록만 공통이다. 각 공방의 의상 목록을 덮지 않고 각자의 목록에서 보호 태그를 만든다. 데이터·저장 호환 계약은 `docs/OUTFIT_VARIATIONS.md`.
+
+## 세계 의상 변형
+
+`data/world-wardrobe.json` + `lib/world-wardrobe.js`는 `node shared/world-wardrobe-sync.cjs`로 여섯 공방의 프롬프트 모듈에 삽입한다. 일반 일상 의상과 별도 정책이며 두 동기화 도구는 서로의 블록을 보존한다. 사용·저장·검증 계약: [WORLD_WARDROBE.md](../docs/WORLD_WARDROBE.md).

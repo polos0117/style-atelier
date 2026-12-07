@@ -3,6 +3,12 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-07 · gpt · 세계 의상 구성과 마감 선택
+
+- `shared/data/world-wardrobe.json`, `shared/lib/world-wardrobe.js`, `shared/world-wardrobe-sync.cjs` — 세계/재료/기존 지정에 맞는 구성 12종·마감 13종, 스냅샷 재현과 여섯 공방 동기화.
+- `shared/wardrobe-sync.cjs` — 다른 generated 블록을 지우지 않도록 교체 범위를 한정.
+- `tests/world-wardrobe*.cjs`, `docs/WORLD_WARDROBE.md` — 원문 보존·충돌·기록/화면 대조 및 사용 계약.
+
 ## 2026-12-07 · claude · 남은 API 그림(인물 밖) 기억해 두기
 - docs/IMAGE_BACKLOG.md — 인물 말고 API 로 그릴 그림 검토(2026-12-07 기준): 도시 전경 87 · 원소 전경 351 · 원소 지도 2 남음, 다 찬 배경 · 지도 목록, 다시 세는 방법. CLAUDE.md 에서 가리킨다.
 

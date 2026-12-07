@@ -43,8 +43,8 @@ for(const name of names){
  v2.outfit_variations={...policy,profiles};put(file,JSON.stringify(v2,null,indent)+'\n');
 }
 for(const file of [path.join(__dirname,'lib/casual-tree-v2.js'),path.join(home,'game-atelier/lib/casual-tree-v2.js'),path.join(home,'game-atelier/lib/prompt-game.js')]){
- let text=fs.readFileSync(file,'utf8');if(text.includes(begin))text=text.slice(text.indexOf(end)+end.length).replace(/^\n/,'');
- put(file,begin+'\n'+runtime+end+'\n'+text);
+ let text=fs.readFileSync(file,'utf8'),start=text.indexOf(begin),block=begin+'\n'+runtime+end+'\n';
+ put(file,start<0?block+text:text.slice(0,start)+block+text.slice(text.indexOf(end,start)+end.length).replace(/^\n/,''));
 }
 if(bad)process.exit(1);
 console.log('wardrobe profiles '+(check?'checked':'synced')+' in '+names.length+' ateliers');
