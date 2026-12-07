@@ -116,6 +116,8 @@
   var FEATURES = ['pocket', 'strap', 'collar', 'glasses', 'cleavage', 'sportswear', 'swimsuit', 'underlayer', 'allure', 'undies', 'heels', 'legwear'];   /* allure · undies · heels · legwear(2026-11-27 사용자 「도발적이고 뇌쇄적인 포즈나 의상」 — 핀업 자세 · 속옷 위로 윗옷 입고 벗기 · 하이힐 · 스타킹) */   /* cleavage · sportswear · swimsuit · underlayer(2026-11-25) — 가슴 사이 물건 · 요가 · 조깅 · 헤엄 · 공기매트 · 무기 · 갑옷 손질(삼국지) */
   function sceneFeatures(t, scene) {
     if (String(scene.outfit || '').trim()) return (scene.ofeat || []).filter(function (x) { return has(FEATURES, x); });
+    var chosen = scene.cosplay && scene.cosplay.outfit;
+    if (chosen && chosen.key === scene.item && Array.isArray(chosen.features)) return chosen.features.filter(function (x) { return typeof x === 'string'; }).concat(has(scene.ofeat, 'glasses') ? ['glasses'] : []);
     return features(t, scene.ofam, scene.item).concat(has(scene.ofeat, 'glasses') ? ['glasses'] : []);
   }
   /* 알아볼 거리를 손에 들 수 있나 — 설계표 signature_hold(들 수 있는 것의 번호). 장소 · 풍경은 배경에 남는다(검토 2026-10-30:
@@ -360,7 +362,7 @@
     return typeof v === 'string' ? Object.prototype.hasOwnProperty.call(box, v) : has(candidates(t, scene, key), v);
   }
   function choices(t, scene, key, game) {
-    return candidates(t, scene, key).filter(function (v) { return !why(t, scene, key, v, game); });
+    return candidates(t, scene, key).filter(function (v) { var row = key === 'item' ? item(t, scene.ofam, v) : null; return !(row && row.legacy && v !== scene.item) && !why(t, scene, key, v, game); });
   }
 
   /* 해방(🔓) 칸은 트리 밖 값이라도 고치지 않는다 — 버전1 과 같다 */
@@ -410,6 +412,10 @@
   /* 칸 하나를 바꾼다 — 두 손 자세는 다른 손도 같은 값, 두 손 자세를 풀면 다른 손은 다시 고른다.
      두 손 소품 동작에서 한 손을 풀면 남은 손은 소품을 든 채 한 손 동작으로 바뀐다. 손 · 소품을 바꾸면 추천의 소품 꼴은 푼다 */
   function set(t, scene, key, value, game, pick) {
+    if (key === 'item' && scene.cosplay) {
+      var garment = item(t, scene.ofam, value), cos = Object.assign({}, scene.cosplay);
+      if (garment) { cos.cut = garment.cut || String(value).replace(/^gc_(?:modest_)?/, '').split('__')[0]; if (garment.outfit) cos.outfit = JSON.parse(JSON.stringify(garment.outfit)); else delete cos.outfit; scene = Object.assign({}, scene, { cosplay: cos }); }
+    }
     var next = Object.assign({}, scene), h;
     next[key] = value;
     if (key === 'right' || key === 'left') {

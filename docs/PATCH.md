@@ -3,6 +3,10 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-07 · gpt · 코스튬 재단과 실제 의상 후보 연결
+- shared/lib/casual-tree-v2.js — 기존 사건 자세 런타임을 보존하며 코스튬 후보 선택·저장 의상 특징·옛 의상 선택 호환을 추가.
+- tests/shared.cjs — 원격 manifest의 이물공방 동기화 설정을 유지하고 원본과 다섯 공방 사본의 일치를 확인.
+
 ## 2026-12-07 · claude · 공용 casual-tree-v2.js 원본을 사본에 맞춤(사건 자세)
 - shared/lib/casual-tree-v2.js — 오늘 사건 행동 ↔ 기질 고침(eventPose · eventRepose)을 공방 사본에만 넣었다 — 원본이 옛 판이라 다음 sync 가 덮을 뻔했다. 사본과 같게. shared/sync.cjs --check 같음 36 · 다름 0, tests/shared.cjs 통과
 
