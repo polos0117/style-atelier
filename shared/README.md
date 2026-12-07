@@ -28,3 +28,9 @@
 - **게임 · 책 · 신화는 버전2 에서 뺐다**: 옛 사본(2026-11-02 무렵)에서 갈라진 뒤 공용 모듈에 쌓인 규칙(소품 동작 · 뒷모습 돌아보기 손 줄 · 카메라 자세 계열 …)이 그 공방 검사기(`tools/casual-tree-v2.py`)와 지시문 검사(`prompt-game` 의 뒷모습 손 줄)와 어긋난다 — 파일만 바꾸면 안 되고 검사기 · 표 · 검사를 같이 옮겨야 하는 일이라 따로 정할 때까지 옛 사본 그대로. 버전1(`casual-tree.js`)은 더한 함수(`animals`) 하나뿐이라 같이 맞춘다(계획기 출력 같음).
 - **꽉 채우기 몸통 · 즐겨찾기(2026-11-25)** — 사용자 「그 우리 가로보기랑 크게보기 만든거 이거를 공방허브에 즐겨찾기 모음해놓은곳에도 적용해줘. 그리고 즐겨찾기 모음은 최대 한도가 500장인건가?」. 공방 모음 즐겨찾기 크게 보기는 preact 가 없어 `fill-view.js`(훅)를 그대로 못 쓴다 — 셈(`fitBox` · `wide` · `MARGIN`)과 두 번 누르기(`makeTap`)를 `fill-core.js` 로 떼고, 훅은 그것을 가져다 쓰며(동작 같음 — 네 공방 `tests/fill-view.cjs` 통과), 공방 모음은 `attach(칸, …)` 로 붙인다. 즐겨찾기는 공방 모음 `favorites.js` 가 원본이던 것을 여기로 옮겼다(아홉 사본이 같았다) — 3000칸, 가득이면 거절 · `error()` · `message()` · `room()`. 대조 · 가득 · 저장 공간 검사는 `node tests/shared.cjs`.
 - 넣지 않은 것: 도시 `lib/pixi.js`(도시만 씀), 원소는 pixi 를 `lib/walk-fx.js` 로 부른다.
+
+### 의상 꾸밈 판 2 (2026-12-07)
+
+`lib/outfit-variations.js`와 `data/outfit-variations.json`은 여섯 공방의 의상 보호·마감 정책 원본이다. 보조 런타임은 단독 실행 검사와 구형 게임 생성기를 위해 C2(그리고 게임 prompt-game)의 `generated outfit-variations runtime` 블록에 포함한다. 생성 블록을 직접 고치지 않는다.
+
+변경 후 `node shared/wardrobe-sync.cjs` → `node shared/sync.cjs` → `node shared/wardrobe-sync.cjs --check` → `node tests/outfit-variations.cjs` 순서로 맞춘다. 게임의 C2 전체는 계속 독립 사본이며 보조 블록만 공통이다. 각 공방의 의상 목록을 덮지 않고 각자의 목록에서 보호 태그를 만든다. 데이터·저장 호환 계약은 `docs/OUTFIT_VARIATIONS.md`.
