@@ -801,6 +801,63 @@
     if (r.times && !has(r.times, c.time || '')) return false;
     return true;
   }
+  /* 사건 컷의 몸(2026-12-07 — 타이베이 판타지 2판 검수: 「바닥에서 미끄러지며 문틀을 잡는」 사건인데 계획 자세는 앉아 기대기(sit_lean),
+     「다가가 쪼그려 손을 내미는」 사건인데 바닥에 앉기(sit_floor)로 남아 검수가 어긋났다). 지시문은 사건 컷에서 자세 · 받침 · 손 · 다리 · 시선 · 몸 방향 줄을 빼고
+     EVENT · ACTION 줄이 몸을 정한다 — 계획도 그것을 그대로 적는다: eventPose 는 사건 글(또는 행의 pose 칸)이 말하는 몸 갈래, eventRepose 는 계획 자세를 그 갈래로 맞추고
+     poseBy: 'event' · eventPose 를 적고, 지시문에 안 실리는 칸(좌우 · 두 손 · 소품 동작 · 다리 · 시선 — EVENT_BODY_OFF)은 비운다(받침 · 몸 방향 · 머리는 자세에 딸린 트리 필수 칸, 자세 추천은 묶음 규칙이 세는 값이라 남지만 지시문엔 안 실린다 — 검수는 EVENT 줄로).
+     갈래를 못 읽으면 자세는 그대로 두고 칸만 비운다. 갈래: stand · move(서서 움직임) · crouch(쪼그림) · kneel · sit · lie · swim · float */
+  var EVENT_POSE_RX = [
+    ['swim', /\b(?:swim|swims|swimming|treading water|underwater|surfac(?:es|ing))\b/i],
+    ['float', /\b(?:weightless|zero[- ]?g|drift(?:s|ing)? in mid-?air|float(?:s|ing)? in (?:mid-?air|the air))\b/i],
+    ['lie', /\b(?:lying|lies (?:on|back|flat)|sprawl\w*|flat on her back|face-down|stretched out on)\b/i],
+    ['kneel', /\b(?:kneel\w*|knelt|on her knees|(?:down )?on one knee)\b/i],
+    ['crouch', /\b(?:crouch\w*|squat\w*|hunker\w*|stoop\w*)\b/i],
+    ['sit', /\b(?:sitting|seated|sits|sat down|perched)\b/i],
+    ['move', /\b(?:dash\w*|run|runs|running|rac(?:es|ing)|sprint\w*|lung\w*|leap\w*|jump\w*|skid\w*|slip(?:s|ping)?|stumbl\w*|trip(?:s|ped|ping)|chas(?:es|ing|ed)|hurr(?:y|ies|ying|ied)|mid-stride|mid-step|wobbl\w*|totter\w*|dancing|scrambl\w*)\b/i],
+    ['stand', /\b(?:standing|stands|stood|on tiptoe|has stopped|stopped (?:in|dead|short)|steps? (?:back|forward|onto|up|aside))\b/i]
+  ];
+  /* 갈래 → 받는 자세(자세 열쇠 또는 자세 계열 「@계열」) · 바꿀 때 해 보는 차례 */
+  var EVENT_POSE_OK = { stand: ['@stand', '@walk'], move: ['@stand', '@walk'], crouch: ['squat', 'half_kneel'], kneel: ['kneel', 'half_kneel', 'kneel_arch'],
+    sit: ['@sit', 'sit_floor', 'yoga_seated'], lie: ['@lie'], swim: ['@swim'], float: ['@float'] };
+  var EVENT_POSE_TRY = { stand: ['stand', 'walk', 'lean_in'], move: ['stand', 'walk'], crouch: ['squat', 'half_kneel'], kneel: ['kneel', 'half_kneel'],
+    sit: ['sit_edge', 'sit_chair', 'sit_floor'], lie: ['lie_side', 'recline', 'lie_front'], swim: ['swim', 'soak'], float: ['float_zg', 'levitate'] };
+  function poseOk(fam, po) { return !!po && (EVENT_POSE_OK[fam] || []).some(function (k) { return k.charAt(0) === '@' ? po.family === k.slice(1) : po.key === k; }); }
+  /* 사건 컷에서 지시문에 안 실리는 칸(사건 글이 몸 · 손 · 다리 · 시선을 정한다) — 계획에서도 비운다 */
+  var EVENT_BODY_OFF = { turn: '', right: '', left: '', use: '', legs: '', gaze: '' };
+  function eventPose(r) {
+    if (!r) return '';
+    if (r.pose) return EVENT_POSE_OK[r.pose] ? r.pose : '';
+    /* 그녀의 마디만 — 「a cat has just leapt …」 · 「a dried petal slipping …」 처럼 남(물건 · 동물 · 둘레 사람)이 임자인 마디는 안 본다 */
+    var s = String(r.en || '').split(/\s+—\s+|;\s+|,\s+|\s+and\s+(?=(?:a|an|the|its|their|his)\s)/).filter(function (p) { return !/^(?:a|an|the|its|their|his|everyone|everybody|people|someone|somebody|passers-?by|others|all|both of)\b/i.test(p) || /\b(?:she|her (?:feet|legs|knees))\b/i.test(p); }).join(', ');
+    for (var i = 0; i < EVENT_POSE_RX.length; i++) if (EVENT_POSE_RX[i][1].test(s)) return EVENT_POSE_RX[i][0];
+    return '';
+  }
+  /* 계획 컷(scene — 그 자리에서 고친다)을 사건 몸에 맞춘다. game 은 트리 고치기(repair)에 주는 그 카드 값(없어도 된다 — 장소는 안 바뀐다). 장소 · 옷 · 프레이밍이 바뀌는 자세는 안 쓴다.
+     계획기는 기질 반응을 고르기 전에(반응이 자세 꼴 — temper cutTags — 을 본다) 사건 컷마다 부른다
+     돌려주는 것 { pose, from, to } — to 가 없으면 자세는 그대로 */
+  function eventRepose(t, scene, r, game) {
+    var out = { pose: '', from: scene && scene.posture, to: '' };
+    if (!scene || !scene.event || !r) return out;
+    var fam = eventPose(r), po = posture(t, scene.posture), done = function () {
+      Object.keys(EVENT_BODY_OFF).forEach(function (k) { if (k in scene || EVENT_BODY_OFF[k]) scene[k] = EVENT_BODY_OFF[k]; });
+      scene.poseBy = 'event'; if (fam) scene.eventPose = fam; else delete scene.eventPose;
+      return out;
+    };
+    out.pose = fam;
+    if (!fam || poseOk(fam, po)) return done();
+    var tries = EVENT_POSE_TRY[fam];
+    for (var i = 0; i < tries.length; i++) {
+      if (!posture(t, tries[i])) continue;
+      var nx = repair(t, Object.assign({}, scene, { posture: tries[i] }), game);
+      if (!nx || nx.posture !== tries[i] || nx.place !== scene.place || nx.ofam !== scene.ofam || nx.item !== scene.item || nx.frame !== scene.frame) continue;
+      Object.keys(scene).forEach(function (k) { if (!(k in nx)) delete scene[k]; });
+      Object.assign(scene, nx);
+      if (scene.aspect) scene.aspect = aspectFor(t, scene);   /* 화면비는 자세 · 프레이밍이 정한다 — 바뀐 자세로 다시 */
+      out.to = tries[i];
+      return done();
+    }
+    return done();
+  }
   /* 그 컷에 되는 사건 후보 — 손으로 쓴 사건 전부 + 틀마다 하나(그 장소에 있는 소품 가운데 rnd 로). 틀이 소품 수만큼 후보를 차지하지 않게 */
   function eventCands(t, c, rnd, sub) {
     var out = (t.v2.events || []).filter(function (r) { return eventOk(t, c, r, sub); });
@@ -921,7 +978,7 @@
   /* 화면비 → [가로, 세로]. 모르는 값은 2:3 */
   function aspectSize(t, aspect) { var S = aspectSizes(t), s = S[aspect] || S['2:3'] || ASPECT_SIZES['2:3']; return [s[0], s[1]]; }
 
-  root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText,
+  root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventPose: eventPose, eventRepose: eventRepose, EVENT_POSE_OK: EVENT_POSE_OK, EVENT_BODY_OFF: EVENT_BODY_OFF, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText,
     era: era, place: place, family: family, item: item, posture: posture, support: support, hand: hand, leg: leg, legText: legText, kidsOutfitOk: kidsOutfitOk, prop: prop, use: use, preset: preset,
     frame: frame, lens: lens, placeHas: placeHas, placeOk: placeOk, bannedV2: bannedV2, companionAt: companionAt, animalsAt: animalsAt, expand: expand, propAt: propAt, farBanned: farBanned, features: features, awkward: awkward,
     candidates: candidates, allPlaces: allPlaces, weatherAwkward: weatherAwkward, useFits: useFits, uses: uses, sceneFeatures: sceneFeatures, signatureHold: signatureHold, FEATURES: FEATURES, propSides: propSides, why: why, choices: choices, unlocked: unlocked, repair: repair, set: set,

@@ -3,6 +3,9 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-07 · claude · 공용 casual-tree-v2.js 원본을 사본에 맞춤(사건 자세)
+- shared/lib/casual-tree-v2.js — 오늘 사건 행동 ↔ 기질 고침(eventPose · eventRepose)을 공방 사본에만 넣었다 — 원본이 옛 판이라 다음 sync 가 덮을 뻔했다. 사본과 같게. shared/sync.cjs --check 같음 36 · 다름 0, tests/shared.cjs 통과
+
 ## 2026-12-06 · claude · core v15 — 나이 baby_faced(동안)
 - 사용자 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘. 다른 공방도 마찬가지야」
 - core/v15/vocab.json(새) · core/README.md — FACE_DESIGN.age 에 baby_faced(동안). v14 파일은 들여쓰기만 v13 꼴(한 칸)로. 일곱 공방 sync(?v=core15)
