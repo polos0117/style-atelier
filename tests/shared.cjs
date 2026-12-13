@@ -55,4 +55,23 @@ if (fs.existsSync(path.join(pkm, 'data/casual-tree-v2.json'))) {
   assert.notEqual((C.why(t0, sc, 'left', 'hair_tuck', { gen: 1 }) || {}).code, 'raised', '표가 없으면 안 거른다');
   raised = ' · 포켓몬 raise_one';
 }
-console.log('PASS shared: 원본 ' + M.files.length + '개 · 옆 공방 ' + here.length + '곳 사본 ' + n + '개 = 원본 · 즐겨찾기 가득 · 저장 공간' + raised);
+/* 공방 공통 일상컷 장소 · 옷(shared/data/casual-common.json, 2026-12-13) — 원본 모양과 옆 공방 표에 다 들어가 있는지(sync-casual --check) */
+let common = '';
+{
+  const X = JSON.parse(fs.readFileSync(path.join(SH, 'data', 'casual-common.json'), 'utf8')), W = ['fantasy', 'steampunk', 'cyberpunk', 'mecha', 'solarpunk', 'samguk'];
+  const keys = new Set();
+  for (const p of X.places) {
+    assert(!keys.has(p.key), '공통 장소 열쇠 겹침: ' + p.key); keys.add(p.key);
+    assert(p.group && p.ko && p.en && p.outfits.length && p.features.includes('upright') && (p.acts || []).length, '공통 장소 칸: ' + p.key);
+    assert.deepEqual(Object.keys(p.worlds).sort(), W.slice().sort(), '공통 장소 세계 글 여섯: ' + p.key);
+    assert(!/\bneon\b/i.test(JSON.stringify(p)), '네온 말: ' + p.key);
+  }
+  for (const i of X.items) { assert(!keys.has(i.key), '공통 열쇠 겹침: ' + i.key); keys.add(i.key); assert(['workwear', 'homewear', 'everyday'].includes(i.family) && i.ko && i.en, '공통 옷 칸: ' + i.key); }
+  const near = Object.keys(X.ateliers).filter(a => fs.existsSync(path.join(SIB, a)));
+  if (near.length) {
+    const x = cp.spawnSync('node', [path.join(SH, 'sync-casual.cjs'), '--check', ...near.map(a => path.join(SIB, a))], { encoding: 'utf8' });
+    assert.equal(x.status, 0, '공방 일상컷 표가 공통 원본과 다르다 — node shared/sync-casual.cjs 로 맞춘다\n' + x.stdout + x.stderr);
+  }
+  common = ` · 공통 일상컷 장소 ${X.places.length} · 옷 ${X.items.length} (공방 ${near.length}곳 표 = 원본)`;
+}
+console.log('PASS shared: 원본 ' + M.files.length + '개 · 옆 공방 ' + here.length + '곳 사본 ' + n + '개 = 원본 · 즐겨찾기 가득 · 저장 공간' + raised + common);

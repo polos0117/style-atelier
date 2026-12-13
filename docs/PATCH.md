@@ -3,6 +3,14 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-13 · claude · 공방 공통 일상컷 장소 · 옷 원본과 합치기 도구
+- shared/data/casual-common.json — 새 원본. 장소 16(여섯 세계 글 · 장소 특징 · 하는 일) · 옷 20(작업복 8 · 실내복 6 · 평상복 6), 공방마다 시대 · 세계 · 갈래 바꿔 부르기 · 표 밖 세계 글(ateliers). 사용자 「공통 배경이랑 의상도 다른 공방에 넣어줘」
+- shared/sync-casual.cjs — 새 도구. 원본을 각 공방 casual-tree.json · casual-tree-v2.json 에 열쇠 단위로 합친다(--check 대조). 공방마다 시대 · 세계 글 · 옷 갈래 · 특징 낱말이 달라 shared/sync.cjs 처럼 통째로 못 옮긴다
+- tests/shared.cjs — 공통 원본 모양(열쇠 겹침 · 세계 글 여섯 · 하는 일 · 네온 말)과 옆 공방 표 = 원본(sync-casual --check)
+- shared/README.md — 공통 일상컷 장소 · 옷 절
+- docs/STRUCTURE.md — shared 절에 공통 일상컷 한 줄
+- AGENTS.md — 10번에 sync-casual 한 줄
+
 ## 2026-12-09 · claude · 즐겨찾기 removeMany · restore — 공방 모음의 골라서 빼기
 
 - shared/lib/favorites.js — 화풍공방 shared 원본에서 맞춤(sync.cjs). 여러 칸을 한 번에 빼고(한 번 읽고 한 번 쓴다 · 사건 한 번) 되돌리는 removeMany · restore 를 더했다. 허브 favorites.html 「골라서 빼기」 가 쓴다 — 공방 도감 동작은 그대로

@@ -165,3 +165,5 @@ make-job ──────────────────────▶ j
 ## shared — 공방들이 같이 쓰는 파일
 
 2026-11-25(사용자 「추천 순서대로 1번부터 진행해줘」 4번) — 공방끼리 손으로 옮겨 쓰던 파일(일상컷 트리 모듈 `lib/casual-tree.js` · `lib/casual-tree-v2.js`, `lib/fill-view.js`, 첫 화면 `lib/splash.js` · `.css`)이 한 저장소에만 고쳐지며 어긋나서, 원본을 `shared/` 하나에 두고 `node shared/sync.cjs [--check] [<공방 폴더> …]` 로 바이트 그대로 옮긴다. 어느 파일을 어느 공방에 쓰는지는 `shared/manifest.json`, 대조는 `node tests/shared.cjs` 하나. 여기에 둔 까닭: 이미 공방 공통 낱말(`core/`)의 원본이 있는 곳이고, 그림을 그리지 않는 시험 공방이라 공방 코드에 덜 얽힌다. core 는 블록 덧대기(공방에 있는 열쇠만 덮기)지만 shared 는 파일 통째 — 공방마다 다른 규칙은 그 공방 표로 옮긴다(포켓몬 「두 손 다 올리지 않기」 → `data/casual-tree-v2.json` `raise_one`). 게임 · 책 · 신화는 일상컷 버전2 를 옛 사본 그대로 둔다(검사기 · 지시문 검사가 새 규칙과 어긋남). 자세히 `shared/README.md`.
+
+공통 일상컷 장소 · 옷(2026-12-13, 사용자 「공통 배경이랑 의상도 다른 공방에 넣어줘」) — 원본 `shared/data/casual-common.json`(장소 16 · 옷 20), `node shared/sync-casual.cjs [--check]` 가 각 공방 `data/casual-tree.json` · `casual-tree-v2.json` 에 열쇠 단위로 합친다(공방마다 시대 · 세계 글 · 옷 갈래 이름 · 특징 낱말을 원본 `ateliers` 칸으로 맞춘다). 공방 사본의 그 열쇠는 손으로 고치지 않는다.
