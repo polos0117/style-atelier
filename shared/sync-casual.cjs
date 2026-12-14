@@ -34,6 +34,7 @@ function apply(dir, conf) {
     const p = { key: s.key, group: s.group, ko: s.ko, en: s.en, eras: conf.eras.slice(), outfits: s.outfits.map(famOf).filter(k => fams.has(k)) };
     const w = {}; for (const k of worlds) if (s.worlds[k]) w[k] = s.worlds[k];
     if (Object.keys(w).length) p.worlds = w;
+    p.start_median = true;   /* 새로 더한 장소 — 계획기가 쓴 장소의 가운데 값에서 센다(안 그러면 안 쓴 값 무게로 한동안 새 장소만 뽑힌다, 2026-12-14) */
     if (!p.outfits.length) { errs.push(`${s.key}: 받는 옷 갈래가 이 공방에 하나도 없다`); continue; }
     const i = t1.places.findIndex(x => x.key === s.key);
     if (i >= 0) t1.places[i] = p;
@@ -56,11 +57,25 @@ function apply(dir, conf) {
   for (const s of SRC.items) {
     const fam = t1.outfits.find(f => f.key === famOf(s.family));
     if (!fam) continue;   /* 그 갈래가 없는 공방(책 공방 작업복)은 건너뛴다 */
-    const it = { key: s.key, ko: s.ko, en: s.en }; if (s.low) it.low = true;
+    const it = { key: s.key, ko: s.ko, en: s.en }; if (s.low) it.low = true; it.start_median = true;   /* 새로 더한 옷도 가운데 값에서(2026-12-14) */
     const i = fam.items.findIndex(x => x.key === s.key);
     if (i >= 0) fam.items[i] = it; else fam.items.push(it);
     const add = (s.features || []).filter(x => ofWords.has(x));
     if (t2.outfit_features && t2.outfit_features.add) { if (add.length) t2.outfit_features.add[s.key] = add; else delete t2.outfit_features.add[s.key]; }
+  }
+  /* 버전2 자세 · 손 · 추천(2026-12-14) — 공방 칸 v2 가 참인 곳만. 원본 열쇠는 원본이 이긴다 */
+  if (conf.v2 && SRC.v2) {
+    const V = SRC.v2, up = (list, row) => { const i = list.findIndex(x => x.key === row.key); if (i >= 0) list[i] = JSON.parse(JSON.stringify(row)); else list.push(JSON.parse(JSON.stringify(row))); };
+    for (const [k, v] of Object.entries(V.has || {})) if (!t2.has[k]) t2.has[k] = v;
+    for (const [pl, fs_] of Object.entries(V.place_has || {})) if (t2.places[pl]) for (const x of fs_) if (!t2.places[pl].includes(x)) t2.places[pl].push(x);
+    for (const r of V.postures || []) up(t2.postures, r);
+    for (const r of V.hands || []) up(t2.hands, r);
+    for (const [k, ps] of Object.entries(V.hand_postures || {})) { const h = t2.hands.find(x => x.key === k); if (h && h.postures) for (const x of ps) if (!h.postures.includes(x)) h.postures.push(x); }
+    for (const r of V.presets || []) {
+      const row = JSON.parse(JSON.stringify(r));
+      if (row.places) { row.places = row.places.filter(x => t2.places[x]); if (!row.places.length) { const i = t2.presets.findIndex(x => x.key === row.key); if (i >= 0) t2.presets.splice(i, 1); continue; } }
+      up(t2.presets, row);
+    }
   }
   const out = [[f1, t1], [f2, t2]];
   /* 버전1 표에 없는 세계 글(신수 general_worlds) */

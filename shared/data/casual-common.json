@@ -9,7 +9,8 @@
     "fantasy",
     "steampunk",
     "cyberpunk"
-   ]
+   ],
+   "v2": true
   },
   "bestiary-atelier": {
    "eras": [
@@ -27,7 +28,8 @@
      "mecha",
      "solarpunk"
     ]
-   }
+   },
+   "v2": true
   },
   "sam-atelier": {
    "eras": [
@@ -37,7 +39,8 @@
     "fantasy",
     "mecha",
     "samguk"
-   ]
+   ],
+   "v2": true
   },
   "element-atelier": {
    "eras": [
@@ -47,7 +50,8 @@
     "fantasy",
     "steampunk",
     "mecha"
-   ]
+   ],
+   "v2": true
   },
   "pkm-atelier": {
    "eras": [
@@ -56,7 +60,8 @@
    ],
    "alias": {
     "workwear": "work"
-   }
+   },
+   "v2": true
   },
   "game-atelier": {
    "eras": [
@@ -1016,6 +1021,225 @@
     "candle_light",
     "browse_shelf"
    ]
+  },
+  {
+   "key": "lighthouse_stair",
+   "group": "travel",
+   "ko": "등대 나선 계단",
+   "en": "inside a tall lighthouse tower — a white-painted iron spiral staircase winding up the round stone wall, a brass handrail, small deep-set windows letting in slanting sea light and a landing with a narrow bench",
+   "outfits": [
+    "everyday",
+    "retro",
+    "outdoor",
+    "adventure",
+    "streetwear",
+    "winter_knit",
+    "dongtan"
+   ],
+   "features": [
+    "stairs",
+    "wall",
+    "window",
+    "rail_waist",
+    "chair",
+    "indoor",
+    "upright"
+   ],
+   "acts": [
+    "stair_pause",
+    "look_out",
+    "take_photo"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "마법등 탑 나선 계단",
+     "en": "inside a tall high-fantasy beacon tower — a pale-stone spiral staircase winding up the round wall, a carved wooden handrail, deep-set arched windows with sea light and a glowing crystal lamp far above"
+    },
+    "steampunk": {
+     "ko": "황동 등대 나선 계단",
+     "en": "inside a tall Victorian lighthouse — a wrought-iron spiral staircase winding up the round brick wall, a polished brass handrail, riveted porthole windows with sea light and the great lens machinery far above"
+    },
+    "cyberpunk": {
+     "ko": "신호탑 나선 계단",
+     "en": "inside a tall coastal signal tower — a sleek metal spiral staircase winding up the round concrete wall, a lit handrail strip, narrow slit windows with grey sea light and a blinking beacon far above"
+    },
+    "mecha": {
+     "ko": "정착지 비컨탑 나선 계단",
+     "en": "inside a white colony navigation beacon — a composite spiral staircase winding up the round hull wall, a smooth rail, small round viewports with alien sea light and a soft beacon glow far above"
+    },
+    "solarpunk": {
+     "ko": "초록 등대 나선 계단",
+     "en": "inside a bright green-city lighthouse — a mass-timber spiral staircase winding up a round wall hung with trailing plants, a wooden handrail, wide windows with sea light and a solar beacon far above"
+    },
+    "samguk": {
+     "ko": "봉화대 안 나선 계단",
+     "en": "inside a tall Han-era beacon tower above the sea — steep wooden stairs winding up the round rammed-earth wall, a worn timber handrail, small square windows with sea light and the signal-fire platform far above"
+    }
+   }
+  },
+  {
+   "key": "sea_cave_skylight",
+   "group": "water",
+   "ko": "천장 뚫린 해식동굴",
+   "en": "a sea cave with a round opening in its rock ceiling — a shaft of sunlight falling onto a clear turquoise pool, flat wet rocks around the edge and the sea glinting through the cave mouth",
+   "outfits": [
+    "swimwear",
+    "resort",
+    "everyday",
+    "adventure",
+    "outdoor",
+    "active"
+   ],
+   "features": [
+    "edge",
+    "floor",
+    "wall",
+    "lie",
+    "water",
+    "shallow_water",
+    "k_water",
+    "k_nature",
+    "upright"
+   ],
+   "acts": [
+    "rock_rest",
+    "shoreline",
+    "swim"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "정령빛 해식동굴",
+     "en": "a high-fantasy sea cave with a round opening in its rock ceiling — a shaft of sunlight onto a clear turquoise pool, flat mossy rocks around the edge and tiny water-spirit lights drifting over the surface"
+    },
+    "steampunk": {
+     "ko": "잠수종 해식동굴",
+     "en": "a sea cave with a round opening in its rock ceiling — a shaft of sunlight onto a clear turquoise pool, flat wet rocks, an old brass diving bell resting at the edge and the sea through the cave mouth"
+    },
+    "cyberpunk": {
+     "ko": "구조물 아래 해식동굴",
+     "en": "a sea cave under a coastal megastructure — a round breach in the rock ceiling letting a shaft of daylight onto a clear turquoise pool, flat wet rocks and faint cable lights along the cave mouth"
+    },
+    "mecha": {
+     "ko": "외계 바다 해식동굴",
+     "en": "a sea cave on a colony world with a round opening in its rock ceiling — a shaft of pale sunlight onto a clear pool of alien turquoise water, flat wet rocks and a small survey marker at the edge"
+    },
+    "solarpunk": {
+     "ko": "초록 해안 해식동굴",
+     "en": "a sea cave on a green coast with a round opening in its rock ceiling — a shaft of sunlight onto a clear turquoise pool, flat wet rocks and ferns trailing down through the opening"
+    },
+    "samguk": {
+     "ko": "한나라 해안 해식동굴",
+     "en": "a sea cave below misty Han-era cliffs with a round opening in its rock ceiling — a shaft of sunlight onto a clear turquoise pool, flat wet rocks and the sea through the cave mouth"
+    }
+   }
+  },
+  {
+   "key": "skylight_attic",
+   "group": "home",
+   "ko": "천창 다락 침실",
+   "en": "a cosy attic bedroom under a sloped ceiling — a large skylight window above a low bed piled with quilts, wooden beams, a floor cushion and a small bookshelf under the eaves",
+   "outfits": [
+    "homewear",
+    "everyday",
+    "lingerie",
+    "retro",
+    "dongtan",
+    "winter_knit"
+   ],
+   "features": [
+    "lie",
+    "soft",
+    "floor",
+    "window",
+    "sky",
+    "wall",
+    "indoor",
+    "k_private",
+    "upright"
+   ],
+   "acts": [
+    "breakfast_bed",
+    "read_book",
+    "stargaze"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "탑 꼭대기 다락 침실",
+     "en": "a cosy high-fantasy tower attic bedroom under a sloped timber ceiling — a round skylight above a low bed piled with quilts, carved beams, a floor cushion and a shelf of spellbooks under the eaves"
+    },
+    "steampunk": {
+     "ko": "황동 천창 다락방",
+     "en": "a cosy Victorian attic bedroom under a sloped ceiling — a brass-framed skylight above a low iron bed piled with quilts, timber beams, a floor cushion and a small shelf of books and gauges"
+    },
+    "cyberpunk": {
+     "ko": "옥탑 캡슐 다락",
+     "en": "a cosy rooftop loft bedroom under a sloped panel ceiling — a wide skylight showing city glow above a low bed piled with quilts, exposed conduits, a floor cushion and a small shelf"
+    },
+    "mecha": {
+     "ko": "함선 상층 다락 침실",
+     "en": "a cosy upper-deck crew loft under a sloped hull ceiling — a large skylight viewport with stars above a low bunk piled with quilts, ribbed beams, a floor cushion and a small shelf"
+    },
+    "solarpunk": {
+     "ko": "초록 지붕 다락 침실",
+     "en": "a cosy attic bedroom under a sloped mass-timber ceiling — a large skylight framed by rooftop plants above a low bed piled with quilts, a floor cushion and a small bookshelf under the eaves"
+    },
+    "samguk": {
+     "ko": "누각 위 다락방",
+     "en": "a cosy Han-era upper loft room under a sloped timber roof — a square opening to the sky above a low bed piled with quilted covers, wooden beams, a floor cushion and a shelf of bamboo scrolls"
+    }
+   }
+  },
+  {
+   "key": "conductor_podium",
+   "group": "stage",
+   "ko": "지휘대",
+   "en": "a concert hall stage seen from the conductor's podium — a low railed podium with a score stand, the semicircle of empty orchestra chairs and music stands, warm stage lights and rows of red seats beyond",
+   "outfits": [
+    "evening",
+    "office",
+    "everyday",
+    "retro",
+    "party",
+    "editorial"
+   ],
+   "features": [
+    "podium",
+    "rail_waist",
+    "floor",
+    "indoor",
+    "k_stage",
+    "upright"
+   ],
+   "acts": [
+    "stage_perform",
+    "play_instrument"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "엘프 음악당 지휘대",
+     "en": "a high-fantasy music hall seen from the conductor's podium — a carved railed podium with a score stand, a semicircle of empty chairs and harps, warm lantern light and tiered galleries beyond"
+    },
+    "steampunk": {
+     "ko": "황동 오페라 지휘대",
+     "en": "a Victorian opera hall seen from the conductor's podium — a brass-railed podium with a score stand, a semicircle of empty chairs and stands, warm gaslight footlights and gilded boxes beyond"
+    },
+    "cyberpunk": {
+     "ko": "홀로 콘서트홀 지휘대",
+     "en": "a sleek concert hall seen from the conductor's podium — a railed podium with a glowing score display, a semicircle of empty chairs and stands, cool stage light and dark tiered seats beyond"
+    },
+    "mecha": {
+     "ko": "함선 연주홀 지휘대",
+     "en": "a starship concert deck seen from the conductor's podium — a white railed podium with a score panel, a semicircle of empty chairs and stands, soft stage light and a curved viewport beyond"
+    },
+    "solarpunk": {
+     "ko": "숲 음악당 지휘대",
+     "en": "a timber-and-glass music hall seen from the conductor's podium — a wooden railed podium with a score stand, a semicircle of empty chairs and stands, daylight through planted galleries beyond"
+    },
+    "samguk": {
+     "ko": "궁중 악당 지휘 단",
+     "en": "a Han-era court music hall seen from the leader's low railed dais — a stand of music scrolls, a semicircle of empty mats with bells, zithers and drums, warm lamplight and lacquered pillars beyond"
+    }
+   }
   }
  ],
  "items": [
@@ -1195,6 +1419,578 @@
     "act_padding",
     "legwear"
    ]
+  },
+  {
+   "family": "everyday",
+   "key": "dy_bubble_skirt_jacket",
+   "ko": "벌룬 미니스커트 + 짧은 재킷",
+   "en": "a puffed bubble-hem mini skirt with a cropped boxy short jacket over a fitted ribbed knit top",
+   "low": true
+  },
+  {
+   "family": "everyday",
+   "key": "dy_culotte_vest",
+   "ko": "퀼로트 + 조끼",
+   "en": "wide cropped culottes with a fitted buttoned waistcoat worn on its own over bare arms, a thin belt at the waist",
+   "low": true
+  },
+  {
+   "family": "streetwear",
+   "key": "st_asym_half_skirt",
+   "ko": "비대칭 반치마 바지",
+   "en": "slim cargo trousers with a detachable asymmetric half-skirt wrapped over one hip, a cropped zip-up top",
+   "low": true
+  },
+  {
+   "family": "workwear",
+   "key": "ww_balloon_suspenders",
+   "ko": "멜빵 벌룬 작업 바지",
+   "en": "balloon-leg canvas work trousers held up by suspenders over a cropped ribbed tank top, the cuffs gathered at the ankles",
+   "low": true
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_puff_balconette",
+   "ko": "퍼프소매 발코넷 비키니",
+   "en": "a balconette bikini with little puffed off-shoulder sleeves and ruffled high-cut briefs"
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_flare_tankini",
+   "ko": "플레어 탱키니",
+   "en": "a flared babydoll tankini top that swings loose above high-waisted bikini briefs"
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_one_sleeve_surf",
+   "ko": "한쪽 긴소매 서핑 비키니",
+   "en": "a one-shoulder surf bikini top with a single long fitted sleeve and a short front zip, paired with high-cut briefs"
+  },
+  {
+   "family": "active",
+   "key": "ac_kneeskin_race",
+   "ko": "무릎길이 경영 수영복",
+   "en": "a sleek knee-length racing swimsuit with a high open back and narrow racer straps, a silicone swim cap tucked at her hip",
+   "features": [
+    "swimsuit",
+    "strap"
+   ]
+  },
+  {
+   "family": "lingerie",
+   "key": "lg_bralette_bloomers",
+   "ko": "브라렛 + 벌룬 블루머",
+   "en": "a lace-trimmed soft bralette with gathered balloon bloomer shorts tied with ribbons above the knees",
+   "features": [
+    "strap"
+   ]
+  },
+  {
+   "family": "evening",
+   "key": "ev_bell_bolero_longline",
+   "ko": "벨소매 볼레로 + 롱라인 브라 톱",
+   "en": "a cropped bell-sleeve chiffon bolero over a longline satin bra top and a high-waisted fluid maxi skirt",
+   "features": [
+    "cleavage"
+   ]
+  },
+  {
+   "family": "retro",
+   "key": "rt_pannier_corset",
+   "ko": "파니에 코르셋 드레스",
+   "en": "a laced boned corset bodice over a short skirt puffed wide at the hips by side panniers, lace-edged stockings",
+   "features": [
+    "cleavage",
+    "legwear",
+    "allure"
+   ],
+   "low": true
   }
- ]
+ ],
+ "v2": {
+  "note": "버전2 표(자세 · 손 · 추천) — 2026-12-14 사용자 「응 순서대로 진행해줘」(사다리 · 패들보드 무릎 · 사이드 플랭크 · 출발대 · 커튼콜 인사 · 지휘 · 계단 내려오기, 손 커튼 걷기 · 지휘봉 첫 박). ateliers 의 v2 가 참인 공방만. has 는 없을 때만 더하고, place_has 는 그 장소가 있으면 특징을 덧붙인다. hand_postures 는 이미 있는 손이 받는 자세에 덧붙인다. presets.places 는 그 공방에 있는 장소만(없으면 그 추천을 넣지 않는다)",
+  "has": {
+   "podium": {
+    "ko": "지휘대",
+    "en": "a conductor's podium facing an orchestra"
+   },
+   "blocks": {
+    "ko": "육상 출발대",
+    "en": "starting blocks set on a running track"
+   }
+  },
+  "place_has": {
+   "sports_track": [
+    "blocks"
+   ]
+  },
+  "postures": [
+   {
+    "key": "ladder_climb",
+    "ko": "사다리 반쯤 올라서기",
+    "family": "stand",
+    "en": "standing two rungs up a short step ladder set against the high shelves, one foot on a higher rung, her weight leaning in toward them",
+    "needs": [
+     "shelf_high",
+     "upright"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "hands": [
+     "ladder_hold",
+     "reach_high",
+     "prop",
+     "natural"
+    ]
+   },
+   {
+    "key": "board_kneel",
+    "ko": "패들보드 무릎 꿇고 노 젓기",
+    "family": "low",
+    "en": "kneeling on her paddleboard on calm water, sitting back a little on her heels, reaching forward with a long paddle",
+    "needs": [
+     "board",
+     "water"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "hands": [
+     "paddle_both"
+    ]
+   },
+   {
+    "key": "side_plank",
+    "ko": "옆으로 버티기(사이드 플랭크)",
+    "family": "low",
+    "en": "holding a side plank on a mat — propped on one straight arm with her body in one long line from head to stacked feet, hips lifted off the floor",
+    "needs": [
+     "soft",
+     "floor"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "hands": [
+     "move_arms"
+    ],
+    "outfit": "sportswear"
+   },
+   {
+    "key": "block_crouch",
+    "ko": "출발대 웅크리기",
+    "family": "low",
+    "en": "crouched in the sprinter's set position at the starting blocks — fingertips bridged on the line, feet braced against the blocks, hips raised just above her shoulders",
+    "needs": [
+     "blocks",
+     "upright"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "hands": [
+     "move_arms"
+    ],
+    "outfit": "sportswear"
+   },
+   {
+    "key": "curtsy",
+    "ko": "커튼콜 인사(무릎 굽혀)",
+    "family": "stand",
+    "en": "dropping into a curtain-call curtsy — one foot slipped behind the other, both knees softly bent, her head inclined",
+    "needs": [
+     "k_stage",
+     "upright"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "hands": [
+     "skirt_spread",
+     "chest_hand"
+    ]
+   },
+   {
+    "key": "conduct",
+    "ko": "지휘대에 서기",
+    "family": "stand",
+    "en": "standing on the low podium facing the orchestra, arms lifted a moment before the first beat",
+    "needs": [
+     "podium",
+     "upright"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "hands": [
+     "baton_beat"
+    ]
+   },
+   {
+    "key": "stair_down",
+    "ko": "계단 내려오기",
+    "family": "walk",
+    "en": "walking down the stairs one step at a time, her front foot reaching for the next step",
+    "needs": [
+     "stairs",
+     "upright"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "hands": [
+     "rail",
+     "natural",
+     "prop"
+    ]
+   }
+  ],
+  "hands": [
+   {
+    "key": "ladder_hold",
+    "ko": "사다리 손잡이 잡기",
+    "zone": "chest",
+    "en": "her own {side} hand grips the ladder rail at shoulder height",
+    "postures": [
+     "ladder_climb"
+    ],
+    "needs": [
+     "shelf_high"
+    ]
+   },
+   {
+    "key": "paddle_both",
+    "ko": "두 손으로 노",
+    "zone": "chest",
+    "both": true,
+    "en": "both hands hold the long paddle, its blade dipping into the water beside the board",
+    "postures": [
+     "board_kneel"
+    ],
+    "needs": [
+     "board"
+    ]
+   },
+   {
+    "key": "skirt_spread",
+    "ko": "치맛단 살짝 잡기",
+    "zone": "waist",
+    "both": true,
+    "en": "both hands lightly hold the sides of her skirt or hem out a little",
+    "postures": [
+     "curtsy"
+    ]
+   },
+   {
+    "key": "curtain_open",
+    "ko": "커튼 걷기",
+    "zone": "chest",
+    "both": true,
+    "en": "both hands draw the curtains apart at the window, the light spilling in around her",
+    "postures": [
+     "stand"
+    ],
+    "needs": [
+     "window",
+     "indoor"
+    ]
+   },
+   {
+    "key": "baton_beat",
+    "ko": "지휘봉 첫 박",
+    "zone": "face",
+    "both": true,
+    "en": "her right hand lifts a slim conductor's baton for the first beat, her left hand raised open beside it",
+    "postures": [
+     "conduct"
+    ],
+    "needs": [
+     "podium"
+    ]
+   }
+  ],
+  "hand_postures": {
+   "reach_high": [
+    "ladder_climb"
+   ],
+   "rail": [
+    "stair_down"
+   ]
+  },
+  "presets": [
+   {
+    "key": "ladder_reach_full",
+    "ko": "사다리에 올라 위 칸에 손 뻗기",
+    "posture": "ladder_climb",
+    "support": "none",
+    "frame": "full_body",
+    "body": "front_3q",
+    "head": "turn_side",
+    "camera": "low",
+    "right": "reach_high",
+    "left": "ladder_hold",
+    "legs": "",
+    "gaze": "up",
+    "act": "chore",
+    "start_median": true
+   },
+   {
+    "key": "ladder_look_waist",
+    "ko": "사다리 위에서 내려다보기",
+    "posture": "ladder_climb",
+    "support": "none",
+    "frame": "waist_up",
+    "body": "front_3q",
+    "head": "tilt",
+    "camera": "high",
+    "right": "ladder_hold",
+    "left": "natural",
+    "legs": "",
+    "gaze": "camera",
+    "act": "look",
+    "start_median": true
+   },
+   {
+    "key": "paddle_kneel_env",
+    "ko": "패들보드 무릎 꿇고 노 젓기 — 풍경 속",
+    "posture": "board_kneel",
+    "support": "none",
+    "frame": "environmental",
+    "body": "side",
+    "head": "with_body",
+    "camera": "high",
+    "right": "paddle_both",
+    "left": "paddle_both",
+    "legs": "",
+    "gaze": "horizon",
+    "act": "ride",
+    "places": [
+     "sup_cove",
+     "wake_lake"
+    ],
+    "start_median": true
+   },
+   {
+    "key": "paddle_kneel_full",
+    "ko": "패들보드 무릎 꿇고 노 젓기",
+    "posture": "board_kneel",
+    "support": "none",
+    "frame": "full_body",
+    "body": "front_3q",
+    "head": "with_body",
+    "camera": "eye",
+    "right": "paddle_both",
+    "left": "paddle_both",
+    "legs": "",
+    "gaze": "camera",
+    "act": "ride",
+    "places": [
+     "sup_cove",
+     "wake_lake"
+    ],
+    "start_median": true
+   },
+   {
+    "key": "side_plank_full",
+    "ko": "사이드 플랭크",
+    "posture": "side_plank",
+    "support": "none",
+    "frame": "full_body",
+    "body": "front",
+    "head": "with_body",
+    "camera": "low",
+    "right": "move_arms",
+    "left": "move_arms",
+    "legs": "",
+    "gaze": "camera",
+    "act": "sport",
+    "start_median": true
+   },
+   {
+    "key": "block_set_full",
+    "ko": "출발대에서 웅크린 준비 자세",
+    "posture": "block_crouch",
+    "support": "none",
+    "frame": "full_body",
+    "body": "side",
+    "head": "with_body",
+    "camera": "low",
+    "right": "move_arms",
+    "left": "move_arms",
+    "legs": "",
+    "gaze": "horizon",
+    "act": "sport",
+    "start_median": true
+   },
+   {
+    "key": "curtsy_full",
+    "ko": "커튼콜 인사",
+    "posture": "curtsy",
+    "support": "none",
+    "frame": "full_body",
+    "body": "front",
+    "head": "tilt",
+    "camera": "eye",
+    "right": "skirt_spread",
+    "left": "skirt_spread",
+    "legs": "",
+    "gaze": "camera",
+    "act": "pose",
+    "pose": true,
+    "start_median": true
+   },
+   {
+    "key": "curtsy_waist",
+    "ko": "커튼콜 인사 — 허리 위",
+    "posture": "curtsy",
+    "support": "none",
+    "frame": "waist_up",
+    "body": "front_3q",
+    "head": "tilt",
+    "camera": "eye",
+    "right": "skirt_spread",
+    "left": "skirt_spread",
+    "legs": "",
+    "gaze": "down",
+    "act": "pose",
+    "pose": true,
+    "start_median": true
+   },
+   {
+    "key": "curtain_open_waist",
+    "ko": "창가 커튼 걷기",
+    "posture": "stand",
+    "support": "none",
+    "frame": "waist_up",
+    "body": "rear_3q",
+    "head": "over_shoulder",
+    "camera": "eye",
+    "right": "curtain_open",
+    "left": "curtain_open",
+    "legs": "",
+    "gaze": "camera",
+    "act": "look",
+    "start_median": true
+   },
+   {
+    "key": "curtain_open_full",
+    "ko": "창가 커튼 걷고 밖 보기",
+    "posture": "stand",
+    "support": "none",
+    "frame": "full_body",
+    "body": "front_3q",
+    "head": "turn_side",
+    "camera": "eye",
+    "right": "curtain_open",
+    "left": "curtain_open",
+    "legs": "",
+    "gaze": "window",
+    "act": "look",
+    "start_median": true
+   },
+   {
+    "key": "conduct_beat_three",
+    "ko": "지휘봉 첫 박",
+    "posture": "conduct",
+    "support": "none",
+    "frame": "three_quarter",
+    "body": "side",
+    "head": "over_shoulder",
+    "camera": "low",
+    "right": "baton_beat",
+    "left": "baton_beat",
+    "legs": "",
+    "gaze": "camera",
+    "act": "ready",
+    "start_median": true
+   },
+   {
+    "key": "conduct_beat_waist",
+    "ko": "지휘봉 첫 박 — 허리 위",
+    "posture": "conduct",
+    "support": "none",
+    "frame": "waist_up",
+    "body": "front_3q",
+    "head": "with_body",
+    "camera": "low",
+    "right": "baton_beat",
+    "left": "baton_beat",
+    "legs": "",
+    "gaze": "horizon",
+    "act": "ready",
+    "start_median": true
+   },
+   {
+    "key": "stair_down_full",
+    "ko": "계단 내려오기",
+    "posture": "stair_down",
+    "support": "none",
+    "frame": "full_body",
+    "body": "front",
+    "head": "with_body",
+    "camera": "low",
+    "right": "rail",
+    "left": "natural",
+    "legs": "",
+    "gaze": "camera",
+    "act": "walk",
+    "start_median": true
+   },
+   {
+    "key": "stair_down_env",
+    "ko": "계단 내려오기 — 풍경 속",
+    "posture": "stair_down",
+    "support": "none",
+    "frame": "environmental",
+    "body": "front_3q",
+    "head": "turn_side",
+    "camera": "eye",
+    "right": "natural",
+    "left": "natural",
+    "legs": "",
+    "gaze": "down",
+    "act": "walk",
+    "start_median": true
+   }
+  ]
+ }
 }

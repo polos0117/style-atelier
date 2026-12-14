@@ -658,6 +658,7 @@
       if (o.fams && o.fams.indexOf(scene.ofam) < 0) return false;
       if (o.frames && scene.frame && o.frames.indexOf(scene.frame) < 0) return false;
       if (o.eras && scene.era && o.eras.indexOf(scene.era) < 0) return false;
+      if (o.worlds && !(opts.world && o.worlds.indexOf(opts.world) >= 0 && (!opts.inWorld || opts.inWorld(scene)))) return false;   /* 세계 원단(2026-12-14) — 그 세계 묶음의 세계 안 컷에서만 */
       if (!wearOk(t, scene, o)) return false;
       var n = re(o.needs), c = re(o.clash);
       if (n && !n.test(en)) return false;
@@ -710,8 +711,12 @@
      옷 색 줄에 「in <색> with <무늬>」 로 엮는다 — 줄 수는 그대로. 민무늬(en 없음) · 무늬 없는 옷 · 색 묶음이 그 자체로 무늬(colorKey 'pattern')면 '' */
   function patternText(t, scene, colorKey) {
     var S = (t.v2 && t.v2.outfit_style) || {}, A = (S.axes || {}).pattern, k = scene && scene.ostyle && scene.ostyle.pattern;
-    if (!A || !k || colorKey === 'pattern') return '';
-    var o = by(A.options, k); return (o && o.en) || '';
+    var o = A && k && colorKey !== 'pattern' ? by(A.options, k) : null;
+    if (o && o.en) return o.en;
+    /* 배색 위치(2026-12-14 — 표 outfit_style.axes.placement, line 'color'): 무늬가 없을 때만 같은 자리에 「with <배색>」. 묶음 색이 그 배색과 안 맞으면(not_colors — 투톤 · 블록 · 무늬 묶음) 안 싣는다 */
+    var P = (S.axes || {}).placement, pk = scene && scene.ostyle && scene.ostyle.placement, po = P && pk ? by(P.options, pk) : null;
+    if (!po || !po.en || (colorKey && (P.not_colors || []).indexOf(colorKey) >= 0)) return '';
+    return po.en;
   }
   /* 한 묶음 — 축마다 rate 몫으로 얹고, 묶음 + 앞 기록(old)에서 덜 쓴 것부터. 맞는 꾸밈(이미 있는 scene.ostyle)은 둔다 */
   function spreadStyles(t, scenes, rnd, old, opts) {
@@ -724,9 +729,18 @@
       if (!styleable(t, sc)) { delete sc.ostyle; return; }
       var st = {}, prev = sc.ostyle || {};
       (S.order || []).forEach(function (ax) {
-        var A = S.axes[ax], ok = styleOpts(t, sc, ax, opts), keys = ok.map(function (o) { return o.key; });
+        var A = S.axes[ax], ok = styleOpts(t, sc, ax, opts);
+        /* excl(2026-12-14 배색 위치) — 그 축들 가운데 글이 있는 값이 이미 얹혔으면 이 축은 안 얹는다(무늬와 배색 위치가 한 줄에 겹치지 않게) */
+        if ((A.excl || []).some(function (x) { var B = S.axes[x], o = B && st[x] ? by(B.options, st[x]) : null; return !!(o && o.en); })) ok = [];
+        var keys = ok.map(function (o) { return o.key; });
         if (prev[ax] && keys.indexOf(prev[ax]) >= 0) { st[ax] = prev[ax]; used[ax][st[ax]] = (used[ax][st[ax]] || 0) + 1; return; }
         if (!keys.length || rnd() >= (A.rate == null ? 0.5 : A.rate)) return;
+        /* 세계 원단 몫(2026-12-14 사용자 「재질은 100% 다 그 세계쪽으로 몰기보다는 일정 비로 적용하는게 나을거 같아」) — 세계 값(worlds)이 되는 컷에서만
+           world_rate 로 세계 쪽 · 공통 쪽을 먼저 가르고, 그 안에서 덜 쓴 것. 고른 쪽이 비면 다른 쪽. 세계 값이 없는 컷은 난수를 더 쓰지 않는다(옛 계획 그대로) */
+        if (A.world_rate != null) {
+          var wk = ok.filter(function (o) { return !!o.worlds; }).map(function (o) { return o.key; }), ck = keys.filter(function (k) { return wk.indexOf(k) < 0; });
+          if (wk.length) { var toW = rnd() < A.world_rate; keys = (toW ? wk : ck).length ? (toW ? wk : ck) : (toW ? ck : wk); }
+        }
         /* weight(2026-11-29 무늬 — 민무늬가 자주 나오게): 무게가 있는 축은 쓴 횟수 ÷ 무게가 가장 작은 것에서 1 안쪽인 값들 가운데 무게 비례로 뽑는다
            (새 묶음 — 다 0 — 에서도 민무늬가 무게만큼 자주, 무늬는 한 번 쓰면 다른 무늬가 먼저). 무게가 없는 축은 전과 같다(가장 덜 쓴 것 가운데 고르게) */
         var wt = function (k) { var o = by(A.options, k); return (o && o.weight > 0) ? o.weight : 1; };

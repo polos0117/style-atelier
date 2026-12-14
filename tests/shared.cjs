@@ -66,7 +66,12 @@ let common = '';
     assert.deepEqual(Object.keys(p.worlds).sort(), W.slice().sort(), '공통 장소 세계 글 여섯: ' + p.key);
     assert(!/\bneon\b/i.test(JSON.stringify(p)), '네온 말: ' + p.key);
   }
-  for (const i of X.items) { assert(!keys.has(i.key), '공통 열쇠 겹침: ' + i.key); keys.add(i.key); assert(['workwear', 'homewear', 'everyday'].includes(i.family) && i.ko && i.en, '공통 옷 칸: ' + i.key); }
+  /* 옷 갈래 — 12-13 작업복 · 실내복 · 평상복, 12-14 스트리트 · 수영복 · 운동복 · 란제리풍 · 이브닝 · 레트로(공방에 없는 갈래는 sync 가 건너뛴다) */
+  const FAMS = ['workwear', 'homewear', 'everyday', 'streetwear', 'swimwear', 'active', 'lingerie', 'evening', 'retro'];
+  for (const i of X.items) { assert(!keys.has(i.key), '공통 열쇠 겹침: ' + i.key); keys.add(i.key); assert(FAMS.includes(i.family) && i.ko && i.en, '공통 옷 칸: ' + i.key); }
+  /* v2 칸(2026-12-14) — 추천의 자세 · 손이 원본 v2 나 공방 표에 있는 열쇠인지는 공방 버전2 검사가 본다. 여기선 열쇠 겹침 · places 가 있으면 비어 있지 않은지만 */
+  if (X.v2) { const pk = new Set(); for (const r of X.v2.presets || []) { assert(!pk.has(r.key) && r.posture && (!r.places || r.places.length), '공통 v2 추천 칸: ' + r.key); pk.add(r.key); }
+    for (const k of ['postures', 'hands']) { const ks = new Set(); for (const r of X.v2[k] || []) { assert(!ks.has(r.key) && r.en, '공통 v2 ' + k + ' 칸: ' + r.key); ks.add(r.key); } } }
   const near = Object.keys(X.ateliers).filter(a => fs.existsSync(path.join(SIB, a)));
   if (near.length) {
     const x = cp.spawnSync('node', [path.join(SH, 'sync-casual.cjs'), '--check', ...near.map(a => path.join(SIB, a))], { encoding: 'utf8' });
