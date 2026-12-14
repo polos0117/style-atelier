@@ -1505,6 +1505,148 @@
     "allure"
    ],
    "low": true
+  },
+  {
+   "family": "evening",
+   "key": "ev_leopard_fur_coat",
+   "ko": "레오파드 페이크 퍼 롱코트 · 새틴 슬립",
+   "en": "a long leopard-print faux-fur coat worn open over a black satin slip dress, with pointed heels",
+   "features": [
+    "heels"
+   ]
+  },
+  {
+   "family": "party",
+   "key": "pt_leopard_leather_dress",
+   "ko": "레오파드 가죽 미니 원피스",
+   "en": "a leopard-print leather mini dress with a square neckline, sheer black tights and ankle boots",
+   "features": [
+    "legwear",
+    "cleavage"
+   ]
+  },
+  {
+   "family": "streetwear",
+   "key": "st_leopard_leather_biker",
+   "ko": "레오파드 가죽 바이커 재킷",
+   "en": "a cropped leopard-print leather biker jacket over a black crop top, slim black trousers and chunky boots",
+   "features": [
+    "collar"
+   ]
+  },
+  {
+   "family": "everyday",
+   "key": "dy_leopard_fur_jacket",
+   "ko": "레오파드 퍼 크롭 재킷",
+   "en": "a cropped leopard-print faux-fur jacket over a fitted black turtleneck, high-waisted jeans and ankle boots"
+  },
+  {
+   "family": "winter_knit",
+   "key": "wk_leopard_fur_parka",
+   "ko": "레오파드 퍼 후드 파카",
+   "en": "a hooded leopard-print faux-fur parka over a snug cream ribbed knit dress and fur-lined boots"
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_leopard_bikini",
+   "ko": "레오파드 트라이앵글 비키니",
+   "en": "a leopard-print triangle bikini with a sheer black sarong tied low at the hip"
+  },
+  {
+   "family": "lingerie",
+   "key": "lg_leopard_satin_set",
+   "ko": "레오파드 새틴 브라렛 세트",
+   "en": "a leopard-print satin bralette with matching high-waisted briefs under an open sheer black robe",
+   "features": [
+    "strap"
+   ]
+  },
+  {
+   "family": "dongtan",
+   "key": "dt_leopard_bodycon",
+   "ko": "레오파드 롱슬리브 바디콘",
+   "en": "a long-sleeved leopard-print bodycon mini dress with a deep scoop back and strappy heels",
+   "features": [
+    "heels"
+   ]
+  },
+  {
+   "family": "retro",
+   "key": "rt_leopard_swing_coat",
+   "ko": "60년대 레오파드 퍼 스윙코트",
+   "en": "a 1960s leopard-print faux-fur swing coat over a black shift dress, with a pillbox hat and kitten heels",
+   "features": [
+    "heels"
+   ]
+  },
+  {
+   "family": "editorial",
+   "key": "ed_zebra_pencil",
+   "ko": "지브라 가죽 펜슬 스커트",
+   "en": "a zebra-print leather pencil skirt with a sleek black long-sleeved bodysuit and sculptural heels",
+   "features": [
+    "heels"
+   ],
+   "low": true
+  },
+  {
+   "family": "evening",
+   "key": "ev_python_slit_gown",
+   "ko": "파이톤 무늬 슬릿 드레스",
+   "en": "a python-print satin slip gown in black and silver with a cowl neckline and a high leg slit",
+   "features": [
+    "cleavage"
+   ]
+  },
+  {
+   "family": "party",
+   "key": "pt_snake_leather_mini",
+   "ko": "스네이크 가죽 미니스커트",
+   "en": "a black snakeskin-embossed leather mini skirt with a one-shoulder bodysuit and strappy heels",
+   "features": [
+    "heels"
+   ],
+   "low": true
+  },
+  {
+   "family": "streetwear",
+   "key": "st_croc_trench",
+   "ko": "크록 가죽 트렌치",
+   "en": "a black croc-embossed leather trench coat belted over a short knit dress with knee-high boots",
+   "features": [
+    "collar",
+    "pocket"
+   ]
+  },
+  {
+   "family": "everyday",
+   "key": "dy_tiger_cardigan",
+   "ko": "타이거 무늬 니트 가디건",
+   "en": "a tiger-stripe intarsia knit cardigan buttoned over a black lace camisole, with a leather mini skirt"
+  },
+  {
+   "family": "subculture",
+   "key": "sc_cow_fur_y2k",
+   "ko": "카우 프린트 퍼 재킷 Y2K",
+   "en": "a Y2K look — a cropped black-and-white cow-print faux-fur jacket over a glossy vinyl bra top, a pleated mini skirt and platform boots",
+   "features": [
+    "cleavage"
+   ]
+  },
+  {
+   "family": "party",
+   "key": "pt_white_fox_shrug",
+   "ko": "화이트 페이크 퍼 숄 · 시퀸 미니",
+   "en": "a white faux-fox-fur shrug over a sequined silver mini dress, with strappy heels",
+   "features": [
+    "heels"
+   ]
+  },
+  {
+   "family": "editorial",
+   "key": "ed_mink_leather",
+   "ko": "롱 페이크 밍크 코트 · 가죽 팬츠",
+   "en": "a long chocolate faux-mink coat over a black turtleneck bodysuit and slim leather trousers"
   }
  ],
  "v2": {
