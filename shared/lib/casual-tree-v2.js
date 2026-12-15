@@ -20,7 +20,24 @@
   var BODY_FIX = BODY.filter(function (k) { return k !== 'right' && k !== 'left'; });   /* presetOk 가 바로 「안 된다」 할 수 있는 몸 칸(손 둘은 두 손 자세가 뒤에서 맞춰 줄 수 있다) */
   var V1_ONLY = ['act', 'pose', 'orient', 'lens', 'camera', 'preset', 'cat', 'ex', 'catCustom', 'exCustom'];
 
-  function by(list, key) { for (var i = 0; i < (list || []).length; i++) if (list[i].key === key) return list[i]; return null; }
+  /* 열쇠로 줄 찾기 — 표 배열(자세 · 손 · 소품 동작 · 추천 · 장소 …)은 처음 볼 때 열쇠 → 자리 색인을 지어 둔다(2026-12-15 검사 속도 — 계획기 · 조립부가 줄 하나를 찾을 때마다
+     배열을 처음부터 훑어, 계획 한 번이 두 배 걸렸다). 같은 열쇠가 둘이면 앞의 것(전과 같다). 줄 수가 바뀐 배열은 색인을 다시 짓고, 찾은 줄의 열쇠가 달라졌으면 훑어 찾는다.
+     짧은 배열(몸 방향 · 머리 · 받침 …)과 WeakMap 이 없는 곳은 전처럼 훑는다 */
+  var BY_IDX = typeof WeakMap === 'function' && typeof Map === 'function' ? new WeakMap() : null, BY_MIN = 12;
+  function by(list, key) {
+    if (!list) return null;
+    var n = list.length, i;
+    if (BY_IDX && n > BY_MIN) {
+      var ix = BY_IDX.get(list);
+      if (!ix || ix.n !== n) { ix = { n: n, m: new Map() }; for (i = n - 1; i >= 0; i--) ix.m.set(list[i].key, i); BY_IDX.set(list, ix); }
+      var at = ix.m.get(key);
+      if (at === undefined) return null;
+      if (list[at] && list[at].key === key) return list[at];
+      BY_IDX['delete'](list);   /* 줄이 그 자리에서 바뀌었다 — 아래에서 훑어 찾고 다음에 다시 짓는다 */
+    }
+    for (i = 0; i < n; i++) if (list[i].key === key) return list[i];
+    return null;
+  }
   function has(arr, x) { return (arr || []).indexOf(x) >= 0; }
   /* 두 표를 한 번에 — t = make(버전2 표, 버전1 표) */
   function make(v2, v1) { return { v2: v2, v1: v1 }; }
@@ -1074,17 +1091,18 @@
     if (j >= L.length) return s;
     return L.slice(0, i).concat(L.slice(i, j).filter(function (l) { return !FREE_SUBMIT_DROP.test(l); }), L.slice(j)).join('\n');
   }
-  /* 채운 덩어리 검사 — 「…」 이 남은 설계 줄, Framing 이 Output 줄(긴 꼴은 FRAME 줄)과 다른 비율 · 방향을 말함(검토 I118 — 세로 2:3 출력에 「3:2 wide」). 틀린 것 목록(한국어) */
+  /* 채운 덩어리 검사 — 「…」 이 남은 설계 줄, Framing 이 Output 줄(긴 꼴은 FRAME 줄)과 다른 비율 · 방향을 말함(검토 I118 — 세로 2:3 출력에 「3:2 wide」). 틀린 것 목록.
+     글은 영어로 — 이 파일은 화면도 싣는 모듈이라 한글 말을 두지 않는다(공방 tests/words.cjs 가 막는다, 2026-12-15). 도구(prompt-pack · api-draw)가 그대로 찍는다 */
   function freeCheck(text) {
     var s = String(text || ''), errs = [], out = /^(?:Output: one|FRAME: an?) (vertical|square|horizontal) (\d+:\d+)/m.exec(s), i = s.indexOf('FREE DESIGN: ');
     if (i < 0) return errs;
     var blk = s.slice(i), get = function (h) { var m = new RegExp('^' + h + ': (.*)$', 'm').exec(blk); return m ? m[1].trim() : null; };
-    ['Place', 'Activity', 'Pose', 'Framing', 'Outfit'].forEach(function (h) { var v = get(h); if (v == null) errs.push(h + ' 줄이 없다'); else if (/^…/.test(v)) errs.push(h + ' 줄을 안 채웠다'); });
+    ['Place', 'Activity', 'Pose', 'Framing', 'Outfit'].forEach(function (h) { var v = get(h); if (v == null) errs.push('no ' + h + ' line'); else if (/^…/.test(v)) errs.push(h + ' line not filled in'); });
     var fr = get('Framing') || '';
     if (out && fr) {
-      (fr.match(/\b\d{1,2}\s*:\s*\d{1,2}\b/g) || []).forEach(function (r) { if (r.replace(/\s+/g, '') !== out[2]) errs.push('Framing 이 출력(' + out[2] + ')과 다른 비율 ' + r + ' 을 말한다'); });
-      if (out[1] !== 'horizontal' && /\b(?:landscape|horizontal)\b/i.test(fr)) errs.push('Framing 이 가로 그림을 말한다(출력 ' + out[1] + ' ' + out[2] + ')');
-      if (out[1] !== 'vertical' && /\bvertical\b/i.test(fr)) errs.push('Framing 이 세로 그림을 말한다(출력 ' + out[1] + ' ' + out[2] + ')');
+      (fr.match(/\b\d{1,2}\s*:\s*\d{1,2}\b/g) || []).forEach(function (r) { if (r.replace(/\s+/g, '') !== out[2]) errs.push('Framing names ratio ' + r + ', not the output ratio ' + out[2]); });
+      if (out[1] !== 'horizontal' && /\b(?:landscape|horizontal)\b/i.test(fr)) errs.push('Framing describes a horizontal image (output: ' + out[1] + ' ' + out[2] + ')');
+      if (out[1] !== 'vertical' && /\bvertical\b/i.test(fr)) errs.push('Framing describes a vertical image (output: ' + out[1] + ' ' + out[2] + ')');
     }
     return errs;
   }
