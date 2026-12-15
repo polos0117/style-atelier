@@ -3,6 +3,12 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-15 · claude · 자세 모순 고치기 3 — 직업컷 글 · 소품 동작(C-3 · C-4 · C-5) · 재발 방지 검사와 일하는 법(H-1 · H-3 · H-4)(사용자 작업 지시문 「자세-모순-고치기」)
+- shared/sync-casual.cjs — v2 prop_uses(소품 동작)도 옮긴다
+- shared/data/casual-common.json — prop_uses sig_work(own_only), curtain_open_waist · conduct_beat_three 한글 이름에 「(어깨 너머 돌아보기)」
+- shared/lib/casual-tree-v2.js — useFits: own_only 동작은 직업컷(ownProp)만
+- shared/tests/own-check.cjs · shared/manifest.json — 직업컷 글 × 자세 추천 대조 검사(H-1 · H-3)를 원본으로, 다섯 공방 tests/ 로. 고치기 전 데이터에 돌리면 삼국 37 · 포켓몬 55 · 원소 4 · 도시 1 · 신수 40줄이 걸렸다, 지금 0
+
 ## 2026-12-15 · claude · 자세 모순 고치기 2 — 뒷모습 상황(D) · 옆모습 카메라 쪽 소품(E) · 이것만 든다 × 반응 물건(F) · 조립 지시문 검사(H-2)(사용자 작업 지시문 「자세-모순-고치기」)
 - shared/lib/casual-tree-v2.js — situOk 의 front 줄 · useFits 의 카메라 쪽 동작(옆모습 컷 안)
 - shared/lib/temper.js · shared/data/temper.json — givesAway · tags.gives(gives_note)

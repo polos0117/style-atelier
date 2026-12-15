@@ -155,6 +155,7 @@
     /* 카메라 쪽으로 내미는 · 겨누는 동작(「toward the camera」 — 건배 · 수박 내밀기 · 전단 · 물총 · 의자 돌리기)은 몸이 정면 · 3/4 정면일 때만 — 옆모습은 얼굴이 옆인데 팔만 카메라로 꺾였다(2026-12-15 자세 모순 고치기 E). 표에 칸이 없어도 글로 본다 */
     if (bdU && bdU.profile_face && (u.to_camera || /\b(?:toward|towards|at|to) the (?:camera|lens)\b/i.test(String(u.en || '')))) return false;
     if (HANDS_OF[u.kind] !== u.hands || u.hands !== (n === 2 ? 'both' : 'one')) return false;
+    if (u.own_only && !scene.ownProp) return false;   /* 직업컷만 쓰는 동작(sig_work — 손 자리는 장면 메모가 정한다, 2026-12-15 자세 모순 C-4) */
     if (scene.kind && u.kind !== scene.kind) return false;
     /* 추천이 소품 동작을 못박으면(presets[].uses) 그 동작만 — 「퉁소 불기」 추천에 찻잔이 잡혔다(2026-11-26) */
     var pu = scene.preset && preset(t, scene.preset);

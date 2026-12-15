@@ -70,6 +70,7 @@ function apply(dir, conf) {
     for (const [pl, fs_] of Object.entries(V.place_has || {})) if (t2.places[pl]) for (const x of fs_) if (!t2.places[pl].includes(x)) t2.places[pl].push(x);
     for (const r of V.postures || []) up(t2.postures, r);
     for (const r of V.hands || []) up(t2.hands, r);
+    for (const r of V.prop_uses || []) up(t2.prop_uses, r);   /* 소품 동작(2026-12-15 — sig_work: 두 손으로 직업 도구를 쓰는 직업컷, 쥐는 자리는 장면 메모가) */
     for (const [k, ps] of Object.entries(V.hand_postures || {})) { const h = t2.hands.find(x => x.key === k); if (h && h.postures) for (const x of ps) if (!h.postures.includes(x)) h.postures.push(x); }
     for (const r of V.presets || []) {
       const row = JSON.parse(JSON.stringify(r));

@@ -1650,7 +1650,7 @@
   }
  ],
  "v2": {
-  "note": "버전2 표(자세 · 손 · 추천) — 2026-12-14 사용자 「응 순서대로 진행해줘」(사다리 · 패들보드 무릎 · 사이드 플랭크 · 출발대 · 커튼콜 인사 · 지휘 · 계단 내려오기, 손 커튼 걷기 · 지휘봉 첫 박). ateliers 의 v2 가 참인 공방만. has 는 없을 때만 더하고, place_has 는 그 장소가 있으면 특징을 덧붙인다. hand_postures 는 이미 있는 손이 받는 자세에 덧붙인다. presets.places 는 그 공방에 있는 장소만(없으면 그 추천을 넣지 않는다) · 2026-12-15 다리 자세 열(사용자 「새 다리 자세 진행」 — 지시문 검토 구도 제안: 하반신이 보이는 컷에 다리 동작이 서기 · 걷기뿐) — 한쪽 다리 뒤로 접기 · 징검다리 · 웅덩이 뛰기 · 해먹 · 벤치 눕기 · 빙글 돌기 · 뛰어오르기 · 달리기 · 얕은 물 차기 · 앉아 구두 신기, 장소 특징 stones · hammock · bench · wade(place_has)",
+  "note": "버전2 표(자세 · 손 · 추천) — 2026-12-14 사용자 「응 순서대로 진행해줘」(사다리 · 패들보드 무릎 · 사이드 플랭크 · 출발대 · 커튼콜 인사 · 지휘 · 계단 내려오기, 손 커튼 걷기 · 지휘봉 첫 박). ateliers 의 v2 가 참인 공방만. has 는 없을 때만 더하고, place_has 는 그 장소가 있으면 특징을 덧붙인다. hand_postures 는 이미 있는 손이 받는 자세에 덧붙인다. presets.places 는 그 공방에 있는 장소만(없으면 그 추천을 넣지 않는다) · 2026-12-15 다리 자세 열(사용자 「새 다리 자세 진행」 — 지시문 검토 구도 제안: 하반신이 보이는 컷에 다리 동작이 서기 · 걷기뿐) — 한쪽 다리 뒤로 접기 · 징검다리 · 웅덩이 뛰기 · 해먹 · 벤치 눕기 · 빙글 돌기 · 뛰어오르기 · 달리기 · 얕은 물 차기 · 앉아 구두 신기, 장소 특징 stones · hammock · bench · wade(place_has) · 2026-12-15 prop_uses(소품 동작 — sig_work)",
   "has": {
    "podium": {
     "ko": "지휘대",
@@ -2374,7 +2374,7 @@
    },
    {
     "key": "curtain_open_waist",
-    "ko": "창가 커튼 걷기",
+    "ko": "창가 커튼 걷기 (어깨 너머 돌아보기)",
     "posture": "stand",
     "support": "none",
     "frame": "waist_up",
@@ -2406,7 +2406,7 @@
    },
    {
     "key": "conduct_beat_three",
-    "ko": "지휘봉 첫 박",
+    "ko": "지휘봉 첫 박 (어깨 너머 돌아보기)",
     "posture": "conduct",
     "support": "none",
     "frame": "three_quarter",
@@ -2627,6 +2627,51 @@
     "gaze": "down",
     "act": "fix",
     "start_median": true
+   }
+  ],
+  "prop_uses": [
+   {
+    "key": "sig_work",
+    "prop": "signature",
+    "kind": "both",
+    "hands": "both",
+    "zone": "chest",
+    "ko": "두 손으로 직업 도구 쓰기(장면 메모대로)",
+    "en": "works with {prop}",
+    "grip": {
+     "right": "does the work exactly as the scene note describes",
+     "left": "helps or steadies exactly as the scene note describes"
+    },
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "lean_wall",
+     "lean_rail",
+     "walk",
+     "sit_chair",
+     "sit_edge",
+     "sit_floor",
+     "kneel",
+     "squat",
+     "recline",
+     "lie_side",
+     "lie_front",
+     "lean_counter",
+     "sit_lean",
+     "sit_sideways",
+     "half_kneel",
+     "step_up"
+    ],
+    "note": "2026-12-15 사용자 작업 지시문 「자세-모순-고치기」 C-4 · C-5 — sig_both 의 「오른손 한쪽 · 왼손 다른 쪽」 은 두 손으로 일하는(연주 · 깎기 · 새기기 · 크랭크) 직업컷 글과 부딪혔다. 손 자리는 직업컷 장면 메모(activity)가 정한다",
+    "own_only": true
    }
   ]
  }
