@@ -824,7 +824,8 @@
     var i = String(key).indexOf('.'); if (i < 0) return null;
     var tp = by(v2.event_templates || [], key.slice(0, i)), pr = tp && by(v2.props || [], key.slice(i + 1));
     if (!tp || !pr) return null;
-    var noun = String(pr.en || pr.key).replace(/^(a|an|the)\s+/i, ''), fillT = function (x) { return String(x).replace(/\{her\}/g, 'her ' + noun).replace(/\{her_gift\}/g, pr.en || noun).replace(/\{prop\}/g, pr.ko || noun); };
+    /* 소품 글은 첫 쉼표 앞까지(2026-12-15 지시문 검토 C433 — 「…, its brim edge glowing faintly with both hands」 처럼 꾸밈말이 손 동작과 물건 사이에 끼었다) */
+    var gift = String(pr.en || pr.key).split(/,\s/)[0], noun = gift.replace(/^(a|an|the)\s+/i, ''), fillT = function (x) { return String(x).replace(/\{her\}/g, 'her ' + noun).replace(/\{her_gift\}/g, gift).replace(/\{prop\}/g, pr.ko || noun); };
     return Object.assign({}, tp, { key: key, template: tp.key, prop: pr.key, ko: fillT(tp.ko), en: fillT(tp.en), world: tp.world ? fillT(tp.world) : '' });
   }
   /* 틀에 끼울 수 있는 소품 — rx(그 꼴만) · not_rx(그 꼴은 빼고) · event_prop_skip(손에 쥐는 물건이 아닌 것 — 모든 틀) */
@@ -1039,6 +1040,16 @@
   /* 화면비 → [가로, 세로]. 모르는 값은 2:3 */
   function aspectSize(t, aspect) { var S = aspectSizes(t), s = S[aspect] || S['2:3'] || ASPECT_SIZES['2:3']; return [s[0], s[1]]; }
 
+  /* 소품 동작 글(2026-12-15 지시문 검토 C433) — 동작 글(prop_uses en)의 {prop} 자리가 문장 가운데이고 소품 글에 쉼표 · 「 — 」 꾸밈이 있으면 첫 마디만 자리에 넣고
+     꾸밈은 문장 끝에 「 — 」 로 붙인다(「holds a sun hat of fibre-optic straw, its brim edge glowing faintly at chest height」 → 「holds a sun hat of fibre-optic straw at chest height — its brim edge glowing faintly」) */
+  function propAction(useEn, thing) {
+    var u = String(useEn || ''), t = String(thing || ''), at = u.indexOf('{prop}');
+    if (at < 0) return u;
+    var m = /,\s|\s—\s/.exec(t), tail = u.slice(at + 6);
+    if (!m || !/\S/.test(tail.replace(/[.\s]+$/, ''))) return u.replace('{prop}', t);
+    var head = t.slice(0, m.index), rest = t.slice(m.index + m[0].length).replace(/[.\s]+$/, ''), dot = /\.\s*$/.test(u) ? '.' : '';
+    return u.slice(0, at) + head + tail.replace(/[.\s]+$/, '') + ' — ' + rest + dot;
+  }
   /* 자유 설계 제출본(2026-12-15 — 지시문 검토 4묶음, 사용자 「4번 묶음 진행」). 채운 지시문의 FREE DESIGN 덩어리(「FREE DESIGN:」 줄 ~ 첫 「Outfit:」 줄)에서
      설계하는 쪽에게만 쓰는 줄 — 설계 주문 머리 · 피할 최근 장면 · 자주 쓴 소품 · 사건 종류 · 사건 거리 · 기질 · 옷 갈래 · 같은 묶음 옷 말고 · 열린 상황 목록 — 을 빼고 그림 모델에 보낸다.
      채운 장면 줄(Place · Activity · Pose · Framing · Outfit), 정한 시간대 · 표 상황(right now) · 세계 원단(WORLD STYLE), 맡은 쪽이 더 쓴 줄은 남는다.
@@ -1067,7 +1078,7 @@
     return errs;
   }
 
-  root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventPose: eventPose, eventRepose: eventRepose, EVENT_POSE_OK: EVENT_POSE_OK, EVENT_BODY_OFF: EVENT_BODY_OFF, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText, fitOutfit: fitOutfit, frameQuota: frameQuota, frameAlloc: frameAlloc, frameCap: frameCap, freeSubmit: freeSubmit, freeCheck: freeCheck, FREE_SUBMIT_DROP: FREE_SUBMIT_DROP,
+  root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventPose: eventPose, eventRepose: eventRepose, EVENT_POSE_OK: EVENT_POSE_OK, EVENT_BODY_OFF: EVENT_BODY_OFF, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText, fitOutfit: fitOutfit, frameQuota: frameQuota, frameAlloc: frameAlloc, frameCap: frameCap, freeSubmit: freeSubmit, freeCheck: freeCheck, FREE_SUBMIT_DROP: FREE_SUBMIT_DROP, propAction: propAction,
     era: era, place: place, family: family, item: item, posture: posture, support: support, hand: hand, leg: leg, legText: legText, kidsOutfitOk: kidsOutfitOk, prop: prop, use: use, preset: preset,
     frame: frame, lens: lens, placeHas: placeHas, placeOk: placeOk, bannedV2: bannedV2, companionAt: companionAt, animalsAt: animalsAt, expand: expand, propAt: propAt, farBanned: farBanned, features: features, awkward: awkward,
     candidates: candidates, allPlaces: allPlaces, weatherAwkward: weatherAwkward, useFits: useFits, uses: uses, sceneFeatures: sceneFeatures, signatureHold: signatureHold, FEATURES: FEATURES, propSides: propSides, why: why, choices: choices, unlocked: unlocked, repair: repair, set: set,

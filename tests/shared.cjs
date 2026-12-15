@@ -95,6 +95,10 @@ let freeOk = '';
   assert.equal(C2.freeCheck(t.replace('in front', 'in front, 3:2 wide landscape')).length, 2, '출력과 다른 비율 · 방향(I118)');
   assert.deepEqual(C2.freeCheck(t.replace('in front', 'in front, vertical 2:3')), [], '같은 비율 · 방향은 된다');
   assert.equal(C2.freeCheck(t.replace('Output: one vertical 2:3 image, 1024×1536.', 'FRAME: a vertical 2:3 (1024×1536) image.').replace('in front', 'in front, 16:9')).length, 1, '긴 꼴 FRAME 줄의 비율');
-  freeOk = ' · 자유 설계 제출본';
+  /* 소품 동작 글(2026-12-15 검토 C433) — 꾸밈은 문장 끝으로 */
+  assert.equal(C2.propAction('holds {prop} at chest height', 'a sun hat of fibre-optic straw, its brim glowing faintly'), 'holds a sun hat of fibre-optic straw at chest height — its brim glowing faintly');
+  assert.equal(C2.propAction('raises {prop}', 'a teacup, steaming'), 'raises a teacup, steaming', '자리가 끝이면 그대로');
+  assert.equal(C2.propAction('holds {prop} at chest height', 'a teacup'), 'holds a teacup at chest height');
+  freeOk = ' · 자유 설계 제출본 · 소품 동작 글';
 }
 console.log('PASS shared: 원본 ' + M.files.length + '개 · 옆 공방 ' + here.length + '곳 사본 ' + n + '개 = 원본 · 즐겨찾기 가득 · 저장 공간' + raised + common + freeOk);
