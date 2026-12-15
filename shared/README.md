@@ -8,6 +8,7 @@
   - `node shared/sync.cjs` — manifest 의 공방 전부(옆 폴더 `../<공방>`, 없는 폴더는 건너뜀)에 원본을 쓴다
   - `node shared/sync.cjs ../pkm-atelier ../city-atelier` — 그 공방만
   - `node shared/sync.cjs --check` — 쓰지 않고 다른 사본만 찍는다(다르면 1로 끝남)
+- `tools/check.cjs` — 검사 고르개(2026-12-15 사용자 「검사 비율 줄여줘」). 공방에서 `node tools/check.cjs` 한 줄로 바꾼 파일에 걸린 검사만 돌린다(이미 통과한 것 건너뜀 · 무거운 검사는 짝 파일이 바뀔 때만). 공방마다 다른 것(무거운 검사 · 짝 · 환경 변수)은 그 공방 `tests/check.json`. 도구 검사는 여기 `node tests/check-tool.cjs`
 - 대조 검사는 여기 `node tests/shared.cjs` 하나(공방마다 검사를 두지 않는다 — 「검사는 바꾼 만큼만」). 옮긴 뒤엔 그 파일을 쓰는 공방의 검사(일상컷 트리 · 계획기 · 지시문 · 화면)를 돌리고 공방마다 커밋한다.
 
 `core/`(낱말)와 다른 점: core 는 공방 파일 끝에 블록을 덧대고 공방에 있는 열쇠만 덮지만, 여기는 **파일 통째**다. 그래서 공방마다 다른 규칙은 코드에 두지 않고 그 공방 표(data/…)에 둔다 — 모듈은 표가 있으면 따르고, 없으면 안 거른다.
