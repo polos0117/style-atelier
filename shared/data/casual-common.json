@@ -1650,7 +1650,7 @@
   }
  ],
  "v2": {
-  "note": "버전2 표(자세 · 손 · 추천) — 2026-12-14 사용자 「응 순서대로 진행해줘」(사다리 · 패들보드 무릎 · 사이드 플랭크 · 출발대 · 커튼콜 인사 · 지휘 · 계단 내려오기, 손 커튼 걷기 · 지휘봉 첫 박). ateliers 의 v2 가 참인 공방만. has 는 없을 때만 더하고, place_has 는 그 장소가 있으면 특징을 덧붙인다. hand_postures 는 이미 있는 손이 받는 자세에 덧붙인다. presets.places 는 그 공방에 있는 장소만(없으면 그 추천을 넣지 않는다)",
+  "note": "버전2 표(자세 · 손 · 추천) — 2026-12-14 사용자 「응 순서대로 진행해줘」(사다리 · 패들보드 무릎 · 사이드 플랭크 · 출발대 · 커튼콜 인사 · 지휘 · 계단 내려오기, 손 커튼 걷기 · 지휘봉 첫 박). ateliers 의 v2 가 참인 공방만. has 는 없을 때만 더하고, place_has 는 그 장소가 있으면 특징을 덧붙인다. hand_postures 는 이미 있는 손이 받는 자세에 덧붙인다. presets.places 는 그 공방에 있는 장소만(없으면 그 추천을 넣지 않는다) · 2026-12-15 다리 자세 열(사용자 「새 다리 자세 진행」 — 지시문 검토 구도 제안: 하반신이 보이는 컷에 다리 동작이 서기 · 걷기뿐) — 한쪽 다리 뒤로 접기 · 징검다리 · 웅덩이 뛰기 · 해먹 · 벤치 눕기 · 빙글 돌기 · 뛰어오르기 · 달리기 · 얕은 물 차기 · 앉아 구두 신기, 장소 특징 stones · hammock · bench · wade(place_has)",
   "has": {
    "podium": {
     "ko": "지휘대",
@@ -1659,11 +1659,84 @@
    "blocks": {
     "ko": "육상 출발대",
     "en": "starting blocks set on a running track"
+   },
+   "stones": {
+    "ko": "징검다리 돌",
+    "en": "a line of flat stepping stones across shallow water"
+   },
+   "hammock": {
+    "ko": "해먹",
+    "en": "a woven hammock slung between two posts or trees"
+   },
+   "bench": {
+    "ko": "야외 벤치",
+    "en": "a long outdoor bench with wooden slats"
+   },
+   "wade": {
+    "ko": "발 담글 얕은 물가",
+    "en": "a shallow water's edge to wade in, shin-deep"
    }
   },
   "place_has": {
    "sports_track": [
     "blocks"
+   ],
+   "water_river": [
+    "stones",
+    "wade"
+   ],
+   "park_pond": [
+    "stones",
+    "bench"
+   ],
+   "rock_pools": [
+    "stones",
+    "wade"
+   ],
+   "water_waterfall": [
+    "stones",
+    "wade"
+   ],
+   "travel_trail": [
+    "stones"
+   ],
+   "water_beach": [
+    "hammock",
+    "wade"
+   ],
+   "travel_camp": [
+    "hammock"
+   ],
+   "glamping_deck": [
+    "hammock"
+   ],
+   "water_resort": [
+    "hammock"
+   ],
+   "lodge_terrace": [
+    "hammock",
+    "bench"
+   ],
+   "home_balcony": [
+    "hammock"
+   ],
+   "street_park": [
+    "bench"
+   ],
+   "street_bus_stop": [
+    "bench"
+   ],
+   "travel_rural_station": [
+    "bench"
+   ],
+   "pet_dove_square": [
+    "bench"
+   ],
+   "street_bike_path": [
+    "bench"
+   ],
+   "travel_lake": [
+    "wade"
    ]
   },
   "postures": [
@@ -1824,6 +1897,257 @@
      "natural",
      "prop"
     ]
+   },
+   {
+    "key": "leg_kick_back",
+    "ko": "한쪽 다리 뒤로 접어 서기",
+    "family": "stand",
+    "en": "standing on one leg, the other knee bent so that foot kicks up lightly behind her, toes pointed, her weight easy on the standing leg",
+    "needs": [
+     "upright"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "hands": [
+     "natural",
+     "prop",
+     "wave",
+     "hair_tuck",
+     "balance_both"
+    ]
+   },
+   {
+    "key": "stepping_stones",
+    "ko": "징검다리 건너기",
+    "family": "walk",
+    "en": "stepping across a line of flat stepping stones over the shallow water, one foot landing on the next stone and the other lifting from the last, arms held a little out for balance",
+    "needs": [
+     "stones",
+     "upright"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "hands": [
+     "balance_both",
+     "natural",
+     "prop"
+    ]
+   },
+   {
+    "key": "puddle_hop",
+    "ko": "웅덩이 뛰어넘기",
+    "family": "walk",
+    "en": "hopping over a rain puddle mid-stride, her back foot just leaving the wet ground and her front foot reaching for the far side, the puddle mirroring her",
+    "needs": [
+     "k_street",
+     "sky",
+     "upright"
+    ],
+    "not_has": [
+     "indoor"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "hands": [
+     "balance_both",
+     "natural",
+     "prop"
+    ]
+   },
+   {
+    "key": "hammock_lie",
+    "ko": "해먹에 누워 흔들리기",
+    "family": "lie",
+    "en": "lying back in a woven hammock slung between two posts, swaying gently",
+    "needs": [
+     "hammock"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "full_body",
+     "environmental"
+    ],
+    "legs_en": "one knee drawn up, the other leg dangling loosely over the side of the hammock, its foot swinging in the air",
+    "not_bodies": [
+     "rear_3q",
+     "back"
+    ],
+    "hands": [
+     "behind_head",
+     "natural",
+     "prop",
+     "chest_hand"
+    ]
+   },
+   {
+    "key": "bench_lie",
+    "ko": "벤치에 누워 한쪽 무릎 세우기",
+    "family": "lie",
+    "en": "lying on her back along an outdoor bench",
+    "needs": [
+     "bench"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "full_body",
+     "environmental"
+    ],
+    "legs_en": "one knee raised with its foot flat on the bench slats, the other leg stretched long along the bench",
+    "not_bodies": [
+     "rear_3q",
+     "back"
+    ],
+    "hands": [
+     "behind_head",
+     "natural",
+     "prop",
+     "chest_hand"
+    ]
+   },
+   {
+    "key": "spin_twirl",
+    "ko": "빙글 돌기",
+    "family": "stand",
+    "en": "spinning on the spot mid-turn, up on the ball of one foot while the other lifts off the ground, her hem and hair flaring out with the turn",
+    "needs": [
+     "upright"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "hands": [
+     "balance_both",
+     "natural",
+     "prop"
+    ]
+   },
+   {
+    "key": "jump_up",
+    "ko": "신나서 뛰어오르기",
+    "family": "stand",
+    "en": "caught at the top of a joyful jump, both feet off the ground and her knees tucked up behind her, hair lifting",
+    "needs": [
+     "upright",
+     "sky"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "hands": [
+     "balance_both",
+     "wave",
+     "natural",
+     "prop"
+    ]
+   },
+   {
+    "key": "run",
+    "ko": "달리기",
+    "family": "walk",
+    "en": "running mid-stride, her front foot striking the ground and her back heel kicked up high behind her",
+    "needs": [
+     "upright"
+    ],
+    "needs_any": [
+     "run_path",
+     "k_street",
+     "k_nature"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "hands": [
+     "natural",
+     "prop",
+     "wave"
+    ]
+   },
+   {
+    "key": "wade_kick",
+    "ko": "얕은 물에서 물 차기",
+    "family": "stand",
+    "en": "standing shin-deep in the shallows, kicking up a bright arc of spray with one foot, her weight on the other leg",
+    "needs": [
+     "wade",
+     "upright"
+    ],
+    "not_has": [
+     "indoor",
+     "aboard"
+    ],
+    "supports": [
+     "none"
+    ],
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "hands": [
+     "balance_both",
+     "natural",
+     "prop"
+    ]
+   },
+   {
+    "key": "shoe_change",
+    "ko": "앉아 구두 신기",
+    "family": "sit",
+    "en": "perched on an edge or step, one foot raised and crossed over her other knee as she slips her high-heeled shoe back on",
+    "supports": [
+     "hip_edge"
+    ],
+    "frames": [
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "outfit": "heels",
+    "hands": [
+     "shoe_on",
+     "natural"
+    ],
+    "needs": [
+     "edge"
+    ]
    }
   ],
   "hands": [
@@ -1896,6 +2220,17 @@
    ],
    "rail": [
     "stair_down"
+   ],
+   "balance_both": [
+    "leg_kick_back",
+    "stepping_stones",
+    "puddle_hop",
+    "spin_twirl",
+    "jump_up",
+    "wade_kick"
+   ],
+   "shoe_on": [
+    "shoe_change"
    ]
   },
   "presets": [
@@ -2131,6 +2466,166 @@
     "legs": "",
     "gaze": "down",
     "act": "walk",
+    "start_median": true
+   },
+   {
+    "key": "leg_kick_back_full",
+    "ko": "한쪽 다리 뒤로 접고 손 흔들기",
+    "posture": "leg_kick_back",
+    "support": "none",
+    "frame": "full_body",
+    "body": "front_3q",
+    "head": "tilt",
+    "camera": "eye",
+    "right": "wave",
+    "left": "natural",
+    "legs": "",
+    "gaze": "camera",
+    "act": "pose",
+    "start_median": true
+   },
+   {
+    "key": "stepping_stones_full",
+    "ko": "징검다리 건너기",
+    "posture": "stepping_stones",
+    "support": "none",
+    "frame": "full_body",
+    "body": "front_3q",
+    "head": "turn_side",
+    "camera": "high",
+    "right": "balance_both",
+    "left": "balance_both",
+    "legs": "",
+    "gaze": "down",
+    "act": "walk",
+    "start_median": true
+   },
+   {
+    "key": "puddle_hop_full",
+    "ko": "웅덩이 뛰어넘기",
+    "posture": "puddle_hop",
+    "support": "none",
+    "frame": "full_body",
+    "body": "side",
+    "head": "with_body",
+    "camera": "low",
+    "right": "balance_both",
+    "left": "balance_both",
+    "legs": "",
+    "gaze": "down",
+    "act": "walk",
+    "start_median": true
+   },
+   {
+    "key": "hammock_lie_full",
+    "ko": "해먹에 누워 흔들리기",
+    "posture": "hammock_lie",
+    "support": "none",
+    "frame": "full_body",
+    "body": "front",
+    "head": "with_body",
+    "camera": "high",
+    "right": "behind_head",
+    "left": "natural",
+    "legs": "",
+    "gaze": "camera",
+    "act": "rest",
+    "start_median": true
+   },
+   {
+    "key": "bench_lie_full",
+    "ko": "벤치에 누워 무릎 세우기",
+    "posture": "bench_lie",
+    "support": "none",
+    "frame": "full_body",
+    "body": "front",
+    "head": "turn_side",
+    "camera": "high",
+    "right": "behind_head",
+    "left": "chest_hand",
+    "legs": "",
+    "gaze": "up",
+    "act": "rest",
+    "start_median": true
+   },
+   {
+    "key": "spin_twirl_full",
+    "ko": "빙글 돌기",
+    "posture": "spin_twirl",
+    "support": "none",
+    "frame": "full_body",
+    "body": "front_3q",
+    "head": "tilt",
+    "camera": "eye",
+    "right": "balance_both",
+    "left": "balance_both",
+    "legs": "",
+    "gaze": "camera",
+    "act": "pose",
+    "start_median": true
+   },
+   {
+    "key": "jump_up_env",
+    "ko": "뛰어오르기 — 풍경 속",
+    "posture": "jump_up",
+    "support": "none",
+    "frame": "environmental",
+    "body": "front",
+    "head": "with_body",
+    "camera": "low",
+    "right": "wave",
+    "left": "natural",
+    "legs": "",
+    "gaze": "camera",
+    "act": "pose",
+    "start_median": true
+   },
+   {
+    "key": "run_lookback",
+    "ko": "달리다 뒤돌아보기",
+    "posture": "run",
+    "support": "none",
+    "frame": "full_body",
+    "body": "rear_3q",
+    "head": "over_shoulder",
+    "camera": "eye",
+    "right": "natural",
+    "left": "natural",
+    "legs": "",
+    "gaze": "camera",
+    "act": "walk",
+    "start_median": true
+   },
+   {
+    "key": "wade_kick_full",
+    "ko": "얕은 물에서 물 차기",
+    "posture": "wade_kick",
+    "support": "none",
+    "frame": "full_body",
+    "body": "front_3q",
+    "head": "with_body",
+    "camera": "eye",
+    "right": "balance_both",
+    "left": "balance_both",
+    "legs": "",
+    "gaze": "down",
+    "act": "pose",
+    "start_median": true
+   },
+   {
+    "key": "shoe_change_full",
+    "ko": "앉아 구두 신기",
+    "posture": "shoe_change",
+    "support": "hip_edge",
+    "frame": "full_body",
+    "body": "front_3q",
+    "head": "turn_side",
+    "camera": "eye",
+    "right": "shoe_on",
+    "left": "natural",
+    "legs": "",
+    "gaze": "down",
+    "act": "fix",
     "start_median": true
    }
   ]

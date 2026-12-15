@@ -3,6 +3,9 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-15 · claude · 새 다리 자세 열 — 공통 v2 자세 · 장소 특징 · 추천(사용자 「새 다리 자세 진행」)
+- shared/data/casual-common.json — v2 자세 열(leg_kick_back · stepping_stones · puddle_hop · hammock_lie · bench_lie · spin_twirl · jump_up · run · wade_kick · shoe_change), has 넷(stones · hammock · bench · wade)과 place_has, hand_postures(balance_both · shoe_on), 추천 열 — 지시문 검토 구도 제안(하반신이 보이는 컷에 다리 동작이 서기 · 걷기뿐)
+
 ## 2026-12-15 · claude · 지시문 검토 5묶음 — 시간 · 날씨 · 재질 · 소품 글 순서(사용자 「응 진행해줘」)
 - shared/lib/casual-tree-v2.js — propAction(소품 동작 글 꾸밈은 문장 끝으로), 사건 틀 소품 글은 첫 쉼표 앞까지(검토 C433 「…, its brim edge glowing faintly with both hands」)
 - tests/shared.cjs — propAction 검사
