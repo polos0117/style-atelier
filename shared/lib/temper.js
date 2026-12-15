@@ -198,8 +198,8 @@
     if (!r || !has(r.replaces, 'hand')) return { drop: [], hand: '', other: '' };
     var s = sidesOf(cut, r.keepV).slice(0, r.hands || 0), en = String(r.en || '');
     /* 글에 나오는 손 자리({hand} · {other}) 차례대로 빈 손을 준다 — 몸만 된 행 + 둘째 덧손이면 {other} 가 첫 빈 손 */
-    if (en.indexOf('{hand}') < 0 && en.indexOf('{other}') >= 0) return { drop: s, hand: '', other: s[0] || '' };
-    return { drop: s, hand: s[0] || '', other: s[1] || '' };
+    if (en.indexOf('{hand}') < 0 && en.indexOf('{other}') >= 0) return { drop: s, hand: '', other: s[0] || '', close: !!cut && cut.frame === 'face_close' };
+    return { drop: s, hand: s[0] || '', other: s[1] || '', close: !!cut && cut.frame === 'face_close' };
   }
   /* {hand} · {other} 풀기 — 쪽을 모르면(사건 컷) 「one hand」 · 「her other hand」 */
   function resolve(en, sides) {
@@ -211,6 +211,7 @@
     var T = table(), Ln = T.lines, d = sides || {}, en = resolve(r.en, d), arm = '';
     var job = (d.drop || []).filter(function (s) { return (s === d.hand && /\{hand\}/.test(r.en)) || (s === d.other && /\{other\}/.test(r.en)); });
     if (!job.length && (d.drop || []).length === 2 && r.hands === 2 && !/\{hand\}|\{other\}/.test(r.en)) job = d.drop;   /* 「both hands」 행 */
+    if (d.close) job = [];   /* 얼굴 클로즈업 — 팔 한 줄은 화면 밖(2026-12-15 지시문 검토) */
     if (job.length === 2) arm = Ln.arm_both; else if (job.length === 1) arm = Ln.arm.replace('{side}', job[0]);
     var guard = opt && opt.guard === false ? '' : Ln.guard;
     return ((d.event && Ln.reaction_event) || Ln.reaction).replace('{en}', en) + (arm ? ' ' + arm : '') + (guard ? ' ' + guard : '');

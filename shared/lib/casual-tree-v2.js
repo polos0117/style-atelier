@@ -58,6 +58,7 @@
   function preset(t, k) { return by(t.v2.presets, k); }
   function frame(t, k) { return k && k !== 'note' ? t.v2.frames[k] || null : null; }
   function lens(t, k) { return (t.v2.lens || {})[k] || ''; }
+  var LEG_ITEM = /\b(?:mini ?skirts?|miniskirts?|micro ?skirts?|micro-mini|shorts|hot ?pants|high(?:-leg)? slit|thigh-high|stockings|tights|garters?|leg warmers)\b/i;
   function frameRule(t, k) { return (t.v1.frame_rules || {})[k] || {}; }
   function placeHas(t, k) { return t.v2.places[k] || []; }
   /* 공방마다 다른 규칙은 표의 칸으로(pkm 2026-10-30) — 표에 칸이 없으면 아무것도 안 거른다.
@@ -217,7 +218,7 @@
       case 'item': {
         r = item(t, scene.ofam, value);
         if (!r) return { code: 'unknown' };
-        return r.low && frameRule(t, scene.frame).low === false ? { code: 'close' } : null;
+        return (r.low || (scene.ofam !== 'game_cosplay' && LEG_ITEM.test(String(r.en || '')))) && frameRule(t, scene.frame).low === false ? { code: 'close' } : null;   /* + 다리가 특징인 옷(미니 · 반바지 · 높은 트임 · 스타킹)도 가까운 컷엔 안 고른다(2026-12-15 구도 제안 — 그 옷이 보이는 넓은 컷으로) */
       }
       case 'posture': {
         r = posture(t, value);
@@ -514,8 +515,48 @@
   }
   /* 일하는 팔은 한 줄로(2026-11-25 같은 물음 — 퍼프 소매 · 큰 리본이 팔꿈치를 덮어 아래팔이 사라지고 바구니 든 손이 따로 나온 팔로 읽혔다).
      옆에 내려 드는 소품(쓰임 zone hips)은 몸 옆에 붙여 — 카메라 쪽으로 내밀면 몸에서 떨어진 팔을 억지로 잇는다 */
+  /* 구도 몫(2026-12-15 사용자 구도 제안 「하반신 포함 75%」 → 「수정안에 묶어 진행」) — 묶음 칸 수 n 에 프레이밍을 나눈다(가장 큰 나머지).
+     무게: 가까운 컷(얼굴 클로즈업 5 · 가슴 위 8 — 한 무리로 세고 그 안에서 무게대로 하나) 13 · 허리 위 22 · 무릎 위 25 · 전신 25 · 배경 전신 15 — 표 v2.frame_quota 가 있으면 그것.
+     여덟 장 → 가까이 1 · 허리 2 · 무릎 2 · 전신 2 · 배경 1, 열한 장 → 1 · 2 · 3 · 3 · 2(같은 날 사용자 「전신 하나를 줄이고 허리 위를 하나 늘려줘」). old(이미 있는 컷)의 프레이밍은 빼고 남은 칸만, pool(쓸 수 있는 프레이밍) 밖은 다른 칸으로 */
+  var FRAME_QUOTA = { close: 13, waist_up: 22, three_quarter: 25, full_body: 25, environmental: 15 }, CLOSE_SPLIT = { face_close: 5, chest_up: 8 };
+  function frameAlloc(t, n, rnd) {
+    var Q = (t && t.v2 && t.v2.frame_quota) || FRAME_QUOTA, ks = Object.keys(Q).filter(function (k) { return k !== 'note'; }), sum = ks.reduce(function (a, k) { return a + Q[k]; }, 0), out = {}, rest = n;
+    ks.forEach(function (k) { out[k] = Math.floor(n * Q[k] / sum); rest -= out[k]; });
+    ks.slice().sort(function (a, b) { var fa = n * Q[a] / sum - out[a], fb = n * Q[b] / sum - out[b]; return fb - fa || Q[b] - Q[a]; }).slice(0, rest).forEach(function (k) { out[k]++; });
+    if (out.close) { var c = out.close; delete out.close; out.face_close = 0; out.chest_up = 0; for (var i = 0; i < c; i++) out[(rnd || Math.random)() * 13 < CLOSE_SPLIT.face_close ? 'face_close' : 'chest_up']++; }
+    return out;
+  }
+  function frameQuota(t, n, old, pool, rnd) {
+    rnd = rnd || Math.random; old = old || [];
+    var want = frameAlloc(t, n + old.length, rnd), list = [];
+    old.forEach(function (c) { if (c && want[c.frame] > 0) want[c.frame]--; });
+    Object.keys(want).forEach(function (k) { for (var i = 0; i < want[k]; i++) list.push(k); });
+    if (pool) list = list.map(function (k) { return has(pool, k) ? k : (pool.indexOf('full_body') >= 0 ? 'full_body' : pool[0]); });
+    while (list.length < n) list.push(pool && pool.length ? pool[Math.floor(rnd() * pool.length)] : 'full_body');
+    list = list.slice(0, n);
+    /* 작은 계획(세 칸 이상)도 가까운 컷 · 먼 컷 하나씩은(계획기의 NEAR · FAR 규칙) — 몫이 넓은 쪽으로만 나오면 하나를 허리 위로, 가까운 쪽으로만 나오면 하나를 전신으로 */
+    var all = old.map(function (c) { return c && c.frame; }).concat(list), NEAR = ['face_close', 'chest_up', 'waist_up'], FAR = ['full_body', 'environmental'];
+    var ok = function (k) { return !pool || has(pool, k); };
+    if (all.length >= 3 && !all.some(function (k) { return has(NEAR, k); }) && ok('waist_up')) { var a = list.lastIndexOf('three_quarter') >= 0 ? list.lastIndexOf('three_quarter') : list.length - 1; if (a >= 0) list[a] = 'waist_up'; }
+    if (all.length >= 3 && !all.some(function (k) { return has(FAR, k); }) && ok('full_body')) { var b = list.lastIndexOf('three_quarter') >= 0 ? list.lastIndexOf('three_quarter') : list.length - 1; if (b >= 0) list[b] = 'full_body'; }
+    for (var j = list.length - 1; j > 0; j--) { var m = Math.floor(rnd() * (j + 1)), tmp = list[j]; list[j] = list[m]; list[m] = tmp; }
+    return list;
+  }
+  /* 묶음 규칙의 프레이밍 한도 — 몫보다 하나 더까지(가까운 둘은 몫 무리 수까지) */
+  function frameCap(t, n, f) { var a = frameAlloc(t, n, function () { return 0.99; }), close = (a.face_close || 0) + (a.chest_up || 0); return f === 'face_close' || f === 'chest_up' || f === 'detail' ? Math.max(1, close) : (a[f] || 0) + 1; }
+  /* 발이 안 보이는 구도의 옷 글(2026-12-15 지시문 검토 — 상반신 컷 Outfit 에 신발 216건): 프레이밍 feet === false 면 신발이 든 조각(쉼표 · and · with 로 나눈)을 뺀다.
+     첫 조각(옷 본체)은 남긴다 — 「thigh-high boots over …」 처럼 신발이 본체인 옷은 그대로. 신발 말이 없으면 글자 그대로 */
+  var FEET_RX = /\b(?:boots?(?!-cut)|booties|heels|stilettos?|pumps|sandals?|shoes?|sneakers?|trainers|loafers|flats|mules|slippers|wedges|clogs|espadrilles|brogues|oxfords|geta|zori|mary janes)\b/i;
+  function fitOutfit(t, frameKey, en) {
+    var f = frame(t, frameKey), s = String(en || '');
+    if (!f || f.feet !== false || !FEET_RX.test(s)) return s;
+    var parts = s.split(/(,\s+|\s+and\s+|\s+with\s+)/), out = [parts[0]];
+    for (var i = 1; i < parts.length; i += 2) { var seg = parts[i + 1] || ''; if (!FEET_RX.test(seg)) out.push(parts[i], seg); }
+    return out.join('').replace(/(?:,\s*|\s+and\s*|\s+with\s*)+$/, '').replace(/,\s+and\s+/g, ' and ');
+  }
   function armText(t, scene, s) {
     if (!busyHand(t, scene, s)) return '';
+    if (scene.frame === 'face_close') return '';   /* 얼굴 클로즈업 — 어깨 아래가 화면 밖이라 팔 한 줄은 그릴 데가 없다(2026-12-15 지시문 검토 191건) */
     var u = scene[s] === 'prop' && scene.use ? use(t, scene.use) : null;
     return 'one unbroken arm from shoulder to hand, its forearm never hidden by a sleeve, bow or ornament' + (u && u.zone === 'hips' ? ', the object held close against her side, not pushed toward the camera' : '');
   }
@@ -998,7 +1039,7 @@
   /* 화면비 → [가로, 세로]. 모르는 값은 2:3 */
   function aspectSize(t, aspect) { var S = aspectSizes(t), s = S[aspect] || S['2:3'] || ASPECT_SIZES['2:3']; return [s[0], s[1]]; }
 
-  root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventPose: eventPose, eventRepose: eventRepose, EVENT_POSE_OK: EVENT_POSE_OK, EVENT_BODY_OFF: EVENT_BODY_OFF, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText,
+  root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventPose: eventPose, eventRepose: eventRepose, EVENT_POSE_OK: EVENT_POSE_OK, EVENT_BODY_OFF: EVENT_BODY_OFF, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText, fitOutfit: fitOutfit, frameQuota: frameQuota, frameAlloc: frameAlloc, frameCap: frameCap,
     era: era, place: place, family: family, item: item, posture: posture, support: support, hand: hand, leg: leg, legText: legText, kidsOutfitOk: kidsOutfitOk, prop: prop, use: use, preset: preset,
     frame: frame, lens: lens, placeHas: placeHas, placeOk: placeOk, bannedV2: bannedV2, companionAt: companionAt, animalsAt: animalsAt, expand: expand, propAt: propAt, farBanned: farBanned, features: features, awkward: awkward,
     candidates: candidates, allPlaces: allPlaces, weatherAwkward: weatherAwkward, useFits: useFits, uses: uses, sceneFeatures: sceneFeatures, signatureHold: signatureHold, FEATURES: FEATURES, propSides: propSides, why: why, choices: choices, unlocked: unlocked, repair: repair, set: set,

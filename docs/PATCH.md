@@ -3,6 +3,10 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-15 · claude · 지시문 검토 3묶음 — 구도 범위 + 구도 비율(사용자 「3번 묶음 진행」 · 구도 제안 · 「전신 하나를 줄이고 허리 위를 하나 늘려줘」)
+- shared/lib/casual-tree-v2.js — frameQuota · frameAlloc · frameCap(구도 몫), fitOutfit(신발 조각), armText 얼굴 클로즈업 없음, LEG_ITEM(다리가 특징인 옷은 가까운 컷 제외 — 코스프레 빼고)
+- shared/lib/temper.js — dropSides 가 얼굴 클로즈업을 표시하고 reactionLine 은 그때 팔 줄을 안 붙인다
+
 ## 2026-12-15 · claude · 지시문 검토 2묶음 — 눈 · 손 · 기질 반응(사용자 「2번 묶음 진행」)
 - shared/lib/temper.js · shared/data/temper.json — 네 공방(삼국 · 원소 · 도시 · 포켓몬) 같은 사본이던 기질 엔진을 공용 원본으로, 위 6판 규칙(own_things · 손 메모 · 두 손 금지)
 - shared/manifest.json — temper.js · temper.json 두 줄
