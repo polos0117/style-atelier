@@ -3,6 +3,10 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-15 · claude · 자세 모순 고치기 1 — 기질 반응 방향 · 뒤쪽 몸 손(A · B) · 직업컷 반응 몸만(C-6) · 직업컷 글 맞추기(C-1 · C-2)(사용자 작업 지시문 「자세-모순-고치기」)
+- shared/lib/temper.js — 7판: nearArm · dirOk, sidesOf · freeHands · dropSides 가 공방 표(tree2)를 받으면 뒤쪽 몸은 카메라 쪽 팔만, cutTags 방향 꼬리표(square · headfront · angled · rear · lookback — 고개 정면은 계획의 turn 으로, 공용 turnText 와 같은 셈), assignCuts 직업컷(own)은 손 0
+- shared/data/temper.json — version 4, tags.dir_note · dir_square · dir_look_back · dir_turn(428행 중 57행이 걸린다). 행 글은 그대로. 참고: tools/temper-table.py 가 지금 표와 어긋나 있다(2판 이후 손으로 고친 칸 — reaction_event · own_things · still · busy 의 both …) — 표는 이 파일을 직접 고친다
+
 ## 2026-12-15 · claude · 새 다리 자세 열 — 공통 v2 자세 · 장소 특징 · 추천(사용자 「새 다리 자세 진행」)
 - shared/data/casual-common.json — v2 자세 열(leg_kick_back · stepping_stones · puddle_hop · hammock_lie · bench_lie · spin_twirl · jump_up · run · wade_kick · shoe_change), has 넷(stones · hammock · bench · wade)과 place_has, hand_postures(balance_both · shoe_on), 추천 열 — 지시문 검토 구도 제안(하반신이 보이는 컷에 다리 동작이 서기 · 걷기뿐)
 

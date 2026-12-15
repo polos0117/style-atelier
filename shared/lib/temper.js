@@ -75,7 +75,30 @@
     if (has(tags, 'busy') && stillRow(r)) return false;   /* 5판 — 몸을 쓰는 사건에 「안 움직임」 반응을 얹지 않는다 */
     var G = (table() || {}).tags || {};
     if (G.own_things && new RegExp(G.own_things, 'i').test(String(r.en || '')) && !has(tags, 'hold') && !has(tags, 'work')) return false;   /* 6판(2026-12-15 지시문 검토 P001 · 101건) — 「her own thing(s)」 행은 소품을 들거나 쓰는 컷만(없으면 가리킬 것이 없다) */
+    if (!dirOk(r, tags, G)) return false;
     return (r.needs || []).every(function (x) { return has(tags, x); }) && !(r.forbid || []).some(function (x) { return has(tags, x); });
+  }
+  /* 7판(2026-12-15 자세 모순 고치기 A-2 · B) — 반응 글의 몸 · 고개 방향이 구도 줄과 부딪히지 않게(표 tags.dir_*). 방향 꼬리표(square · angled · rear · lookback)가 없는 컷(사건 · 옛 부름)은 그대로 */
+  var DIR_RX = {};
+  function dirRx(G, k) { if (!G[k]) return null; if (!DIR_RX[k] || DIR_RX[k].src !== G[k]) DIR_RX[k] = { src: G[k], re: new RegExp(G[k], 'i') }; return DIR_RX[k].re; }
+  function dirOk(r, tags, G) {
+    var dir = ['square', 'headfront', 'angled', 'rear', 'lookback'].filter(function (x) { return has(tags, x); })[0];
+    if (!dir) return true;
+    var en = String(r.en || ''), t = function (k) { var re = dirRx(G, k); return !!re && re.test(en); };
+    if (t('dir_look_back')) return dir === 'lookback';   /* 어깨 너머 · 돌아보는 글은 돌아보는 컷만 */
+    if (t('dir_square') && dir !== 'square') return false;   /* 렌즈를 정면으로 마주하는 글은 몸 · 고개 정면 컷만 */
+    if (t('dir_turn') && (dir === 'square' || dir === 'headfront' || dir === 'rear')) return false;   /* 몸 · 어깨 · 고개를 돌리는 글 — 정면 컷(구도 줄이 정면이라고 한다) · 뒤 3/4 컷(이미 돌아서 얼굴이 안 보인다) 말고 */
+    if (dir === 'rear' && r.sit === 'face') return false;   /* 얼굴이 거의 안 보이는 뒤 3/4 컷에 표정만 말하는 행은 안 */
+    return true;
+  }
+  /* 7판(A-1) — 뒤쪽 몸(far, 등 말고)의 카메라 쪽 팔. 공용 모듈 casual-tree-v2.js rearNear 와 같은 셈(일하는 손이 카메라 쪽, 둘 다 같으면 왼쪽, 옆으로 눕기는 오른쪽) — 반응은 이 팔만 쓴다(먼 팔은 몸 뒤로 거의 숨는다) */
+  function nearArm(cut, tree2) {
+    if (!cut || !tree2) return null;
+    var find = function (list, k) { return (list || []).filter(function (x) { return x.key === k; })[0] || null; };
+    var bd = find(tree2.body, cut.body); if (!bd || !bd.far || bd.face_hidden) return null;
+    if (cut.posture === 'lie_side') return 'right';
+    var busy = function (s) { var k = cut[s], h = k && k !== 'prop' ? find(tree2.hands, k) : null; return k === 'prop' || (!!h && h.zone !== 'any' && k !== 'down' && k !== 'out'); };
+    return busy('right') && !busy('left') ? 'right' : 'left';
   }
 
   /* 컷의 꼴(2판) — 행의 needs · forbid 와 맞춰 본다. o = { tree2, eventRow(그 컷 사건 줄), situation, companion(동료가 같이 — pkm) }.
@@ -98,7 +121,11 @@
     if ((bd && bd.profile_face) || cut.head === 'turn_side') add('profile');
     if ((bd && (bd.turned_face || bd.face_hidden)) || (hd && hd.look_back)) add('back');
     if (cut.event) add('event');
-    else if (!sidesOf(cut, true).length) add('both');
+    else if (!sidesOf(cut, true, t2).length) add('both');
+    if (!cut.event) {   /* 7판 — 몸 · 고개 방향(dirOk). 고개 정면은 구도 줄과 같은 셈 — 계획의 좌우(turn)가 front 면 「head facing the camera straight on」(공용 모듈 turnText), 좌우가 없으면 고개가 몸을 따를 때 */
+      var headFront = !(bd && bd.profile_face) && (cut.turn ? cut.turn === 'front' : (!cut.head || cut.head === 'with_body') && cut.body === 'front');
+      add(bd && bd.far ? (hd && hd.look_back ? 'lookback' : 'rear') : (hd && hd.look_back) ? 'lookback' : headFront ? (cut.body === 'front' ? 'square' : 'headfront') : 'angled');
+    }
     var H = T.hands || {}; if (has(H.v, cut.right) || has(H.v, cut.left)) add('v');
     if (has(H.face, cut.right) || has(H.face, cut.left)) add('face_hand');   /* 손이 얼굴 · 머리에(2026-12-03 — 어깨로 얼굴 가리는 반응과 엉킨다) */
     var ev = o && o.eventRow, u = cut.use ? find(t2.prop_uses, cut.use) : null;
@@ -183,20 +210,21 @@
   }
 
   /* 컷의 손 — 반응이 대신할 수 있는 쪽(브이 손은 camera 반응만, 빈손은 누구나). both 는 두 손 한 줄(BOTH HANDS — 대신하지 않는다) */
-  function sidesOf(cut, keepV) {
+  function sidesOf(cut, keepV, tree2) {
     var T = table(), H = T.hands, out = [];
     if (!cut || (cut.right && cut.right === cut.left && !has(H.idle, cut.right))) return out;
     if (keepV) ['right', 'left'].forEach(function (s) { if (has(H.v, cut[s])) out.push(s); });
     ['right', 'left'].forEach(function (s) { if (has(H.idle, cut[s]) && !has(out, s)) out.push(s); });
+    var near = nearArm(cut, tree2); if (near) out = out.filter(function (s) { return s === near; });   /* 7판(A-1) — 뒤쪽 몸은 카메라 쪽 팔만(tree2 를 받은 부름만) */
     return out;
   }
   /* 대신할 수 있는 손 수 — 고르기의 free(사건 컷은 0 — 손은 사건 줄 몫) */
-  function freeHands(cut, situation) { return /^event:/.test(String(situation)) ? 0 : sidesOf(cut, String(situation) === 'camera').length; }
+  function freeHands(cut, situation, tree2) { return /^event:/.test(String(situation)) ? 0 : sidesOf(cut, String(situation) === 'camera', tree2).length; }
   /* 반응이 대신하는 손 줄 — { drop:[쪽], hand, other } */
-  function dropSides(r, cut, event) {
+  function dropSides(r, cut, event, tree2) {   /* tree2 — 공방 표(data/casual-tree-v2.json, 조립부의 t.v2). 주면 뒤쪽 몸은 카메라 쪽 팔만(7판 A-1 — 계획기 assignCuts 와 같은 셈) */
     if (event) return { drop: [], hand: '', other: '', event: true };   /* 5판 — 사건 컷 표시(reactionLine 이 사건 틀을 쓴다) */
     if (!r || !has(r.replaces, 'hand')) return { drop: [], hand: '', other: '' };
-    var s = sidesOf(cut, r.keepV).slice(0, r.hands || 0), en = String(r.en || '');
+    var s = sidesOf(cut, r.keepV, tree2).slice(0, r.hands || 0), en = String(r.en || '');
     /* 글에 나오는 손 자리({hand} · {other}) 차례대로 빈 손을 준다 — 몸만 된 행 + 둘째 덧손이면 {other} 가 첫 빈 손 */
     if (en.indexOf('{hand}') < 0 && en.indexOf('{other}') >= 0) return { drop: s, hand: '', other: s[0] || '', close: !!cut && cut.frame === 'face_close' };
     return { drop: s, hand: s[0] || '', other: s[1] || '', close: !!cut && cut.frame === 'face_close' };
@@ -355,8 +383,8 @@
     var todo = cuts.filter(function (x) { return !x.kept; }).map(function (x, i) {
       var ev = x.event && o.eventRowOf ? o.eventRowOf(x.event) : null, sit = situationOf(x, { tree2: o.tree2, eventRow: ev });
       var tags = sit && sit !== 'free' ? cutTags(x, { tree2: o.tree2, eventRow: ev, situation: sit, companion: !!(o.companion && o.companion(x)) }) : null;
-      var memo = HAND_MEMO.test(String(x.scene || ''));   /* 6판 — 장면 메모(직업컷 activity)가 손을 말하면 손 줄은 그 몫: 몸만 된 행만(검토 P001 — 「한 손 허리」 메모 위에 반응이 손을 바꿨다) */
-      return { x: x, i: i, ev: ev, sit: sit, tags: tags, free: sit && sit !== 'free' ? (memo ? 0 : freeHands(x, sit)) : 9, idle: sit && sit !== 'free' ? (x.event || memo ? 0 : sidesOf(x, false).length) : 9 };
+      var memo = !!x.own || HAND_MEMO.test(String(x.scene || ''));   /* 7판(2026-12-15 자세 모순 C-6) — 직업컷(own)은 장면 메모가 손을 정하는 컷: 손 낱말이 없어도(「wrapping grip tape around her wrist」) 반응은 몸 · 얼굴 행만, 덧손도 없이 */   /* 6판 — 장면 메모(직업컷 activity)가 손을 말하면 손 줄은 그 몫: 몸만 된 행만(검토 P001 — 「한 손 허리」 메모 위에 반응이 손을 바꿨다) */
+      return { x: x, i: i, ev: ev, sit: sit, tags: tags, free: sit && sit !== 'free' ? (memo ? 0 : freeHands(x, sit, o.tree2)) : 9, idle: sit && sit !== 'free' ? (x.event || memo ? 0 : sidesOf(x, false, o.tree2).length) : 9 };
     });
     /* 몫 — 같은 몫(rate)인 컷끼리 씨앗으로 섞어 round(n × (1 − rate)) 컷은 반응 없이 */
     var Q = rng((o.seed || 'temper') + '|rate'), groups = {};
@@ -449,7 +477,7 @@
   }
 
   var api = { use: use, table: table, castAll: castAll, castOf: castOf, sameCast: sameCast, rng: rng, hash: hash, familyOf: familyOf, rowsOf: rowsOf, rowById: rowById,
-    pickReaction: pickReaction, stillRow: stillRow, compose: compose, sidesOf: sidesOf, freeHands: freeHands, dropSides: dropSides, resolve: resolve, reactionLine: reactionLine,
+    pickReaction: pickReaction, stillRow: stillRow, compose: compose, sidesOf: sidesOf, freeHands: freeHands, dropSides: dropSides, nearArm: nearArm, dirOk: dirOk, resolve: resolve, reactionLine: reactionLine,
     stripEvent: stripEvent, stripScene: stripScene, stripAction: stripAction, stripProp: stripProp, stripFace: stripFace, worldFace: worldFace, worldGrips: worldGrips, cutTags: cutTags, eventKind: eventKind, rateOf: rateOf, heldKind: heldKind, fits: fits, pairLine: pairLine, situationOf: situationOf, assignCuts: assignCuts, forScene: forScene, pairFor: pairFor, worldFor: worldFor, worldPose: worldPose };
   root.AtelierTemper = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
