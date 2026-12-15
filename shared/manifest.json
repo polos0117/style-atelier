@@ -9,6 +9,7 @@
   { "src": "lib/splash.js", "dest": "lib/splash.js", "ateliers": ["city-atelier", "element-atelier"] },
   { "src": "lib/splash.css", "dest": "lib/splash.css", "ateliers": ["city-atelier", "element-atelier"] },
   { "src": "lib/temper.js", "dest": "lib/temper.js", "ateliers": ["city-atelier", "sam-atelier", "element-atelier", "pkm-atelier"] },
-  { "src": "data/temper.json", "dest": "data/temper.json", "ateliers": ["city-atelier", "sam-atelier", "element-atelier", "pkm-atelier"] }
+  { "src": "data/temper.json", "dest": "data/temper.json", "ateliers": ["city-atelier", "sam-atelier", "element-atelier", "pkm-atelier"] },
+  { "src": "tests/pose-scan.cjs", "dest": "tests/pose-scan.cjs", "ateliers": ["sam-atelier", "element-atelier", "city-atelier", "bestiary-atelier"] }
  ]
 }

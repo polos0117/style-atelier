@@ -152,6 +152,8 @@
     /* 뒤쪽 몸 방향(far)에선 옆에 내려 드는 동작(hips)만 — 가슴 · 얼굴 높이는 등 뒤라 안 보여 팔이 하나 더 나왔다(원소 f 메카 일상3 「three arms」, 2026-11-13) */
     var bdU = by(t.v2.body, scene.body);
     if (bdU && bdU.far && u.zone !== 'hips') return false;
+    /* 카메라 쪽으로 내미는 · 겨누는 동작(「toward the camera」 — 건배 · 수박 내밀기 · 전단 · 물총 · 의자 돌리기)은 몸이 정면 · 3/4 정면일 때만 — 옆모습은 얼굴이 옆인데 팔만 카메라로 꺾였다(2026-12-15 자세 모순 고치기 E). 표에 칸이 없어도 글로 본다 */
+    if (bdU && bdU.profile_face && (u.to_camera || /\b(?:toward|towards|at|to) the (?:camera|lens)\b/i.test(String(u.en || '')))) return false;
     if (HANDS_OF[u.kind] !== u.hands || u.hands !== (n === 2 ? 'both' : 'one')) return false;
     if (scene.kind && u.kind !== scene.kind) return false;
     /* 추천이 소품 동작을 못박으면(presets[].uses) 그 동작만 — 「퉁소 불기」 추천에 찻잔이 잡혔다(2026-11-26) */
@@ -1012,6 +1014,7 @@
     if ((t.v2.situ_not_has || []).some(function (x) { return has(hs, x); })) return false;   /* 표 situ_not_has(2026-11-25 — 아이들이 오는 놀이터 k_kids 엔 상황 노출 없음) */
     if (row.postures && !has(row.postures, scene.posture)) return false;
     if (row.frames && !has(row.frames, scene.frame)) return false;
+    if (row.front && scene.body && (by(t.v2.body, scene.body) || {}).far) return false;   /* 앞에서만 보이는 상황(풀어 헤친 윗옷 · 묶은 밑단 · 느슨한 넥타이 · 걷은 소매와 한 칸 더 푼 단추 · 내려간 앞 지퍼 · 펄럭이는 목선 — 표 front)은 뒤쪽 몸(뒤 3/4 · 등) 컷에 안(2026-12-15 자세 모순 고치기 D) */
     if (row.groups || row.place_rx) {
       if (!(row.groups && has(row.groups, pl.group)) && !(row.place_rx && new RegExp(row.place_rx, 'i').test(pl.en || ''))) return false;
     }

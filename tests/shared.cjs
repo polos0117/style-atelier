@@ -101,4 +101,32 @@ let freeOk = '';
   assert.equal(C2.propAction('holds {prop} at chest height', 'a teacup'), 'holds a teacup at chest height');
   freeOk = ' · 자유 설계 제출본 · 소품 동작 글';
 }
-console.log('PASS shared: 원본 ' + M.files.length + '개 · 옆 공방 ' + here.length + '곳 사본 ' + n + '개 = 원본 · 즐겨찾기 가득 · 저장 공간' + raised + common + freeOk);
+/* 자세 모순 규칙(2026-12-15 작업 지시문 A · B · D · E · F) — 공용 기질 엔진 · 트리 모듈. 작은 표로 규칙만 본다 */
+let poseOk = '';
+{
+  require(path.join(SH, 'lib', 'casual-tree-v2.js')); require(path.join(SH, 'lib', 'temper.js'));
+  const C2 = globalThis.AtelierCasualTreeV2, TM = globalThis.AtelierTemper;
+  TM.use({ table: JSON.parse(fs.readFileSync(path.join(SH, 'data', 'temper.json'), 'utf8')), cast: {} });
+  const tree2 = { body: [{ key: 'front' }, { key: 'front_3q' }, { key: 'side', profile_face: true }, { key: 'rear_3q', far: true, turned_face: 'x' }, { key: 'back', far: true, face_hidden: true }],
+    head: [{ key: 'with_body' }, { key: 'over_shoulder', look_back: true }, { key: 'turn_side' }], hands: [{ key: 'natural', zone: 'any' }, { key: 'hip', zone: 'waist' }], postures: [{ key: 'stand', family: 'stand' }] };
+  /* A-1 — 뒤 3/4 · 두 손 빈손이면 카메라 쪽(왼)팔만, 카메라 쪽 팔이 소품을 들면 반응 손 없음 */
+  assert.deepEqual(TM.sidesOf({ body: 'rear_3q', head: 'with_body', right: 'natural', left: 'natural' }, false, tree2), ['left'], '뒤 3/4 반응 손은 카메라 쪽 팔');
+  assert.deepEqual(TM.sidesOf({ body: 'rear_3q', head: 'with_body', right: 'natural', left: 'prop' }, false, tree2), [], '카메라 쪽 팔이 소품을 들면 반응 손 없음(먼 팔은 안)');
+  assert.deepEqual(TM.sidesOf({ body: 'front', right: 'natural', left: 'natural' }, false, tree2), ['right', 'left'], '앞쪽 몸은 그대로');
+  /* A-2 · B — 방향 */
+  const tags = cut => TM.cutTags(Object.assign({ posture: 'stand', right: 'natural', left: 'natural' }, cut), { tree2 });
+  const row = en => ({ en, sit: 'camera', needs: [], forbid: [] });
+  assert(!TM.fits(row('she faces the lens squarely, head perfectly straight'), tags({ body: 'front_3q', head: 'with_body', turn: 'left' })), 'B — 3/4 컷에 정면 마주함 행 안');
+  assert(TM.fits(row('she faces the lens squarely, head perfectly straight'), tags({ body: 'front', head: 'with_body', turn: 'front' })), 'B — 정면 컷엔 된다');
+  assert(!TM.fits(row('she has turned her body half away from them'), tags({ body: 'front', head: 'with_body', turn: 'front' })), 'B — 정면 컷에 돌아서는 행 안');
+  assert(!TM.fits(row('she turns to the onlookers'), tags({ body: 'rear_3q', head: 'with_body' })), 'A-2 — 뒤 3/4 컷에 돌아서는 행 안');
+  assert(!TM.fits(Object.assign(row('her chin dips'), { sit: 'face' }), tags({ body: 'rear_3q', head: 'with_body' })), 'A-2 — 뒤 3/4 컷에 얼굴 행 안');
+  assert(!TM.fits(row('a cool sideways look over her shoulder, her face turned three-quarters away'), tags({ body: 'front', head: 'with_body', turn: 'front' })) && TM.fits(row('a cool sideways look over her shoulder, her face turned three-quarters away'), tags({ body: 'rear_3q', head: 'over_shoulder' })), 'B — 어깨 너머 행은 돌아보는 컷만');
+  /* F — 소품을 든 컷엔 물건을 쥐여 주는 행 안 */
+  assert(!TM.fits(row('{other} holds a small notebook flat against her chest'), ['hold', 'square']) && TM.fits(row('{other} holds a small notebook flat against her chest'), ['square']), 'F — 든 컷엔 새 물건 안');
+  /* D · E — 트리 모듈 */
+  const t = C2.make({ version: 2, body: tree2.body, head: tree2.head, hands: tree2.hands, postures: tree2.postures, frames: {}, places: { p: ['upright'] }, has: {} }, { places: [{ key: 'p', group: 'g', en: 'a place' }] });
+  assert(!C2.situOk(t, { place: 'p', body: 'rear_3q' }, { key: 'undone', front: true }) && C2.situOk(t, { place: 'p', body: 'front' }, { key: 'undone', front: true }) && C2.situOk(t, { place: 'p', body: 'rear_3q' }, { key: 'wet' }), 'D — 앞에서만 보이는 상황은 뒤쪽 몸 컷에 안');
+  poseOk = ' · 자세 모순 규칙(A · B · D · F)';
+}
+console.log('PASS shared: 원본 ' + M.files.length + '개 · 옆 공방 ' + here.length + '곳 사본 ' + n + '개 = 원본 · 즐겨찾기 가득 · 저장 공간' + raised + common + freeOk + poseOk);

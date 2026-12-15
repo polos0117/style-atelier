@@ -76,6 +76,7 @@
     var G = (table() || {}).tags || {};
     if (G.own_things && new RegExp(G.own_things, 'i').test(String(r.en || '')) && !has(tags, 'hold') && !has(tags, 'work')) return false;   /* 6판(2026-12-15 지시문 검토 P001 · 101건) — 「her own thing(s)」 행은 소품을 들거나 쓰는 컷만(없으면 가리킬 것이 없다) */
     if (!dirOk(r, tags, G)) return false;
+    if (givesAway(r, tags, G)) return false;
     return (r.needs || []).every(function (x) { return has(tags, x); }) && !(r.forbid || []).some(function (x) { return has(tags, x); });
   }
   /* 7판(2026-12-15 자세 모순 고치기 A-2 · B) — 반응 글의 몸 · 고개 방향이 구도 줄과 부딪히지 않게(표 tags.dir_*). 방향 꼬리표(square · angled · rear · lookback)가 없는 컷(사건 · 옛 부름)은 그대로 */
@@ -91,6 +92,8 @@
     if (dir === 'rear' && r.sit === 'face') return false;   /* 얼굴이 거의 안 보이는 뒤 3/4 컷에 표정만 말하는 행은 안 */
     return true;
   }
+  /* 7판(F) — 소품을 든 컷(hold · work — 「it is all she holds」)에 다른 물건을 쥐여 주는 행 · 덧손(표 tags.gives)은 안 */
+  function givesAway(r, tags, G) { var re = dirRx(G, 'gives'); return !!re && !!tags && (has(tags, 'hold') || has(tags, 'work')) && re.test(String((r && r.en) || '')); }
   /* 7판(A-1) — 뒤쪽 몸(far, 등 말고)의 카메라 쪽 팔. 공용 모듈 casual-tree-v2.js rearNear 와 같은 셈(일하는 손이 카메라 쪽, 둘 다 같으면 왼쪽, 옆으로 눕기는 오른쪽) — 반응은 이 팔만 쓴다(먼 팔은 몸 뒤로 거의 숨는다) */
   function nearArm(cut, tree2) {
     if (!cut || !tree2) return null;
@@ -172,7 +175,7 @@
       /* 덧손 — 두 손이 다 찬 컷 · 누운 컷 · 돌아보는 컷 · 사건 컷엔 안 붙인다(덧손이 이끄는 반응을 지웠다 — 2026-12-03 sam 7번) */
       var noAcc = tags && ['both', 'lie', 'back', 'event', 'float'].some(function (x) { return has(tags, x); });
       /* 덧손도 한 묶음 안 되풀이 없음(2026-12-07 — 둘째 기질의 덧손은 한 줄뿐이라 묶음의 열에 하나 꼴로 두 번 붙었다). 씨앗 차례(R())는 그대로, 이미 쓴 덧손만 안 붙인다 */
-      if (lead === 'base' && !gap && !world && !noAcc && sec && (row.hands || 0) + 1 <= room(row) && (row.hands || 0) < 2 && R() < L.accent) { acc = rowsOf(sec, 'accent')[0] || null; if (acc && has(uIds, acc.id)) acc = null; }
+      if (lead === 'base' && !gap && !world && !noAcc && sec && (row.hands || 0) + 1 <= room(row) && (row.hands || 0) < 2 && R() < L.accent) { acc = rowsOf(sec, 'accent')[0] || null; if (acc && (has(uIds, acc.id) || givesAway(acc, tags, (T && T.tags) || {}))) acc = null; }
       var en = row.en + (acc ? '; ' + acc.en : '');
       return { id: row.id + (acc ? '+' + acc.id : ''), ids: [row.id].concat(acc ? [acc.id] : []), lead: lead, gap: !!gap, row: row, en: en,
         ko: row.ko + (acc ? ' · ' + acc.ko : ''), expr: row.expr || '', replaces: row.replaces.concat(acc ? acc.replaces : []).filter(function (x, i, a) { return a.indexOf(x) === i; }),

@@ -230,6 +230,8 @@
  },
  "tags": {
   "own_things": "\\bher own things?\\b",
+  "gives": "her phone|half-eaten pastry|whole pastry|plain glass of water|pouch of collected|spare handkerchief|small notebook|written list|\\bteacup\\b|what she has been making|one small (?:piece|treasure)|small find|small coin|bag strap|something small (?:slipping|behind)|grip on what she was holding",
+  "gives_note": "7판(2026-12-15 자세 모순 고치기 F) — 다른 물건을 손에 쥐여 주는 행 · 덧손. 소품을 든 컷(hold · work — 「…; it is all she holds」)엔 안 붙는다",
   "dir_note": "7판(2026-12-15 자세 모순 고치기 A · B) — 구도 줄(COMPOSITION)의 몸 · 고개 방향과 반응 글의 방향이 부딪히지 않게. cutTags 가 사건 아닌 컷에 square(몸 정면 · 고개 정면) · headfront(몸 3/4 · 고개 정면) · angled(고개가 화면 한쪽으로 · 옆모습) · rear(뒤 3/4, 돌아보지 않음) · lookback(어깨 너머 돌아보기)을 단다. dir_square 행은 square 컷만, dir_look_back 행은 lookback 컷만, dir_turn 행(몸 · 어깨 · 고개를 돌리는 말)은 square · headfront · rear 컷에 안 붙는다. rear 컷엔 얼굴 행(face)도 안 붙는다",
   "dir_square": "faces the lens squarely|meets the lens head-on|straight and square to the lens|facing everything head-on|head perfectly straight",
   "dir_look_back": "sneaking a look back|\\blook\\w* back at|look over her shoulder|sideways look over her shoulder|face turned three-quarters away",

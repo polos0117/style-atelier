@@ -3,6 +3,13 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-15 · claude · 자세 모순 고치기 2 — 뒷모습 상황(D) · 옆모습 카메라 쪽 소품(E) · 이것만 든다 × 반응 물건(F) · 조립 지시문 검사(H-2)(사용자 작업 지시문 「자세-모순-고치기」)
+- shared/lib/casual-tree-v2.js — situOk 의 front 줄 · useFits 의 카메라 쪽 동작(옆모습 컷 안)
+- shared/lib/temper.js · shared/data/temper.json — givesAway · tags.gives(gives_note)
+- shared/tests/pose-scan.cjs · shared/manifest.json — 조립 지시문 대조 검사(H-2)를 원본으로 두고 삼국 · 원소 · 도시 · 신수 tests/ 로 옮긴다
+- tests/shared.cjs — 자세 모순 규칙(A-1 뒤쪽 몸 반응 손 · A-2 · B 방향 · F 새 물건 · D 뒤쪽 몸 상황) 단위 검사
+- 표본(삼국 1008 · 원소 700 · 도시 738 · 신수 1404장): D 5 · 5 · 2 · 10 → 0, E 1 · 1 · 0 · 0 → 0, F 7 · – · 12 · – → 0
+
 ## 2026-12-15 · claude · 자세 모순 고치기 1 — 기질 반응 방향 · 뒤쪽 몸 손(A · B) · 직업컷 반응 몸만(C-6) · 직업컷 글 맞추기(C-1 · C-2)(사용자 작업 지시문 「자세-모순-고치기」)
 - shared/lib/temper.js — 7판: nearArm · dirOk, sidesOf · freeHands · dropSides 가 공방 표(tree2)를 받으면 뒤쪽 몸은 카메라 쪽 팔만, cutTags 방향 꼬리표(square · headfront · angled · rear · lookback — 고개 정면은 계획의 turn 으로, 공용 turnText 와 같은 셈), assignCuts 직업컷(own)은 손 0
 - shared/data/temper.json — version 4, tags.dir_note · dir_square · dir_look_back · dir_turn(428행 중 57행이 걸린다). 행 글은 그대로. 참고: tools/temper-table.py 가 지금 표와 어긋나 있다(2판 이후 손으로 고친 칸 — reaction_event · own_things · still · busy 의 both …) — 표는 이 파일을 직접 고친다
