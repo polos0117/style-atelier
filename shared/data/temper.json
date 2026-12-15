@@ -315,7 +315,7 @@
    "item": "her {word}",
    "empty": "her open hand"
   },
-  "placed": "\\b(?:held (?:up|high|aloft|overhead)|raised (?:palm|hand|torch|high|overhead)|lifted high|(?:resting|propped|slung|balanced) (?:on|over|across) her shoulders?|over her shoulder|hung (?:at|from) her (?:belt|hip|waist|side)|at her belt)\\b"
+  "placed": "\\b(?:held (?:up|high|aloft|overhead)|raised (?:palm|hand|torch|high|overhead)|lifted high|(?:resting|propped|slung|balanced) (?:on|over|across) her shoulders?|over her shoulder|hung (?:at|from) her (?:belt|hip|waist|side)|at her belt|over the shoulder|held tightly|clutched (?:tight|close)|held close)\\b"
  },
  "hands": {
   "v": [

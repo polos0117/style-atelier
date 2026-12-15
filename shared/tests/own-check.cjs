@@ -32,9 +32,8 @@ for (const [k, v] of Object.entries(own.cards || {})) { const ws = v.worlds || (
 const list = [];
 for (const [id, r] of rows) { const is = issues(r); if (is.length) list.push(id + ' [' + r.preset + (r.use ? ',' + r.use : '') + '] ' + is.join(' / ') + ' :: ' + String(r.activity).slice(0, 120)); }
 /* H-3 — 자세 추천의 한글 이름(ko)이 방향을 빠뜨리지 않게: 어깨 너머 돌아보기(head over_shoulder)는 「돌아 · 어깨 · 뒤」, 뒤쪽 몸(rear_3q · back)은 「뒤 · 돌아 · 등 · 뒷 · 멀어」. 사용자는 한글 이름만 본다.
-   jog_env(「조깅 — 풍경 속 옆모습」 인데 값은 뒤 3/4 + 어깨 너머)는 어느 쪽이 맞는지 사용자에게 묻는 중이라 뺀다(2026-12-15) */
+   jog_env 는 이름을 값(뒤 3/4 + 어깨 너머)에 맞췄다(2026-12-15 사용자 「추천대로 진행」) */
 for (const pr of t2.presets || []) {
-  if (pr.key === 'jog_env') continue;
   const ko = String(pr.ko || '');
   if (pr.head === 'over_shoulder' && !/돌아|어깨|뒤/.test(ko)) list.push('추천 ' + pr.key + ' 한글 이름에 돌아보기 뜻이 없다 :: ' + ko);
   else if (pr.head !== 'over_shoulder' && ['rear_3q', 'back'].includes(pr.body) && !/뒤|돌아|등|뒷|멀어/.test(ko)) list.push('추천 ' + pr.key + ' 한글 이름에 뒷모습 뜻이 없다 :: ' + ko);

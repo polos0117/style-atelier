@@ -1044,6 +1044,13 @@
   /* 화면비 → [가로, 세로]. 모르는 값은 2:3 */
   function aspectSize(t, aspect) { var S = aspectSizes(t), s = S[aspect] || S['2:3'] || ASPECT_SIZES['2:3']; return [s[0], s[1]]; }
 
+  /* 뒤쪽 몸 컷의 코스프레 상징 줄 꼬리(2026-12-15 자세 모순 고치기 D 곁들여 — 사용자 「추천대로 진행」) — 뒤 3/4 · 등 컷에 「clearly visible」 만 있으면 앞에서만 보이는 상징(가슴 문장 · 앞 단추 …)을 몸을 비틀어 보였다.
+     t 가 없으면 몸 열쇠(rear_3q · back)로 본다. 뒤쪽 몸이 아니면 빈 글 */
+  var FAR_SIGN = " Her back is turned toward the camera here, so show it only through what can be seen from behind — a hair ornament, a back emblem, a cape, a carried or slung item — never by twisting her front toward the lens.";
+  function farSignTail(t, scene) {
+    var k = scene && scene.body, bd = t && t.v2 ? by(t.v2.body, k) : null;
+    return (bd ? bd.far : k === 'rear_3q' || k === 'back') ? FAR_SIGN : '';
+  }
   /* 소품 동작 글(2026-12-15 지시문 검토 C433) — 동작 글(prop_uses en)의 {prop} 자리가 문장 가운데이고 소품 글에 쉼표 · 「 — 」 꾸밈이 있으면 첫 마디만 자리에 넣고
      꾸밈은 문장 끝에 「 — 」 로 붙인다(「holds a sun hat of fibre-optic straw, its brim edge glowing faintly at chest height」 → 「holds a sun hat of fibre-optic straw at chest height — its brim edge glowing faintly」) */
   function propAction(useEn, thing) {
@@ -1082,7 +1089,7 @@
     return errs;
   }
 
-  root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventPose: eventPose, eventRepose: eventRepose, EVENT_POSE_OK: EVENT_POSE_OK, EVENT_BODY_OFF: EVENT_BODY_OFF, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText, fitOutfit: fitOutfit, frameQuota: frameQuota, frameAlloc: frameAlloc, frameCap: frameCap, freeSubmit: freeSubmit, freeCheck: freeCheck, FREE_SUBMIT_DROP: FREE_SUBMIT_DROP, propAction: propAction,
+  root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventPose: eventPose, eventRepose: eventRepose, EVENT_POSE_OK: EVENT_POSE_OK, EVENT_BODY_OFF: EVENT_BODY_OFF, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText, fitOutfit: fitOutfit, frameQuota: frameQuota, frameAlloc: frameAlloc, frameCap: frameCap, freeSubmit: freeSubmit, freeCheck: freeCheck, FREE_SUBMIT_DROP: FREE_SUBMIT_DROP, propAction: propAction, farSignTail: farSignTail,
     era: era, place: place, family: family, item: item, posture: posture, support: support, hand: hand, leg: leg, legText: legText, kidsOutfitOk: kidsOutfitOk, prop: prop, use: use, preset: preset,
     frame: frame, lens: lens, placeHas: placeHas, placeOk: placeOk, bannedV2: bannedV2, companionAt: companionAt, animalsAt: animalsAt, expand: expand, propAt: propAt, farBanned: farBanned, features: features, awkward: awkward,
     candidates: candidates, allPlaces: allPlaces, weatherAwkward: weatherAwkward, useFits: useFits, uses: uses, sceneFeatures: sceneFeatures, signatureHold: signatureHold, FEATURES: FEATURES, propSides: propSides, why: why, choices: choices, unlocked: unlocked, repair: repair, set: set,

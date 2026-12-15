@@ -3,6 +3,11 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-15 · claude · 자세 모순 고치기 4 — 쥐는 법(G) · 뒷모습 코스프레 상징 줄 · jog_env 이름(사용자 「추천대로 진행」)
+- shared/data/temper.json — held.placed(G)
+- shared/lib/casual-tree-v2.js — farSignTail(코스프레 상징 줄 뒷모습 꼬리)
+- shared/tests/own-check.cjs — jog_env 도 한글 이름 방향 검사
+
 ## 2026-12-15 · claude · 자세 모순 고치기 3 — 직업컷 글 · 소품 동작(C-3 · C-4 · C-5) · 재발 방지 검사와 일하는 법(H-1 · H-3 · H-4)(사용자 작업 지시문 「자세-모순-고치기」)
 - shared/sync-casual.cjs — v2 prop_uses(소품 동작)도 옮긴다
 - shared/data/casual-common.json — prop_uses sig_work(own_only), curtain_open_waist · conduct_beat_three 한글 이름에 「(어깨 너머 돌아보기)」
