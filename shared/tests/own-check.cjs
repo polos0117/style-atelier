@@ -25,6 +25,11 @@ function issues(row) {
   if (/(?<!as if )\b(?:walking(?! (?:staff|stick|cane|boots|shoes|tour|route|path))|strolling|dashing|jogging)\b|\brunning (?:between|across|down|up|through|along|to|toward|past)\b/i.test(act) && fam !== 'walk') out.push('걷기 글 · ' + pr.posture);
   if (/\b(?:glanc\w* back|look\w* back|glanc\w* over her shoulder|look\w* over her shoulder)\b/i.test(act) && !hd.look_back) out.push('돌아보기 글 · ' + pr.head);
   if (row.prop && !row.use) out.push('도구 글 · 소품 동작 없음');
+  /* C-7(2026-12-15) — 시선: 추천 시선이 카메라 · 든 것 · 위인데 글이 다른 데를 본다(「watching the street」 · 「looking down over the city」) */
+  const gz = pr.gaze || '';
+  if (gz === 'camera' && /(?<!-)\b(?:watching|surveying|eyeing|scanning|looking over|peering out|gazing (?:out|at|into))\b/i.test(act)) out.push('시선 글 · 카메라');
+  if (gz === 'at_prop' && /(?<!-)\b(?:looking (?:up|out) at|looking down over|watching the|peering out|gazing out)\b/i.test(act)) out.push('시선 글 · 든 것');
+  if (gz === 'up' && /\b(?:looking down|gazing down|peering down)\b/i.test(act)) out.push('시선 글 · 위');
   return out;
 }
 const rows = [];
@@ -40,4 +45,4 @@ for (const pr of t2.presets || []) {
 }
 if (process.argv.includes('--list')) console.log(list.join('\n'));
 if (list.length) { console.error('틀림 — 직업컷 글과 자세 추천 · 소품 동작이 어긋난 줄 ' + list.length + '\n  ' + list.slice(0, 20).join('\n  ')); process.exit(1); }
-console.log('PASS 직업컷 글 × 자세 추천(' + A + '): ' + rows.length + '줄 — 두 손 모음 · 두 손 · 허리 손 · 무릎 · 앉기 · 웅크림 · 걷기 · 돌아보기 · 소품 동작 없음');
+console.log('PASS 직업컷 글 × 자세 추천(' + A + '): ' + rows.length + '줄 — 두 손 모음 · 두 손 · 허리 손 · 무릎 · 앉기 · 웅크림 · 걷기 · 돌아보기 · 시선 · 소품 동작 없음');

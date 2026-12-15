@@ -3,6 +3,9 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-15 · claude · 자세 모순 고치기 5 — 직업컷 시선 검사(C-7)(사용자 「남은것 작업해줘」)
+- shared/tests/own-check.cjs — C-7 시선 규칙(자세 추천 시선 카메라 · 든 것 · 위 ↔ 글의 watching · surveying · looking over · looking down) · 하이픈 낱말 제외 · PASS 글에 시선. 맞춤 5곳(sam · element · city · bestiary · pkm)
+
 ## 2026-12-15 · claude · 자세 모순 고치기 4 — 쥐는 법(G) · 뒷모습 코스프레 상징 줄 · jog_env 이름(사용자 「추천대로 진행」)
 - shared/data/temper.json — held.placed(G)
 - shared/lib/casual-tree-v2.js — farSignTail(코스프레 상징 줄 뒷모습 꼬리)
