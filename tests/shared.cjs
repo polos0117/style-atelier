@@ -79,4 +79,22 @@ let common = '';
   }
   common = ` · 공통 일상컷 장소 ${X.places.length} · 옷 ${X.items.length} (공방 ${near.length}곳 표 = 원본)`;
 }
-console.log('PASS shared: 원본 ' + M.files.length + '개 · 옆 공방 ' + here.length + '곳 사본 ' + n + '개 = 원본 · 즐겨찾기 가득 · 저장 공간' + raised + common);
+/* 자유 설계 제출본 · 검사(2026-12-15 지시문 검토 4묶음 — casual-tree-v2.js freeSubmit · freeCheck) */
+let freeOk = '';
+{
+  require(path.join(SH, 'lib', 'casual-tree-v2.js')); const C2 = globalThis.AtelierCasualTreeV2;
+  const t = ['Output: one vertical 2:3 image, 1024×1536.', 'FREE DESIGN: design it.', 'Recent scenes to avoid: a; b.', 'Used often lately in this atelier — pick something else: kites.', 'Place: a roof',
+    'Activity: golf', 'Pose: stand', 'Framing: full body, ball and cup in front', 'Temperament: bold — show it.', 'Event (required — kind: x): above all.', 'Event distance: close.', 'Outfit family (required): swimwear — any.',
+    'Not the same outfit as the one already in this set: y.', 'Situation (required): a situational exposure moment of your own design that fits the scene.', 'Situation (required): right now — soaked.',
+    'Time of day (fixed): noon — set your scene at this time.', 'WORLD STYLE (required): w.', 'Event: her ball stops short.', 'Outfit: a suit', 'Outfit fit: bold.'].join('\n');
+  assert.equal(C2.freeSubmit(t), ['Output: one vertical 2:3 image, 1024×1536.', 'Place: a roof', 'Activity: golf', 'Pose: stand', 'Framing: full body, ball and cup in front', 'Situation (required): right now — soaked.',
+    'Time of day (fixed): noon — set your scene at this time.', 'WORLD STYLE (required): w.', 'Event: her ball stops short.', 'Outfit: a suit', 'Outfit fit: bold.'].join('\n'), '제출본은 설계 주문 줄만 뺀다');
+  assert.equal(C2.freeSubmit('no block\nOutfit: x'), 'no block\nOutfit: x', '덩어리가 없으면 그대로');
+  assert.deepEqual(C2.freeCheck(t), [], '맞는 덩어리');
+  assert.equal(C2.freeCheck(t.replace('Pose: stand', 'Pose: …')).length, 1, '안 채운 줄');
+  assert.equal(C2.freeCheck(t.replace('in front', 'in front, 3:2 wide landscape')).length, 2, '출력과 다른 비율 · 방향(I118)');
+  assert.deepEqual(C2.freeCheck(t.replace('in front', 'in front, vertical 2:3')), [], '같은 비율 · 방향은 된다');
+  assert.equal(C2.freeCheck(t.replace('Output: one vertical 2:3 image, 1024×1536.', 'FRAME: a vertical 2:3 (1024×1536) image.').replace('in front', 'in front, 16:9')).length, 1, '긴 꼴 FRAME 줄의 비율');
+  freeOk = ' · 자유 설계 제출본';
+}
+console.log('PASS shared: 원본 ' + M.files.length + '개 · 옆 공방 ' + here.length + '곳 사본 ' + n + '개 = 원본 · 즐겨찾기 가득 · 저장 공간' + raised + common + freeOk);

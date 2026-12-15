@@ -1039,7 +1039,35 @@
   /* 화면비 → [가로, 세로]. 모르는 값은 2:3 */
   function aspectSize(t, aspect) { var S = aspectSizes(t), s = S[aspect] || S['2:3'] || ASPECT_SIZES['2:3']; return [s[0], s[1]]; }
 
-  root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventPose: eventPose, eventRepose: eventRepose, EVENT_POSE_OK: EVENT_POSE_OK, EVENT_BODY_OFF: EVENT_BODY_OFF, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText, fitOutfit: fitOutfit, frameQuota: frameQuota, frameAlloc: frameAlloc, frameCap: frameCap,
+  /* 자유 설계 제출본(2026-12-15 — 지시문 검토 4묶음, 사용자 「4번 묶음 진행」). 채운 지시문의 FREE DESIGN 덩어리(「FREE DESIGN:」 줄 ~ 첫 「Outfit:」 줄)에서
+     설계하는 쪽에게만 쓰는 줄 — 설계 주문 머리 · 피할 최근 장면 · 자주 쓴 소품 · 사건 종류 · 사건 거리 · 기질 · 옷 갈래 · 같은 묶음 옷 말고 · 열린 상황 목록 — 을 빼고 그림 모델에 보낸다.
+     채운 장면 줄(Place · Activity · Pose · Framing · Outfit), 정한 시간대 · 표 상황(right now) · 세계 원단(WORLD STYLE), 맡은 쪽이 더 쓴 줄은 남는다.
+     설계 요청판(채운 지시문 통째)은 기록 generation.free_prompt, 보낸 글은 generation.submitted_prompt. 덩어리가 없으면 글 그대로 */
+  var FREE_SUBMIT_DROP = /^(?:FREE DESIGN: |Recent scenes to avoid: |Used often lately in this atelier|Temperament: |Event \(required|Event distance: |Outfit family \(required\): |Not the same outfit as the one already in this set: |Situation \(required\): a situational exposure moment of your own design)/;
+  function freeSubmit(text) {
+    var s = String(text || ''), L = s.split('\n'), i = -1, j, k;
+    for (k = 0; k < L.length; k++) if (/^FREE DESIGN: /.test(L[k])) { i = k; break; }
+    if (i < 0) return s;
+    for (j = i + 1; j < L.length && !/^Outfit: /.test(L[j]); j++) {}
+    if (j >= L.length) return s;
+    return L.slice(0, i).concat(L.slice(i, j).filter(function (l) { return !FREE_SUBMIT_DROP.test(l); }), L.slice(j)).join('\n');
+  }
+  /* 채운 덩어리 검사 — 「…」 이 남은 설계 줄, Framing 이 Output 줄(긴 꼴은 FRAME 줄)과 다른 비율 · 방향을 말함(검토 I118 — 세로 2:3 출력에 「3:2 wide」). 틀린 것 목록(한국어) */
+  function freeCheck(text) {
+    var s = String(text || ''), errs = [], out = /^(?:Output: one|FRAME: an?) (vertical|square|horizontal) (\d+:\d+)/m.exec(s), i = s.indexOf('FREE DESIGN: ');
+    if (i < 0) return errs;
+    var blk = s.slice(i), get = function (h) { var m = new RegExp('^' + h + ': (.*)$', 'm').exec(blk); return m ? m[1].trim() : null; };
+    ['Place', 'Activity', 'Pose', 'Framing', 'Outfit'].forEach(function (h) { var v = get(h); if (v == null) errs.push(h + ' 줄이 없다'); else if (/^…/.test(v)) errs.push(h + ' 줄을 안 채웠다'); });
+    var fr = get('Framing') || '';
+    if (out && fr) {
+      (fr.match(/\b\d{1,2}\s*:\s*\d{1,2}\b/g) || []).forEach(function (r) { if (r.replace(/\s+/g, '') !== out[2]) errs.push('Framing 이 출력(' + out[2] + ')과 다른 비율 ' + r + ' 을 말한다'); });
+      if (out[1] !== 'horizontal' && /\b(?:landscape|horizontal)\b/i.test(fr)) errs.push('Framing 이 가로 그림을 말한다(출력 ' + out[1] + ' ' + out[2] + ')');
+      if (out[1] !== 'vertical' && /\bvertical\b/i.test(fr)) errs.push('Framing 이 세로 그림을 말한다(출력 ' + out[1] + ' ' + out[2] + ')');
+    }
+    return errs;
+  }
+
+  root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventPose: eventPose, eventRepose: eventRepose, EVENT_POSE_OK: EVENT_POSE_OK, EVENT_BODY_OFF: EVENT_BODY_OFF, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText, fitOutfit: fitOutfit, frameQuota: frameQuota, frameAlloc: frameAlloc, frameCap: frameCap, freeSubmit: freeSubmit, freeCheck: freeCheck, FREE_SUBMIT_DROP: FREE_SUBMIT_DROP,
     era: era, place: place, family: family, item: item, posture: posture, support: support, hand: hand, leg: leg, legText: legText, kidsOutfitOk: kidsOutfitOk, prop: prop, use: use, preset: preset,
     frame: frame, lens: lens, placeHas: placeHas, placeOk: placeOk, bannedV2: bannedV2, companionAt: companionAt, animalsAt: animalsAt, expand: expand, propAt: propAt, farBanned: farBanned, features: features, awkward: awkward,
     candidates: candidates, allPlaces: allPlaces, weatherAwkward: weatherAwkward, useFits: useFits, uses: uses, sceneFeatures: sceneFeatures, signatureHold: signatureHold, FEATURES: FEATURES, propSides: propSides, why: why, choices: choices, unlocked: unlocked, repair: repair, set: set,

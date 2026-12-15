@@ -3,6 +3,10 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-15 · claude · 지시문 검토 4묶음 — 자유 설계 제출본 분리 · 비율 · 구도 규칙(사용자 「4번 묶음 진행」)
+- shared/lib/casual-tree-v2.js — freeSubmit · freeCheck · FREE_SUBMIT_DROP(자유 설계 제출본 — 보고서 533건, 실제 기록에서 32~46% 짧아짐)
+- tests/shared.cjs — 제출본이 설계 주문 줄만 빼는지 · 비율 · 방향 · 긴 꼴 FRAME 줄 검사
+
 ## 2026-12-15 · claude · shared/README — 기질 공용화 · 구도 몫 설명
 - shared/README.md — 맞추는 표에 temper.js · temper.json(도시 · 삼국 · 원소 · 포켓몬)과 버전2 의 신수, 2묶음 기질 공용화 · 3묶음 구도 몫(frameQuota · frameAlloc · frameCap · fitOutfit · LEG_ITEM) 설명
 
