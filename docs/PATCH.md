@@ -3,6 +3,9 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-15 · claude · shared/README — 기질 공용화 · 구도 몫 설명
+- shared/README.md — 맞추는 표에 temper.js · temper.json(도시 · 삼국 · 원소 · 포켓몬)과 버전2 의 신수, 2묶음 기질 공용화 · 3묶음 구도 몫(frameQuota · frameAlloc · frameCap · fitOutfit · LEG_ITEM) 설명
+
 ## 2026-12-15 · claude · 지시문 검토 3묶음 — 구도 범위 + 구도 비율(사용자 「3번 묶음 진행」 · 구도 제안 · 「전신 하나를 줄이고 허리 위를 하나 늘려줘」)
 - shared/lib/casual-tree-v2.js — frameQuota · frameAlloc · frameCap(구도 몫), fitOutfit(신발 조각), armText 얼굴 클로즈업 없음, LEG_ITEM(다리가 특징인 옷은 가까운 컷 제외 — 코스프레 빼고)
 - shared/lib/temper.js — dropSides 가 얼굴 클로즈업을 표시하고 reactionLine 은 그때 팔 줄을 안 붙인다
