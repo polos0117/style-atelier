@@ -147,6 +147,18 @@
     if (!hold.length || pr === 'none') return false;
     return !/^\d+$/.test(pr) || has(hold, Number(pr));
   }
+  /* 겨울 옷 자리(2026-12-28 사용자 「드레스, 털옷,털모자,목도리,귀마개,장갑 등등」) — 표 winter_wear(없는 공방은 아무것도 안 거른다).
+     winterItem — 겨울 옷인가(갈래 fams 전부 · items). hotPlace — 물가 · 목욕 · 한여름 자리(hot_places). hotSeason — 계절 · 날씨 열쇠가 더운 철(hot_season 정규식).
+     coldCut — 추운 장면: 늘 추운 자리(cold_places)이거나 겨울 옷을 입은 컷. 더운 철 · hotPlace 면 아니다 */
+  function winterItem(t, ofam, itemKey) { var w = t.v2.winter_wear; return !!w && (has(w.fams, ofam) || (!!itemKey && has(w.items, itemKey))); }
+  function hotPlace(t, place) { var w = t.v2.winter_wear; return !!w && !!place && has(memo(t, 'winter', 'hot', function () { return expand(t, w.hot_places || []); }), place); }
+  function hotSeason(t, scene) { var w = t.v2.winter_wear; return !!w && !!w.hot_season && new RegExp(w.hot_season, 'i').test([scene.season, scene.weather, scene.cityWeather].filter(Boolean).join(' ').replace(/_/g, ' ')); }
+  /* 계절 열쇠 목록 → 겨울 옷에 맞는 것만: 추운 철(cold_season)이 있으면 그것, 없으면 더운 철만 뺀 것, 그것도 없으면 그대로 */
+  function winterSeasons(t, keys) {
+    var w = t.v2.winter_wear || {}, cold = w.cold_season ? keys.filter(function (k) { return new RegExp(w.cold_season, 'i').test(k.replace(/_/g, ' ')) && !hotSeason(t, { season: k }); }) : [], mild = keys.filter(function (k) { return !hotSeason(t, { season: k }); });
+    return cold.length ? cold : mild.length ? mild : keys;
+  }
+  function coldCut(t, scene) { var w = t.v2.winter_wear; return !!w && !hotSeason(t, scene) && !hotPlace(t, scene.place) && (has(w.cold_places, scene.place) || winterItem(t, scene.ofam, scene.item)); }
   /* 계절 · 날씨와 옷의 어색한 조합(⚠) — 거르지 않고 표시만 */
   function weatherAwkward(t, weather, ofam, itemKey) {
     if (!weather) return [];
@@ -383,7 +395,7 @@
     return typeof v === 'string' ? Object.prototype.hasOwnProperty.call(box, v) : has(candidates(t, scene, key), v);
   }
   function choices(t, scene, key, game) {
-    return candidates(t, scene, key).filter(function (v) { var row = key === 'item' ? item(t, scene.ofam, v) : null; return !(row && row.legacy && v !== scene.item) && !why(t, scene, key, v, game); });
+    return candidates(t, scene, key).filter(function (v) { var row = key === 'item' ? item(t, scene.ofam, v) : null; return !(row && row.legacy && v !== scene.item) && !(row && v !== scene.item && winterItem(t, scene.ofam, v) && hotPlace(t, scene.place)) && !why(t, scene, key, v, game); });
   }
 
   /* 해방(🔓) 칸은 트리 밖 값이라도 고치지 않는다 — 버전1 과 같다 */
@@ -724,7 +736,9 @@
       var n = re(o.needs), c = re(o.clash);
       if (n && !n.test(en)) return false;
       if (c && c.test(en)) return false;
-      if (o.warm && !(opts.cold && opts.cold(scene))) return false;
+      /* warm — 추운 장면만(계획기가 준 계절 · 날씨, 늘 추운 자리, 겨울 옷을 입은 컷 — 2026-12-28). cool — 더운 철 · 물가 · 목욕 자리만 빼고 */
+      if (o.warm && !((opts.cold && opts.cold(scene) && !hotPlace(t, scene.place)) || coldCut(t, scene))) return false;
+      if (o.cool && (hotSeason(t, scene) || hotPlace(t, scene.place))) return false;
       return !opts.ok || opts.ok(o.en, scene);
     });
   }
@@ -801,6 +815,11 @@
         if (A.world_rate != null) {
           var wk = ok.filter(function (o) { return !!o.worlds; }).map(function (o) { return o.key; }), ck = keys.filter(function (k) { return wk.indexOf(k) < 0; });
           if (wk.length) { var toW = rnd() < A.world_rate; keys = (toW ? wk : ck).length ? (toW ? wk : ck) : (toW ? ck : wk); }
+        }
+        /* warm_rate(2026-12-28) — 추운 장면에서 털모자 · 목도리 · 귀마개 · 장갑이 서른 넘는 장신구에 묻히지 않게, 그 몫만큼은 warm 값 가운데서 먼저. warm 값이 없는 컷은 난수를 더 쓰지 않는다 */
+        if (A.warm_rate != null) {
+          var hk = ok.filter(function (o) { return !!o.warm; }).map(function (o) { return o.key; });
+          if (hk.length && hk.length < keys.length) { var toH = rnd() < A.warm_rate, rest = keys.filter(function (k) { return hk.indexOf(k) < 0; }); keys = toH ? hk : rest; }
         }
         /* weight(2026-11-29 무늬 — 민무늬가 자주 나오게): 무게가 있는 축은 쓴 횟수 ÷ 무게가 가장 작은 것에서 1 안쪽인 값들 가운데 무게 비례로 뽑는다
            (새 묶음 — 다 0 — 에서도 민무늬가 무게만큼 자주, 무늬는 한 번 쓰면 다른 무늬가 먼저). 무게가 없는 축은 전과 같다(가장 덜 쓴 것 가운데 고르게) */
@@ -1110,6 +1129,6 @@
   root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventPose: eventPose, eventRepose: eventRepose, EVENT_POSE_OK: EVENT_POSE_OK, EVENT_BODY_OFF: EVENT_BODY_OFF, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText, fitOutfit: fitOutfit, frameQuota: frameQuota, frameAlloc: frameAlloc, frameCap: frameCap, freeSubmit: freeSubmit, freeCheck: freeCheck, FREE_SUBMIT_DROP: FREE_SUBMIT_DROP, propAction: propAction, farSignTail: farSignTail,
     era: era, place: place, family: family, item: item, posture: posture, support: support, hand: hand, leg: leg, legText: legText, kidsOutfitOk: kidsOutfitOk, prop: prop, use: use, preset: preset,
     frame: frame, lens: lens, placeHas: placeHas, placeOk: placeOk, bannedV2: bannedV2, companionAt: companionAt, animalsAt: animalsAt, expand: expand, propAt: propAt, farBanned: farBanned, features: features, awkward: awkward,
-    candidates: candidates, allPlaces: allPlaces, weatherAwkward: weatherAwkward, useFits: useFits, uses: uses, sceneFeatures: sceneFeatures, signatureHold: signatureHold, FEATURES: FEATURES, propSides: propSides, why: why, choices: choices, unlocked: unlocked, repair: repair, set: set,
+    candidates: candidates, allPlaces: allPlaces, weatherAwkward: weatherAwkward, winterItem: winterItem, hotPlace: hotPlace, hotSeason: hotSeason, winterSeasons: winterSeasons, coldCut: coldCut, useFits: useFits, uses: uses, sceneFeatures: sceneFeatures, signatureHold: signatureHold, FEATURES: FEATURES, propSides: propSides, why: why, choices: choices, unlocked: unlocked, repair: repair, set: set,
     applyPreset: applyPreset, presetOk: presetOk, presets: presets, random: random, isV1: isV1, fromV1: fromV1 };
 })(typeof window !== 'undefined' ? window : globalThis);

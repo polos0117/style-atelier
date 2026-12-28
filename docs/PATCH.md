@@ -3,6 +3,13 @@
 파일을 고친 쪽이 직접 한 칸 적는다. 한 칸은 `##` 으로 시작하고 `날짜 · 누가 · 무엇을 바꿨나` 를 가운뎃점으로 나눈다.
 그 아래 `-` 줄에 `파일 — 왜/무엇` 을 하나씩. 날짜는 `2026-11-10` 꼴, 누가는 `claude` 또는 `gpt`, 새 칸이 위로 간다.
 
+## 2026-12-28 · claude · 공통 일상컷 옷 · 꾸밈 · 옷 색 늘리기, 겨울 옷 자리
+- shared/data/casual-common.json — 사용자 「일상컷 의상이랑 색상등도 더 늘려줘. … 드레스, 털옷,털모자,목도리,귀마개,장갑 등등」. 옷 69 · 꾸밈 42 · 옷 색 61 과 겨울 자리 표(winter_wear)
+- shared/lib/casual-tree-v2.js — 겨울 옷은 물가 · 목욕 · 사막 자리에서 안 뽑고, 겨울 소품은 추운 장면이나 겨울 옷에만(winterItem · hotPlace · hotSeason · coldCut · winterSeasons, 꾸밈 축 warm_rate)
+- shared/sync-casual.cjs — 꾸밈 · 겨울 자리 · 옷 색도 옮긴다(색은 공방 코드 끝 casual-colors 블록)
+- tests/shared.cjs — 꾸밈 · 색 열쇠 겹침, 진짜 털 말 없음, 겨울 표시 빠짐을 본다
+- shared/README.md — 위 내용
+
 ## 2026-12-22 · claude · 공통 일상컷 장소 아홉 — GPT 세션이 자주 지은 곳
 - shared/data/casual-common.json — 사용자 「각 공방의 gpt 세션 작업 일상컷 내용을 검토해서, 많이 사용됐거나, 독특한 느낌의 장면이 있으면 우리 일상컷 계획기로 옮기는 안 검토해줘.」 → 「셋 다 진행」. 아침 식탁 창가 · 페리 대합실 · 인형극장 · 푸니쿨라 · 바다 풀 · 음악 감상실 · 식당칸 · 미니 골프 · 조각 공원(세계 글 여섯씩). 삼국 · 포켓몬 · 원소 · 도시 · 신수에 맞췄다 — 게임 · 책 · 신화 공방은 이 세션에 없어 아직(그 저장소에서 node shared/sync-casual.cjs)
 

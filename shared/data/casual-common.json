@@ -1,5 +1,5 @@
 {
- "note": "공방 공통 일상컷 장소 · 옷 — 원본은 여기 하나, node shared/sync-casual.cjs 가 각 공방 data/casual-tree.json · casual-tree-v2.json 에 열쇠 단위로 합친다(2026-12-13, 사용자 「공통 배경이랑 의상도 다른 공방에 넣어줘」). 공방 사본을 손으로 고치지 않는다. ateliers — 공방마다 장소 시대(eras) · 버전1 표 세계(worlds) · 옷 갈래 바꿔 부르기(alias) · 버전1 표 밖 세계 글(extra_worlds). places — worlds 는 여섯 세계 글(쓰는 공방만 받는다), features 는 버전2 표 장소 특징(그 공방 has 에 있는 것만), acts 는 버전1 표 하는 일. items — family 갈래 끝에, features 는 버전2 outfit_features.add · 2026-12-22 장소 아홉(사용자 「각 공방의 gpt 세션 작업 일상컷 내용을 검토해서 … 우리 일상컷 계획기로 옮기는 안」 → 「셋 다 진행」 — GPT 가 자유 칸에 자주 지었는데 우리 표에 없던 곳: 아침 식탁 창가 · 페리 대합실 · 인형극장 · 푸니쿨라 · 바다 풀 · 음악 감상실 · 식당칸 · 미니 골프 · 조각 공원). 열째 무중력 놀이방은 궤도 장소가 있는 세계만이라 공방 표 extra_places 에",
+ "note": "공방 공통 일상컷 장소 · 옷 — 원본은 여기 하나, node shared/sync-casual.cjs 가 각 공방 data/casual-tree.json · casual-tree-v2.json 에 열쇠 단위로 합친다(2026-12-13, 사용자 「공통 배경이랑 의상도 다른 공방에 넣어줘」). 공방 사본을 손으로 고치지 않는다. ateliers — 공방마다 장소 시대(eras) · 버전1 표 세계(worlds) · 옷 갈래 바꿔 부르기(alias) · 버전1 표 밖 세계 글(extra_worlds). places — worlds 는 여섯 세계 글(쓰는 공방만 받는다), features 는 버전2 표 장소 특징(그 공방 has 에 있는 것만), acts 는 버전1 표 하는 일. items — family 갈래 끝에, features 는 버전2 outfit_features.add · 2026-12-22 장소 아홉(사용자 「각 공방의 gpt 세션 작업 일상컷 내용을 검토해서 … 우리 일상컷 계획기로 옮기는 안」 → 「셋 다 진행」 — GPT 가 자유 칸에 자주 지었는데 우리 표에 없던 곳: 아침 식탁 창가 · 페리 대합실 · 인형극장 · 푸니쿨라 · 바다 풀 · 음악 감상실 · 식당칸 · 미니 골프 · 조각 공원). 열째 무중력 놀이방은 궤도 장소가 있는 세계만이라 공방 표 extra_places 에 · 2026-12-28 옷 69벌 · 꾸밈(style) · 겨울 자리(winter_wear) · 옷 색(colors) — 사용자 「일상컷 의상이랑 색상등도 더 늘려줘 …」 · 「드레스, 털옷,털모자,목도리,귀마개,장갑 등등」",
  "ateliers": {
   "city-atelier": {
    "eras": [
@@ -10,7 +10,11 @@
     "steampunk",
     "cyberpunk"
    ],
-   "v2": true
+   "v2": true,
+   "colors": {
+    "file": "lib/prompt-spec.js",
+    "at": "AtelierSpec"
+   }
   },
   "bestiary-atelier": {
    "eras": [
@@ -29,7 +33,11 @@
      "solarpunk"
     ]
    },
-   "v2": true
+   "v2": true,
+   "colors": {
+    "file": "lib/casual-text.js",
+    "at": "AtelierCasualText"
+   }
   },
   "sam-atelier": {
    "eras": [
@@ -40,7 +48,11 @@
     "mecha",
     "samguk"
    ],
-   "v2": true
+   "v2": true,
+   "colors": {
+    "file": "lib/prompt-spec.js",
+    "at": "AtelierSpec"
+   }
   },
   "element-atelier": {
    "eras": [
@@ -51,7 +63,11 @@
     "steampunk",
     "mecha"
    ],
-   "v2": true
+   "v2": true,
+   "colors": {
+    "file": "lib/prompt-spec.js",
+    "at": "AtelierSpec"
+   }
   },
   "pkm-atelier": {
    "eras": [
@@ -61,7 +77,25 @@
    "alias": {
     "workwear": "work"
    },
-   "v2": true
+   "v2": true,
+   "colors": {
+    "file": "lib/prompt-spec.js",
+    "at": "AtelierSpec",
+    "by_hue": {
+     "white": "ivory",
+     "black": "black",
+     "red": "red",
+     "pink": "pink",
+     "orange": "orange",
+     "yellow": "yellow",
+     "green": "green",
+     "teal": "teal",
+     "blue": "blue",
+     "purple": "purple",
+     "brown": "brown",
+     "grey": "grey"
+    }
+   }
   },
   "game-atelier": {
    "eras": [
@@ -2186,6 +2220,589 @@
    "key": "ed_mink_leather",
    "ko": "롱 페이크 밍크 코트 · 가죽 팬츠",
    "en": "a long chocolate faux-mink coat over a black turtleneck bodysuit and slim leather trousers"
+  },
+  {
+   "family": "everyday",
+   "key": "dy_shirt_wide_slacks",
+   "ko": "셔츠 + 와이드 슬랙스",
+   "en": "a softly draped button shirt half-tucked into pleated wide-leg slacks, with leather loafers",
+   "low": true,
+   "features": [
+    "collar"
+   ]
+  },
+  {
+   "family": "everyday",
+   "key": "dy_polo_knit_skirt",
+   "ko": "폴로 니트 + 미디 스커트",
+   "en": "a short-sleeve collared polo knit tucked into a flowing midi skirt, with low sling-backs",
+   "low": true,
+   "features": [
+    "collar"
+   ]
+  },
+  {
+   "family": "everyday",
+   "key": "dy_double_denim",
+   "ko": "청청 — 데님 셔츠 + 데님 스커트",
+   "en": "a fitted denim shirt worn open over a ribbed tank top with a button-front denim midi skirt and ankle boots",
+   "low": true,
+   "features": [
+    "collar"
+   ]
+  },
+  {
+   "family": "everyday",
+   "key": "dy_sweatshirt_jeans",
+   "ko": "맨투맨 + 와이드 진",
+   "en": "a boxy cropped sweatshirt with loose wide-leg jeans and canvas sneakers",
+   "low": true
+  },
+  {
+   "family": "everyday",
+   "key": "dy_tank_cargo_maxi",
+   "ko": "민소매 + 카고 롱스커트",
+   "en": "a fitted ribbed tank top with a low-slung cargo maxi skirt slit at one side and chunky sandals",
+   "low": true,
+   "features": [
+    "strap"
+   ]
+  },
+  {
+   "family": "everyday",
+   "key": "dy_leather_blazer",
+   "ko": "가죽 블레이저 + 슬랙스",
+   "en": "a boxy leather blazer over a fine-gauge fitted knit and straight cropped trousers, with pointed flats",
+   "features": [
+    "collar"
+   ]
+  },
+  {
+   "family": "everyday",
+   "key": "dy_tweed_set",
+   "ko": "트위드 재킷 + 미니스커트 셋업",
+   "en": "a cropped collarless tweed jacket with a matching tweed mini skirt and slim knee-high boots",
+   "low": true
+  },
+  {
+   "family": "everyday",
+   "key": "dy_cord_pinafore",
+   "ko": "코듀로이 점퍼스커트",
+   "en": "a corduroy pinafore dress over a snug fine-knit top, with opaque tights and low lace-up boots",
+   "low": true,
+   "features": [
+    "legwear"
+   ]
+  },
+  {
+   "family": "everyday",
+   "key": "dy_wrap_midi_dress",
+   "ko": "랩 미디 원피스",
+   "en": "a soft wrap midi dress tied at the side of the waist, the skirt parting lightly as she moves, with strappy flats"
+  },
+  {
+   "family": "everyday",
+   "key": "dy_tiered_maxi_dress",
+   "ko": "티어드 롱 원피스",
+   "en": "a loose tiered cotton maxi dress with short flutter sleeves and a gathered waist, with flat sandals"
+  },
+  {
+   "family": "everyday",
+   "key": "dy_puff_mini_dress",
+   "ko": "퍼프소매 미니 원피스",
+   "en": "a square-neck mini dress with puffed short sleeves, a smocked bodice and a full skirt, with ankle-strap flats"
+  },
+  {
+   "family": "everyday",
+   "key": "dy_knit_polo_dress",
+   "ko": "카라 니트 원피스",
+   "en": "a slim ribbed knit midi dress with a small open collar and a thin belt, with ankle boots",
+   "features": [
+    "collar"
+   ]
+  },
+  {
+   "family": "everyday",
+   "key": "dy_halter_maxi_sundress",
+   "ko": "홀터 롱 선드레스",
+   "en": "a backless halter maxi sundress in light flowing fabric, tied behind the neck, with flat sandals"
+  },
+  {
+   "family": "evening",
+   "key": "ev_offshoulder_ballgown",
+   "ko": "오프숄더 볼가운",
+   "en": "an off-shoulder ballgown with a fitted boned bodice and an enormous sweeping satin skirt",
+   "features": [
+    "cleavage"
+   ]
+  },
+  {
+   "family": "evening",
+   "key": "ev_tiered_tulle_gown",
+   "ko": "층층이 튤 드레스",
+   "en": "a strapless gown of many airy ruffled tulle tiers, short at the front and trailing long behind",
+   "features": [
+    "cleavage"
+   ]
+  },
+  {
+   "family": "evening",
+   "key": "ev_mermaid_gown",
+   "ko": "머메이드 드레스",
+   "en": "a figure-tracing mermaid gown that flares into a fan of fabric below the knees, with a low sweetheart neckline",
+   "features": [
+    "cleavage"
+   ]
+  },
+  {
+   "family": "evening",
+   "key": "ev_velvet_longsleeve",
+   "ko": "긴소매 벨벳 드레스",
+   "en": "a long-sleeved velvet gown with a deep V back, a slim column skirt and one high side slit"
+  },
+  {
+   "family": "evening",
+   "key": "ev_bow_back_midi",
+   "ko": "등에 큰 리본 미디 드레스",
+   "en": "a satin midi dress, plain in front, with an open back crossed by one oversized sculptural bow, and pointed heels"
+  },
+  {
+   "family": "evening",
+   "key": "ev_feather_hem_dress",
+   "ko": "깃털 밑단 드레스",
+   "en": "a slim sleeveless cocktail dress finished with a swaying ostrich-feather hem, with pointed heels",
+   "features": [
+    "act_feather"
+   ]
+  },
+  {
+   "family": "evening",
+   "key": "ev_cape_chiffon_gown",
+   "ko": "시폰 망토 드레스",
+   "en": "a bias-cut slip gown with two sheer chiffon panels falling from the shoulders to the floor like a cape"
+  },
+  {
+   "family": "evening",
+   "key": "ev_opera_glove_corset",
+   "ko": "오페라 장갑 + 코르셋 드레스",
+   "en": "a corset-bodice satin gown with a draped hip and matching gloves reaching above the elbows",
+   "features": [
+    "cleavage",
+    "act_gloves"
+   ]
+  },
+  {
+   "family": "evening",
+   "key": "ev_fur_stole_gown",
+   "ko": "페이크 퍼 스톨 + 벨벳 드레스",
+   "en": "a strapless velvet gown with a thick faux-fur stole wrapped around her shoulders and long satin gloves",
+   "features": [
+    "act_gloves"
+   ],
+   "winter": true
+  },
+  {
+   "family": "winter_knit",
+   "key": "wk_long_fur_coat",
+   "ko": "롱 페이크 퍼 코트 + 털모자",
+   "en": "a long plush faux-fur coat over a slim knit dress, with a round faux-fur hat, leather gloves and heeled boots",
+   "features": [
+    "act_coat",
+    "act_gloves"
+   ],
+   "winter": true
+  },
+  {
+   "family": "winter_knit",
+   "key": "wk_ushanka_parka",
+   "ko": "귀달이 털모자 + 파카",
+   "en": "a belted parka with a wide faux-fur hood trim over a chunky sweater and slim trousers, with a faux-fur trapper hat, its ear flaps down, and lined snow boots",
+   "features": [
+    "act_padding"
+   ],
+   "winter": true
+  },
+  {
+   "family": "winter_knit",
+   "key": "wk_earmuff_duffle",
+   "ko": "귀마개 + 벙어리장갑 + 울 코트",
+   "en": "a short wool toggle coat over a cable-knit dress, with fluffy round earmuffs, knit mittens on a cord and thick tights",
+   "features": [
+    "act_coat",
+    "legwear"
+   ],
+   "winter": true
+  },
+  {
+   "family": "winter_knit",
+   "key": "wk_giant_scarf_knit",
+   "ko": "커다란 목도리 + 롱 니트",
+   "en": "an oversized long sweater with a huge soft blanket scarf wound twice around her neck, slim leggings and shearling boots",
+   "winter": true
+  },
+  {
+   "family": "winter_knit",
+   "key": "wk_fur_vest_turtleneck",
+   "ko": "퍼 조끼 + 터틀넥",
+   "en": "a shaggy faux-fur vest over a fitted turtleneck and a suede mini skirt, with thick tights and tall boots",
+   "features": [
+    "legwear"
+   ],
+   "winter": true
+  },
+  {
+   "family": "winter_knit",
+   "key": "wk_fluffy_knit_set",
+   "ko": "보송보송 니트 셋업",
+   "en": "a fluffy brushed-mohair cropped cardigan and matching knit skirt set, soft fibres catching the light, with knit leg warmers",
+   "low": true,
+   "winter": true
+  },
+  {
+   "family": "winter_knit",
+   "key": "wk_fur_trim_cape",
+   "ko": "털 트림 망토 + 긴 장갑",
+   "en": "a knee-length wool cape edged all round with thick faux fur over a slim knit dress, with elbow-length gloves and tall boots",
+   "features": [
+    "act_cape",
+    "act_gloves"
+   ],
+   "winter": true
+  },
+  {
+   "family": "winter_knit",
+   "key": "wk_shearling_long",
+   "ko": "시어링 롱코트 + 목도리",
+   "en": "a long suede shearling coat with a turned-up fleecy collar, a ribbed scarf tucked inside, straight jeans and lined boots",
+   "features": [
+    "collar",
+    "act_coat"
+   ],
+   "winter": true
+  },
+  {
+   "family": "winter_knit",
+   "key": "wk_fair_isle_set",
+   "ko": "페어아일 스웨터 + 니트 모자 세트",
+   "en": "a Fair Isle yoke sweater with a matching pompom knit hat and mittens, a pleated wool skirt and thick tights",
+   "features": [
+    "legwear"
+   ],
+   "winter": true
+  },
+  {
+   "family": "winter_knit",
+   "key": "wk_winter_velvet_dress",
+   "ko": "겨울 벨벳 롱드레스 + 퍼 머프",
+   "en": "a high-necked long velvet winter dress with faux-fur cuffs and hem and a small round faux-fur hat, a faux-fur hand muff hanging from a cord at her waist",
+   "winter": true
+  },
+  {
+   "family": "everyday",
+   "key": "dy_scarf_coat_jeans",
+   "ko": "목도리 + 반코트 + 청바지",
+   "en": "a mid-length wool coat left open over a crew-neck sweater and straight jeans, with a long striped scarf and leather gloves",
+   "features": [
+    "act_coat",
+    "act_gloves"
+   ],
+   "winter": true
+  },
+  {
+   "family": "everyday",
+   "key": "dy_fleece_zip_beanie",
+   "ko": "뽀글이 재킷 + 니트 모자",
+   "en": "a curly teddy-fleece zip jacket over a hooded sweatshirt and joggers, with a ribbed knit beanie",
+   "features": [
+    "collar"
+   ],
+   "winter": true
+  },
+  {
+   "family": "everyday",
+   "key": "dy_knit_dress_mittens",
+   "ko": "니트 원피스 + 벙어리장갑",
+   "en": "a chunky cable-knit sweater dress with a cowl collar, fluffy mittens, over-knee socks and suede boots",
+   "features": [
+    "legwear"
+   ],
+   "winter": true
+  },
+  {
+   "family": "homewear",
+   "key": "hw_hooded_fleece_robe",
+   "ko": "후드 플리스 가운 + 털 슬리퍼",
+   "en": "a plush hooded fleece robe tied over a soft camisole and shorts, with fluffy slippers",
+   "features": [
+    "strap"
+   ],
+   "winter": true
+  },
+  {
+   "family": "homewear",
+   "key": "hw_teddy_romper",
+   "ko": "테디 플리스 롬퍼",
+   "en": "a soft short teddy-fleece romper with a zip front and ribbed cuffs, with thick slouchy socks",
+   "winter": true
+  },
+  {
+   "family": "homewear",
+   "key": "hw_cotton_nightdress",
+   "ko": "긴 코튼 잠옷 드레스",
+   "en": "a loose long cotton nightdress with a ruffled yoke, ribbon-tied neckline and full sleeves"
+  },
+  {
+   "family": "homewear",
+   "key": "hw_henley_long_johns",
+   "ko": "헨리넥 와플 셋",
+   "en": "a snug waffle-knit henley top with a few buttons open and matching slim lounge leggings"
+  },
+  {
+   "family": "party",
+   "key": "pt_long_fur_mini",
+   "ko": "롱 페이크 퍼 코트 + 미니",
+   "en": "a floor-skimming shaggy faux-fur coat falling open over a tiny beaded mini dress, with strappy heels",
+   "features": [
+    "heels"
+   ],
+   "winter": true
+  },
+  {
+   "family": "party",
+   "key": "pt_velvet_bow_mini",
+   "ko": "벨벳 리본 미니 원피스",
+   "en": "a strapless velvet mini dress with a giant satin bow across the bust, sheer tights and pointed heels",
+   "features": [
+    "heels",
+    "legwear"
+   ]
+  },
+  {
+   "family": "party",
+   "key": "pt_pearl_strand_dress",
+   "ko": "진주 가닥 드레스",
+   "en": "a fully lined satin mini dress veiled in draped strands of pearls that sway from the shoulders, with satin heels",
+   "features": [
+    "heels"
+   ]
+  },
+  {
+   "family": "party",
+   "key": "pt_balloon_bubble_mini",
+   "ko": "풍선 치마 미니 드레스",
+   "en": "a strapless party dress with a sleek bodice and a hugely puffed bubble skirt ending mid-thigh, with ankle-strap heels",
+   "features": [
+    "heels",
+    "cleavage"
+   ]
+  },
+  {
+   "family": "streetwear",
+   "key": "st_fur_hood_bomber",
+   "ko": "퍼 후드 봄버",
+   "en": "an oversized bomber jacket with a big faux-fur hood over a cropped sweatshirt, baggy cargo trousers and high-top sneakers",
+   "features": [
+    "act_padding"
+   ],
+   "winter": true
+  },
+  {
+   "family": "streetwear",
+   "key": "st_blazer_hoodie_muffler",
+   "ko": "블레이저 + 후디 + 긴 머플러",
+   "en": "an oversized blazer over a hoodie and wide jeans, with an extra-long knit muffler hanging to her knees",
+   "winter": true
+  },
+  {
+   "family": "streetwear",
+   "key": "st_moto_racing_set",
+   "ko": "모토 레이싱 재킷 + 가죽 팬츠",
+   "en": "a cropped panelled moto racing jacket with plain blank panels, a fitted zip top and matching leather trousers",
+   "features": [
+    "act_biker"
+   ]
+  },
+  {
+   "family": "streetwear",
+   "key": "st_parachute_set",
+   "ko": "패러슈트 팬츠 + 튜브 톱",
+   "en": "billowy parachute trousers with drawstring ankles, a ruched tube top and a cropped nylon jacket slipping off her shoulders",
+   "low": true
+  },
+  {
+   "family": "office",
+   "key": "of_long_vest_slacks",
+   "ko": "롱 베스트 + 슬랙스",
+   "en": "a long tailored sleeveless vest buttoned over bare arms with matching straight slacks and slim heels",
+   "features": [
+    "heels"
+   ]
+  },
+  {
+   "family": "office",
+   "key": "of_winter_coat_dress",
+   "ko": "울 코트 + 정장 원피스 + 가죽 장갑",
+   "en": "a tailored wool coat over a sheath dress, a fine scarf folded at the neck, leather gloves and pointed boots",
+   "features": [
+    "act_coat",
+    "act_gloves"
+   ],
+   "winter": true
+  },
+  {
+   "family": "outdoor",
+   "key": "od_winter_hike",
+   "ko": "겨울 산행 — 다운 재킷 + 털 방울 모자",
+   "en": "a quilted down jacket over a fleece mid-layer and stretch hiking trousers, with a pompom knit hat, a neck warmer pushed down and insulated gloves",
+   "features": [
+    "act_padding",
+    "act_gloves"
+   ],
+   "winter": true
+  },
+  {
+   "family": "resort",
+   "key": "rs_ruffle_maxi_dress",
+   "ko": "러플 맥시 드레스",
+   "en": "a breezy off-shoulder maxi dress with wide ruffles at the neckline and hem and a high front slit, with flat sandals"
+  },
+  {
+   "family": "resort",
+   "key": "rs_scarf_top_skirt",
+   "ko": "스카프 톱 + 랩스커트",
+   "en": "a large silk scarf tied as a halter top with a matching knotted wrap skirt and woven sandals"
+  },
+  {
+   "family": "gothic",
+   "key": "go_fur_collar_cloak",
+   "ko": "퍼 칼라 망토 + 벨벳 드레스",
+   "en": "a floor-length hooded velvet cloak with a deep faux-fur collar over a corseted velvet dress and lace gloves",
+   "features": [
+    "act_cape",
+    "act_gloves"
+   ],
+   "winter": true
+  },
+  {
+   "family": "gothic",
+   "key": "go_tiered_lace_ballgown",
+   "ko": "층층이 레이스 볼가운",
+   "en": "a dramatic tiered lace ballgown with a boned bodice, detached bell sleeves and a high lace choker",
+   "features": [
+    "cleavage"
+   ]
+  },
+  {
+   "family": "subculture",
+   "key": "sc_balletcore",
+   "ko": "발레코어",
+   "en": "a balletcore look — a wrap cardigan over a scoop-neck bodysuit, a floaty tulle skirt, slouchy leg warmers and ribbon-tied flats",
+   "low": true
+  },
+  {
+   "family": "subculture",
+   "key": "sc_ribbon_coquette",
+   "ko": "리본 룩",
+   "en": "a romantic ribbon look — a lace-trimmed corset top, a ruffled mini skirt covered in little satin bows and lace-topped socks"
+  },
+  {
+   "family": "subculture",
+   "key": "sc_vintage_scholar",
+   "ko": "빈티지 학자풍",
+   "en": "a vintage scholar look — a tweed blazer over a knit vest and shirt with a loose silk tie, pleated wool trousers and polished brogues",
+   "features": [
+    "collar"
+   ]
+  },
+  {
+   "family": "subculture",
+   "key": "sc_fluffy_y2k",
+   "ko": "퍼 레그워머 + 퍼 버킷햇 Y2K",
+   "en": "a Y2K look — a fuzzy faux-fur bucket hat, a cropped zip track top, a mini skirt and huge fluffy leg warmers over platform shoes",
+   "winter": true
+  },
+  {
+   "family": "editorial",
+   "key": "ed_liquid_metal_gown",
+   "ko": "녹아내린 금속 드레스",
+   "en": "a couture gown that looks like poured liquid metal, clinging at the waist and pooling in rippled folds at the floor"
+  },
+  {
+   "family": "editorial",
+   "key": "ed_petal_gown",
+   "ko": "꽃잎 드레스",
+   "en": "a couture dress built from hundreds of overlapping fabric petals that open outward from the waist like a huge blossom"
+  },
+  {
+   "family": "editorial",
+   "key": "ed_organza_cloud",
+   "ko": "오간자 구름 드레스",
+   "en": "a slim fully lined sheath swallowed in a floating cloud of layered organza around the shoulders and hips"
+  },
+  {
+   "family": "editorial",
+   "key": "ed_feather_coat",
+   "ko": "깃털 롱코트",
+   "en": "a sweeping floor-length coat covered in layered faux feathers over a sleek high-neck bodysuit and tall boots",
+   "features": [
+    "act_feather",
+    "act_coat"
+   ],
+   "winter": true
+  },
+  {
+   "family": "editorial",
+   "key": "ed_ribbon_wrap_dress",
+   "ko": "리본을 감은 드레스",
+   "en": "a sculptural dress made of one wide continuous ribbon wound around the body from bust to knee, its end trailing behind her"
+  },
+  {
+   "family": "retro",
+   "key": "rt_30s_fur_wrap",
+   "ko": "30년대 바이어스 드레스 + 퍼 랩",
+   "en": "a 1930s bias-cut satin evening dress with a short faux-fur wrap, wrist gloves and finger waves",
+   "features": [
+    "act_gloves"
+   ],
+   "winter": true
+  },
+  {
+   "family": "retro",
+   "key": "rt_edwardian_tea_dress",
+   "ko": "1900년대 티 드레스",
+   "en": "a 1900s-inspired high-necked lace tea dress with a satin waist sash, full sleeves and buttoned boots"
+  },
+  {
+   "family": "retro",
+   "key": "rt_60s_apres_ski",
+   "ko": "60년대 애프터스키",
+   "en": "a 1960s apres-ski look — a zip-front quilted jacket, slim stirrup trousers, a wide knit headband and furry boots",
+   "winter": true
+  },
+  {
+   "family": "retro",
+   "key": "rt_70s_prairie_dress",
+   "ko": "70년대 프레리 드레스",
+   "en": "a 1970s prairie maxi dress with a ruffled bib, puffed sleeves and a tiered skirt, with tall leather boots"
+  },
+  {
+   "family": "dongtan",
+   "key": "dt_fur_trim_knit_mini",
+   "ko": "퍼 트림 니트 미니 원피스",
+   "en": "a body-hugging ribbed knit mini dress with an off-shoulder faux-fur neckline, sheer tights and slim knee-high boots",
+   "features": [
+    "legwear"
+   ],
+   "winter": true
+  },
+  {
+   "family": "dongtan",
+   "key": "dt_halter_midi_knit",
+   "ko": "홀터 니트 미디",
+   "en": "a body-hugging halter-neck knit midi dress with bare shoulders and a side slit, with strappy heels",
+   "features": [
+    "heels"
+   ]
   }
  ],
  "v2": {
@@ -3213,5 +3830,1381 @@
     "own_only": true
    }
   ]
+ },
+ "style": {
+  "note": "옷 꾸밈 더하기(2026-12-28 사용자 「일상컷 의상이랑 색상등도 더 늘려줘 … 드레스, 털옷,털모자,목도리,귀마개,장갑 등등」) — 버전2 표 outfit_style.axes.<축>.options 에 열쇠 단위로. warm 은 추운 장면만(아래 winter_wear), modern 은 그 공방 비니(beanie)의 시대 칸을 따라간다",
+  "acc": [
+   {
+    "key": "fur_hat",
+    "ko": "둥근 털모자",
+    "en": "a round plush faux-fur hat",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "retro",
+     "evening",
+     "gothic",
+     "office"
+    ],
+    "place_any": [
+     "sky",
+     "skates"
+    ],
+    "slot": [
+     "head"
+    ],
+    "clash": "\\b(hat|cap|hood|hooded|veil|crown|tiara|beret|helmet|visor|bandana|headscarf|headdress|beanie|turban|headband|earmuffs|hairpin)\\b",
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "trapper_hat",
+    "ko": "귀달이 털모자",
+    "en": "a faux-fur trapper hat with soft ear flaps",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "streetwear",
+     "outdoor",
+     "subculture",
+     "adventure"
+    ],
+    "place_any": [
+     "sky",
+     "skates"
+    ],
+    "slot": [
+     "head"
+    ],
+    "clash": "\\b(hat|cap|hood|hooded|veil|crown|tiara|beret|helmet|visor|bandana|headscarf|headdress|beanie|turban|headband|earmuffs|hairpin)\\b",
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "pompom_hat",
+    "ko": "방울 니트 모자",
+    "en": "a chunky knit hat with a big pompom",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "streetwear",
+     "outdoor",
+     "retro",
+     "subculture",
+     "dongtan",
+     "office",
+     "active"
+    ],
+    "place_any": [
+     "sky",
+     "skates"
+    ],
+    "slot": [
+     "head"
+    ],
+    "clash": "\\b(hat|cap|hood|hooded|veil|crown|tiara|beret|helmet|visor|bandana|headscarf|headdress|beanie|turban|headband|earmuffs|hairpin)\\b",
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "earmuffs",
+    "ko": "보송한 귀마개",
+    "en": "fluffy round earmuffs over her ears",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "streetwear",
+     "outdoor",
+     "retro",
+     "subculture",
+     "dongtan",
+     "office",
+     "active"
+    ],
+    "frames": [
+     "face_close",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "place_any": [
+     "sky",
+     "skates"
+    ],
+    "slot": [
+     "head"
+    ],
+    "clash": "\\b(hat|cap|hood|hooded|veil|crown|tiara|beret|helmet|visor|bandana|headscarf|headdress|beanie|turban|headband|earmuffs|hairpin)\\b",
+    "warm": true,
+    "modern": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "fur_headband",
+    "ko": "털 헤어밴드",
+    "en": "a wide faux-fur headband covering her ears",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "streetwear",
+     "outdoor",
+     "retro",
+     "subculture",
+     "dongtan",
+     "office",
+     "party"
+    ],
+    "frames": [
+     "face_close",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "place_any": [
+     "sky",
+     "skates"
+    ],
+    "slot": [
+     "head"
+    ],
+    "clash": "\\b(hat|cap|hood|hooded|veil|crown|tiara|beret|helmet|visor|bandana|headscarf|headdress|beanie|turban|headband|earmuffs|hairpin)\\b",
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "blanket_scarf",
+    "ko": "커다란 담요 목도리",
+    "en": "a huge soft blanket scarf wound high around her neck",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "streetwear",
+     "outdoor",
+     "retro",
+     "subculture",
+     "dongtan",
+     "office",
+     "active"
+    ],
+    "clash": "\\b(scarf|muffler|stole|cowl|ruff|collar|turtleneck|high-necked|high neck|neck warmer|cape|cloak|shawl)\\b",
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "long_muffler",
+    "ko": "길게 늘어뜨린 머플러",
+    "en": "an extra-long knit muffler with fringed ends hanging down her front",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "streetwear",
+     "outdoor",
+     "retro",
+     "subculture",
+     "dongtan",
+     "office"
+    ],
+    "frames": [
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "clash": "\\b(scarf|muffler|stole|cowl|ruff|collar|turtleneck|high-necked|high neck|neck warmer|cape|cloak|shawl)\\b",
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "fur_collar",
+    "ko": "털 목도리 칼라",
+    "en": "a snug faux-fur collar fastened at her throat",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "evening",
+     "retro",
+     "party",
+     "gothic",
+     "office",
+     "dongtan"
+    ],
+    "clash": "\\b(scarf|muffler|stole|cowl|ruff|collar|turtleneck|high-necked|high neck|neck warmer|cape|cloak|shawl)\\b|\\bfaux-fur\\b",
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "mittens",
+    "ko": "벙어리장갑",
+    "en": "thick knit mittens",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "streetwear",
+     "outdoor",
+     "subculture"
+    ],
+    "place_any": [
+     "sky",
+     "skates"
+    ],
+    "clash": "\\b(glove|gloves|gauntlet|gauntlets|mitt|mittens|muff)\\b",
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "leather_gloves",
+    "ko": "가죽 장갑",
+    "en": "slim leather gloves",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "streetwear",
+     "outdoor",
+     "retro",
+     "subculture",
+     "dongtan",
+     "office",
+     "evening",
+     "gothic"
+    ],
+    "clash": "\\b(glove|gloves|gauntlet|gauntlets|mitt|mittens|muff)\\b",
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "fur_cuff_gloves",
+    "ko": "털 달린 장갑",
+    "en": "soft gloves with faux-fur cuffs",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "evening",
+     "party",
+     "retro",
+     "gothic"
+    ],
+    "place_any": [
+     "sky",
+     "skates"
+    ],
+    "clash": "\\b(glove|gloves|gauntlet|gauntlets|mitt|mittens|muff)\\b",
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "fingerless_gloves",
+    "ko": "손가락 없는 니트 장갑",
+    "en": "fingerless knit gloves",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "streetwear",
+     "subculture",
+     "workwear",
+     "homewear"
+    ],
+    "clash": "\\b(glove|gloves|gauntlet|gauntlets|mitt|mittens|muff)\\b",
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "leg_warmers",
+    "ko": "니트 레그워머",
+    "en": "slouchy knit leg warmers",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "streetwear",
+     "subculture",
+     "active",
+     "homewear"
+    ],
+    "frames": [
+     "full_body",
+     "environmental"
+    ],
+    "clash": "\\b(leg warmers|trousers|jeans|slacks|leggings|pants|joggers|jumpsuit|tall boots|knee-high boots|maxi|midi|gown|long [a-z -]*(?:dress|skirt))\\b",
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "opera_gloves",
+    "ko": "팔꿈치 위까지 오는 긴 장갑",
+    "en": "long satin opera gloves reaching above the elbows",
+    "fams": [
+     "evening",
+     "party",
+     "bridal",
+     "retro",
+     "gothic",
+     "editorial"
+    ],
+    "frames": [
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "clash": "\\b(glove|gloves|gauntlet|gauntlets|mitt|mittens|muff)\\b|\\b(long-sleeved|long sleeves|full sleeves|coat|jacket|blazer)\\b",
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "lace_gloves",
+    "ko": "짧은 레이스 장갑",
+    "en": "short lace gloves",
+    "fams": [
+     "evening",
+     "party",
+     "bridal",
+     "retro",
+     "gothic",
+     "subculture"
+    ],
+    "clash": "\\b(glove|gloves|gauntlet|gauntlets|mitt|mittens|muff)\\b",
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "big_bow",
+    "ko": "커다란 머리 리본",
+    "en": "one large soft bow at the back of her head",
+    "fams": [
+     "everyday",
+     "subculture",
+     "party",
+     "retro",
+     "homewear",
+     "evening"
+    ],
+    "frames": [
+     "face_close",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "slot": [
+     "head"
+    ],
+    "clash": "\\b(hat|cap|hood|hooded|veil|crown|tiara|beret|helmet|visor|bandana|headscarf|headdress|beanie|turban|headband|earmuffs|hairpin)\\b|\\b(bow|bows|ribbon)\\b",
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "pearl_headband",
+    "ko": "진주 머리띠",
+    "en": "a slim pearl-studded headband",
+    "fams": [
+     "everyday",
+     "evening",
+     "party",
+     "retro",
+     "bridal",
+     "office"
+    ],
+    "frames": [
+     "face_close",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "slot": [
+     "head"
+    ],
+    "clash": "\\b(hat|cap|hood|hooded|veil|crown|tiara|beret|helmet|visor|bandana|headscarf|headdress|beanie|turban|headband|earmuffs|hairpin)\\b",
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "corsage",
+    "ko": "꽃 코르사주",
+    "en": "a single fabric-flower corsage pinned at the shoulder",
+    "fams": [
+     "evening",
+     "party",
+     "retro",
+     "bridal",
+     "office",
+     "gothic"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "clash": "\\b(corsage|brooch|flower|flowers|petals|strapless|off-shoulder|halter)\\b",
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "waist_chain",
+    "ko": "가는 허리 체인",
+    "en": "a fine chain draped around the waist",
+    "fams": [
+     "party",
+     "evening",
+     "dongtan",
+     "streetwear",
+     "subculture",
+     "resort"
+    ],
+    "frames": [
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "clash": "\\b(belt|belted|sash|corset|chain|coat|jacket)\\b",
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "neck_ribbon",
+    "ko": "목에 맨 가는 리본",
+    "en": "a narrow satin ribbon tied at her throat",
+    "fams": [
+     "everyday",
+     "subculture",
+     "party",
+     "evening",
+     "homewear",
+     "gothic",
+     "lingerie"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "face_close"
+    ],
+    "clash": "\\b(necklace|choker|collar|turtleneck|high-necked|high neck|scarf|muffler|tie|ribbon|cowl)\\b",
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "statement_necklace",
+    "ko": "큼직한 목걸이",
+    "en": "one bold sculptural necklace",
+    "fams": [
+     "evening",
+     "party",
+     "editorial",
+     "resort",
+     "dongtan",
+     "office"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "face_close"
+    ],
+    "clash": "\\b(necklace|choker|collar|turtleneck|high-necked|high neck|scarf|muffler|pendant|pearls)\\b",
+    "note": "2026-12-28 공통"
+   }
+  ],
+  "layer": [
+   {
+    "key": "fur_stole",
+    "ko": "페이크 퍼 스톨",
+    "en": "a plush faux-fur stole around her shoulders",
+    "fams": [
+     "evening",
+     "party",
+     "retro",
+     "bridal",
+     "gothic"
+    ],
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "fur_jacket",
+    "ko": "짧은 페이크 퍼 재킷",
+    "en": "a cropped shaggy faux-fur jacket worn open over it",
+    "fams": [
+     "party",
+     "dongtan",
+     "everyday",
+     "streetwear",
+     "subculture",
+     "evening"
+    ],
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "padded_vest",
+    "ko": "패딩 조끼",
+    "en": "a short quilted padded vest zipped halfway over it",
+    "fams": [
+     "everyday",
+     "streetwear",
+     "outdoor",
+     "winter_knit",
+     "active"
+    ],
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "wool_cape",
+    "ko": "울 망토",
+    "en": "a soft wool cape over the shoulders",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "office",
+     "retro",
+     "gothic",
+     "evening"
+    ],
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "teddy_jacket",
+    "ko": "뽀글이 재킷",
+    "en": "a fluffy teddy-fleece jacket worn open over it",
+    "fams": [
+     "everyday",
+     "homewear",
+     "streetwear",
+     "outdoor",
+     "dongtan"
+    ],
+    "warm": true,
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "denim_jacket",
+    "ko": "데님 재킷",
+    "en": "a worn-in denim jacket over it",
+    "fams": [
+     "everyday",
+     "streetwear",
+     "retro",
+     "dongtan",
+     "resort"
+    ],
+    "clash": "\\b(denim|jeans|gown)\\b",
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "leather_jacket",
+    "ko": "가죽 재킷",
+    "en": "a short soft leather jacket over it",
+    "fams": [
+     "everyday",
+     "party",
+     "dongtan",
+     "streetwear",
+     "evening",
+     "gothic"
+    ],
+    "clash": "\\b(leather|gown)\\b",
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "knit_bolero",
+    "ko": "니트 볼레로",
+    "en": "a tiny knit bolero covering only the arms and shoulders",
+    "fams": [
+     "everyday",
+     "subculture",
+     "dongtan",
+     "party",
+     "resort",
+     "retro"
+    ],
+    "clash": "\\b(long-sleeved|long sleeves|sweater|turtleneck|hoodie|sweatshirt)\\b",
+    "note": "2026-12-28 공통"
+   }
+  ],
+  "material": [
+   {
+    "key": "mohair",
+    "ko": "보송한 모헤어",
+    "en": "a fluffy brushed-mohair texture",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "homewear",
+     "dongtan",
+     "subculture"
+    ],
+    "warm": true,
+    "note": "2026-12-28 공통",
+    "needs": "\\b(knit|sweater|cardigan|turtleneck|pullover)\\b"
+   },
+   {
+    "key": "shearling_trim",
+    "ko": "양털 안감 테두리",
+    "en": "fleecy shearling edging at the collar and hems",
+    "fams": [
+     "winter_knit",
+     "everyday",
+     "outdoor",
+     "streetwear"
+    ],
+    "warm": true,
+    "note": "2026-12-28 공통",
+    "needs": "\\b(coat|jacket|parka|vest|boots|gilet)\\b"
+   },
+   {
+    "key": "boucle",
+    "ko": "부클레",
+    "en": "a soft looped boucle texture",
+    "fams": [
+     "everyday",
+     "office",
+     "winter_knit",
+     "retro"
+    ],
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "organza",
+    "ko": "오간자",
+    "en": "a crisp translucent organza overlay on a full lining",
+    "fams": [
+     "evening",
+     "party",
+     "bridal",
+     "editorial",
+     "gothic"
+    ],
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "pleated_satin",
+    "ko": "잔주름 새틴",
+    "en": "fine knife-pleated satin",
+    "fams": [
+     "evening",
+     "party",
+     "office",
+     "drape",
+     "everyday"
+    ],
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "eyelet_cotton",
+    "ko": "펀칭 코튼",
+    "en": "crisp eyelet cotton",
+    "fams": [
+     "everyday",
+     "resort",
+     "homewear",
+     "retro"
+    ],
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "terry",
+    "ko": "테리 천",
+    "en": "soft looped terry fabric",
+    "fams": [
+     "resort",
+     "homewear",
+     "active",
+     "streetwear"
+    ],
+    "note": "2026-12-28 공통"
+   }
+  ],
+  "pattern": [
+   {
+    "key": "argyle",
+    "ko": "아가일",
+    "en": "a fine argyle knit pattern",
+    "fams": [
+     "everyday",
+     "winter_knit",
+     "retro",
+     "office",
+     "subculture"
+    ],
+    "needs": "\\b(knit|sweater|cardigan|vest|turtleneck|jumper)\\b",
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "fair_isle",
+    "ko": "페어아일",
+    "en": "a Fair Isle band across the knit",
+    "fams": [
+     "winter_knit",
+     "everyday",
+     "homewear",
+     "retro"
+    ],
+    "needs": "\\b(knit|sweater|cardigan|turtleneck|mittens)\\b",
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "pinstripe",
+    "ko": "핀스트라이프",
+    "en": "a thin tonal pinstripe",
+    "fams": [
+     "office",
+     "retro",
+     "everyday",
+     "streetwear"
+    ],
+    "needs": "\\b(blazer|trousers|slacks|suit|vest|waistcoat|shirt|skirt)\\b",
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "tie_dye",
+    "ko": "타이다이",
+    "en": "a soft hand-dyed swirl",
+    "fams": [
+     "streetwear",
+     "resort",
+     "swimwear",
+     "subculture",
+     "active"
+    ],
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "tiny_stars",
+    "ko": "작은 별무늬",
+    "en": "tiny scattered stars",
+    "fams": [
+     "homewear",
+     "party",
+     "subculture",
+     "everyday"
+    ],
+    "note": "2026-12-28 공통"
+   },
+   {
+    "key": "brushstroke",
+    "ko": "붓 자국 무늬",
+    "en": "an abstract painterly brushstroke print",
+    "fams": [
+     "resort",
+     "evening",
+     "everyday",
+     "editorial",
+     "swimwear"
+    ],
+    "note": "2026-12-28 공통"
+   }
+  ]
+ },
+ "style_set": {
+  "layer": {
+   "scarf_wrap": {
+    "cool": true,
+    "clash": "\\b(scarf|muffler|stole|cowl|ruff|collar|turtleneck|high-necked|high neck|neck warmer|cape|cloak|shawl)\\b"
+   },
+   "long_coat": {
+    "cool": true
+   }
+  },
+  "acc": {
+   "gloves": {
+    "clash": "\\b(glove|gloves|gauntlet|mitt|mittens|muff)\\b"
+   },
+   "silk_scarf": {
+    "clash": "\\b(scarf|muffler|necklace|choker|collar|turtleneck|high-necked|cowl|tie|stole)\\b"
+   }
+  },
+  "pattern": {
+   "plain": {
+    "weight": 10
+   }
+  }
+ },
+ "style_rates": {
+  "acc": {
+   "warm_rate": 0.65
+  },
+  "layer": {
+   "warm_rate": 0.45
+  },
+  "material": {
+   "warm_rate": 0.35
+  }
+ },
+ "winter_wear": {
+  "note": "겨울 옷 · 겨울 소품의 자리(2026-12-28). fams 갈래 전부와 items 는 겨울 옷 — hot_places(물가 · 목욕 · 한여름 자리)에선 고르지 않고, hot_season(계절 · 날씨 열쇠)엔 그 계절을 피한다. cold_places 는 늘 추운 자리(눈밭 · 빙판). warm 꾸밈은 추운 장면(계절 · 날씨 · cold_places)이거나 겨울 옷을 입은 컷에서만, cool 꾸밈은 더운 철 · hot_places 만 빼고. cold_season — 도시 · 신수 계획기가 겨울 옷 컷의 계절을 이 가운데서 먼저 고른다",
+  "fams": [
+   "winter_knit"
+  ],
+  "items": [
+   "long_coat_scarf",
+   "wool_coat",
+   "turtleneck_quilted_vest",
+   "ski_set",
+   "fur_coat_mini",
+   "apres_ski_set",
+   "dy_winter_puffer",
+   "dy_leopard_fur_jacket",
+   "fleece_joggers",
+   "rt_leopard_swing_coat",
+   "ev_leopard_fur_coat",
+   "sw_puffer_crop"
+  ],
+  "hot_season": "summer|monsoon|tsuyu|jangma|plum_rain|songkran|carnival|muggy|heat|(^| )hot( |$)|(^| )warm( |$)|(^| )rainy( |$)",
+  "cold_season": "winter|autumn|cold|new year|tet|(^| )cool( |$)",
+  "hot_places": [
+   "@water",
+   "@spa",
+   "lavender_field",
+   "travel_dunes",
+   "beach_club",
+   "pool_party",
+   "beach_volleyball",
+   "sea_pool",
+   "rock_pools",
+   "roller_boardwalk",
+   "camel_ride",
+   "surf_beach",
+   "wave_pool_surf",
+   "sup_cove",
+   "wake_lake",
+   "waterski_bay",
+   "jetski_jetty",
+   "banana_boat",
+   "raft_river",
+   "kayak_river"
+  ],
+  "cold_places": [
+   "ski_slope",
+   "ski_lift",
+   "sled_hill",
+   "snowboard_slope",
+   "ice_rink",
+   "lodge_terrace",
+   "fx_ice",
+   "nation_snowfield",
+   "pw_snow"
+  ]
+ },
+ "colors": {
+  "note": "옷 색 더하기(2026-12-28) — shades 는 있던 묶음 뒤에, groups 는 새 묶음(무늬 · 투톤 같은 여러 색 묶음 앞). 포켓몬은 묶음이 색 갈래라 hue 로 찾아 넣고, 그 묶음 낱말이 없는 글은 건너뛴다",
+  "shades": {
+   "pastel": [
+    {
+     "key": "pistachio",
+     "ko": "피스타치오",
+     "en": "soft pastel pistachio green",
+     "hue": "green"
+    },
+    {
+     "key": "pastel_apricot",
+     "ko": "파스텔 살구",
+     "en": "soft pastel apricot",
+     "hue": "orange"
+    }
+   ],
+   "vivid": [
+    {
+     "key": "vivid_violet",
+     "ko": "비비드 바이올렛",
+     "en": "vivid violet",
+     "hue": "purple"
+    },
+    {
+     "key": "bright_turquoise",
+     "ko": "밝은 터키석",
+     "en": "bright turquoise",
+     "hue": "teal"
+    },
+    {
+     "key": "poppy_red",
+     "ko": "양귀비 레드",
+     "en": "warm poppy red",
+     "hue": "red"
+    }
+   ],
+   "earth": [
+    {
+     "key": "cinnamon",
+     "ko": "시나몬",
+     "en": "warm cinnamon brown",
+     "hue": "brown"
+    },
+    {
+     "key": "baked_terracotta",
+     "ko": "구운 테라코타",
+     "en": "baked terracotta",
+     "hue": "orange"
+    },
+    {
+     "key": "earth_moss",
+     "ko": "이끼 그린",
+     "en": "earthy moss green",
+     "hue": "green"
+    }
+   ],
+   "mono": [
+    {
+     "key": "ash_black",
+     "ko": "워싱 블랙",
+     "en": "washed ash black",
+     "hue": "black"
+    },
+    {
+     "key": "black_ivory",
+     "ko": "블랙 앤 아이보리",
+     "en": "black with ivory trim",
+     "hue": "black"
+    }
+   ],
+   "jewel": [
+    {
+     "key": "ruby",
+     "ko": "루비",
+     "en": "glowing ruby red",
+     "hue": "red"
+    },
+    {
+     "key": "tanzanite",
+     "ko": "탄자나이트",
+     "en": "deep tanzanite blue",
+     "hue": "blue"
+    },
+    {
+     "key": "peridot",
+     "ko": "페리도트",
+     "en": "bright peridot green",
+     "hue": "green"
+    }
+   ],
+   "denim": [
+    {
+     "key": "black_denim",
+     "ko": "블랙 데님",
+     "en": "washed black denim",
+     "hue": "black"
+    },
+    {
+     "key": "raw_denim",
+     "ko": "생지 데님",
+     "en": "dark raw-denim blue",
+     "hue": "blue"
+    }
+   ],
+   "pattern": [
+    {
+     "key": "breton",
+     "ko": "브레통 줄무늬",
+     "en": "a navy-and-cream Breton stripe",
+     "hue": "blue"
+    },
+    {
+     "key": "toile",
+     "ko": "투알 무늬",
+     "en": "a blue-on-white toile print",
+     "hue": "blue"
+    },
+    {
+     "key": "wine_paisley",
+     "ko": "와인 페이즐리",
+     "en": "a wine-red paisley print",
+     "hue": "red"
+    },
+    {
+     "key": "camel_argyle",
+     "ko": "카멜 아가일",
+     "en": "a camel-and-cream argyle",
+     "hue": "brown"
+    },
+    {
+     "key": "gold_stars",
+     "ko": "금빛 별무늬",
+     "en": "tiny gold stars on midnight blue",
+     "hue": "blue"
+    }
+   ],
+   "neutral": [
+    {
+     "key": "vanilla",
+     "ko": "바닐라",
+     "en": "pale vanilla cream",
+     "hue": "white"
+    },
+    {
+     "key": "dove_greige",
+     "ko": "비둘기빛 그레이지",
+     "en": "soft dove greige",
+     "hue": "grey"
+    }
+   ],
+   "metallic": [
+    {
+     "key": "emerald_foil",
+     "ko": "에메랄드 포일",
+     "en": "emerald-green foil metallic",
+     "hue": "green"
+    },
+    {
+     "key": "sapphire_foil",
+     "ko": "사파이어 포일",
+     "en": "sapphire-blue foil metallic",
+     "hue": "blue"
+    }
+   ],
+   "neon": [
+    {
+     "key": "neon_coral",
+     "ko": "네온 코랄",
+     "en": "neon coral",
+     "hue": "orange"
+    },
+    {
+     "key": "neon_mint",
+     "ko": "네온 민트",
+     "en": "neon mint green",
+     "hue": "green"
+    }
+   ],
+   "dusty": [
+    {
+     "key": "dusty_mauve",
+     "ko": "더스티 모브",
+     "en": "dusty muted mauve",
+     "hue": "purple"
+    },
+    {
+     "key": "dusty_teal",
+     "ko": "더스티 틸",
+     "en": "muted dusty teal",
+     "hue": "teal"
+    }
+   ],
+   "deep": [
+    {
+     "key": "deep_forest",
+     "ko": "딥 포레스트",
+     "en": "deep forest green",
+     "hue": "green"
+    },
+    {
+     "key": "black_cherry",
+     "ko": "블랙 체리",
+     "en": "deep black-cherry red",
+     "hue": "red"
+    }
+   ],
+   "twotone": [
+    {
+     "key": "sky_choc",
+     "ko": "하늘 · 초콜릿",
+     "en": "sky blue and chocolate brown",
+     "hue": "blue",
+     "hues": [
+      "blue",
+      "brown"
+     ]
+    },
+    {
+     "key": "pink_scarlet",
+     "ko": "핑크 · 레드",
+     "en": "soft pink and bright red",
+     "hue": "pink",
+     "hues": [
+      "pink",
+      "red"
+     ]
+    },
+    {
+     "key": "lilac_olive",
+     "ko": "라일락 · 올리브",
+     "en": "soft lilac and olive green",
+     "hue": "purple",
+     "hues": [
+      "purple",
+      "green"
+     ]
+    },
+    {
+     "key": "mint_wine",
+     "ko": "민트 · 와인",
+     "en": "pale mint and wine red",
+     "hue": "teal",
+     "hues": [
+      "teal",
+      "red"
+     ]
+    }
+   ],
+   "tonal": [
+    {
+     "key": "tonal_red",
+     "ko": "레드 톤온톤",
+     "en": "layered reds — rose red, crimson and deep wine",
+     "hue": "red",
+     "hues": [
+      "red"
+     ]
+    },
+    {
+     "key": "tonal_ivory",
+     "ko": "아이보리 톤온톤",
+     "en": "layered off-whites — ivory, oat and pale sand",
+     "hue": "white",
+     "hues": [
+      "white"
+     ]
+    },
+    {
+     "key": "tonal_teal",
+     "ko": "틸 톤온톤",
+     "en": "layered teals — seafoam, turquoise and deep teal",
+     "hue": "teal",
+     "hues": [
+      "teal"
+     ]
+    }
+   ],
+   "pop": [
+    {
+     "key": "choc_sky",
+     "ko": "초콜릿 + 하늘 포인트",
+     "en": "mostly chocolate brown with one clear sky-blue piece or trim",
+     "hue": "brown",
+     "hues": [
+      "brown",
+      "blue"
+     ]
+    },
+    {
+     "key": "black_scarlet",
+     "ko": "블랙 + 레드 포인트",
+     "en": "mostly black with one bright red piece or trim",
+     "hue": "black",
+     "hues": [
+      "black",
+      "red"
+     ]
+    },
+    {
+     "key": "white_lilac",
+     "ko": "화이트 + 라일락 포인트",
+     "en": "mostly crisp white with one soft lilac piece or trim",
+     "hue": "white",
+     "hues": [
+      "white",
+      "purple"
+     ]
+    }
+   ],
+   "block": [
+    {
+     "key": "block_sky",
+     "ko": "하늘 · 토마토 · 아이보리",
+     "en": "sky blue, tomato red and ivory",
+     "hue": "blue",
+     "hues": [
+      "blue",
+      "red",
+      "white"
+     ]
+    },
+    {
+     "key": "block_plum",
+     "ko": "플럼 · 핑크 · 머스터드",
+     "en": "plum, hot pink and mustard",
+     "hue": "purple",
+     "hues": [
+      "purple",
+      "pink",
+      "yellow"
+     ]
+    },
+    {
+     "key": "block_forest",
+     "ko": "포레스트 · 하늘 · 베이지",
+     "en": "forest green, pale blue and beige",
+     "hue": "green",
+     "hues": [
+      "green",
+      "blue",
+      "brown"
+     ]
+    }
+   ]
+  },
+  "groups": [
+   {
+    "key": "sorbet",
+    "ko": "소르베 · 과즙",
+    "en": "a fresh sorbet palette such as lemon sorbet, melon, grapefruit or mango",
+    "words": [
+     "sorbet",
+     "melon",
+     "grapefruit",
+     "mango",
+     "blueberry",
+     "lychee"
+    ],
+    "shades": [
+     {
+      "key": "lemon_sorbet",
+      "ko": "레몬 소르베",
+      "en": "pale lemon-sorbet yellow",
+      "hue": "yellow"
+     },
+     {
+      "key": "melon",
+      "ko": "멜론",
+      "en": "juicy melon green",
+      "hue": "green"
+     },
+     {
+      "key": "grapefruit",
+      "ko": "자몽",
+      "en": "fresh grapefruit pink",
+      "hue": "pink"
+     },
+     {
+      "key": "mango",
+      "ko": "망고",
+      "en": "ripe mango orange",
+      "hue": "orange"
+     },
+     {
+      "key": "blueberry_milk",
+      "ko": "블루베리 우유",
+      "en": "milky blueberry purple",
+      "hue": "purple"
+     },
+     {
+      "key": "lychee",
+      "ko": "리치",
+      "en": "soft lychee white",
+      "hue": "white"
+     }
+    ]
+   },
+   {
+    "key": "cozy",
+    "ko": "포근한 겨울톤",
+    "en": "a cosy winter palette such as snow white, cranberry, gingerbread or fir green",
+    "words": [
+     "snow-white",
+     "cranberry",
+     "gingerbread",
+     "glacier",
+     "fir-green",
+     "mulled-plum"
+    ],
+    "shades": [
+     {
+      "key": "snow_white",
+      "ko": "눈 화이트",
+      "en": "soft snow-white",
+      "hue": "white"
+     },
+     {
+      "key": "cranberry",
+      "ko": "크랜베리",
+      "en": "rich cranberry red",
+      "hue": "red"
+     },
+     {
+      "key": "gingerbread",
+      "ko": "진저브레드",
+      "en": "warm gingerbread brown",
+      "hue": "brown"
+     },
+     {
+      "key": "glacier",
+      "ko": "빙하 블루",
+      "en": "pale glacier blue",
+      "hue": "blue"
+     },
+     {
+      "key": "fir_green",
+      "ko": "전나무 그린",
+      "en": "frosted fir-green",
+      "hue": "green"
+     },
+     {
+      "key": "mulled_plum",
+      "ko": "뱅쇼 플럼",
+      "en": "warm mulled-plum purple",
+      "hue": "purple"
+     }
+    ]
+   },
+   {
+    "key": "aurora",
+    "ko": "오로라 · 홀로그램",
+    "en": "an iridescent finish such as opal, holographic silver, soap-bubble pink or oil-slick black",
+    "words": [
+     "opal",
+     "holographic",
+     "soap-bubble",
+     "oil-slick",
+     "pearlescent",
+     "aurora"
+    ],
+    "shades": [
+     {
+      "key": "opal",
+      "ko": "오팔",
+      "en": "milky opal with a faint rainbow sheen",
+      "hue": "white"
+     },
+     {
+      "key": "holo_silver",
+      "ko": "홀로그램 실버",
+      "en": "holographic silver with a rainbow sheen",
+      "hue": "grey"
+     },
+     {
+      "key": "soap_pink",
+      "ko": "비눗방울 핑크",
+      "en": "iridescent soap-bubble pink",
+      "hue": "pink"
+     },
+     {
+      "key": "oil_slick",
+      "ko": "오일슬릭 블랙",
+      "en": "oil-slick black with a violet-green sheen",
+      "hue": "black"
+     },
+     {
+      "key": "pearl_lilac",
+      "ko": "진주 라일락",
+      "en": "pearlescent lilac",
+      "hue": "purple"
+     },
+     {
+      "key": "aurora_teal",
+      "ko": "오로라 틸",
+      "en": "aurora teal with a violet glow",
+      "hue": "teal"
+     }
+    ]
+   }
+  ],
+  "words": {
+   "metallic": [
+    "foil"
+   ],
+   "neon": [
+    "neon coral",
+    "neon mint"
+   ],
+   "dusty": [
+    "mauve",
+    "dusty teal"
+   ],
+   "deep": [
+    "deep forest",
+    "black-cherry"
+   ]
+  }
  }
 }

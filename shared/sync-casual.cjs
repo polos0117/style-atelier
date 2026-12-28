@@ -23,6 +23,30 @@ const dirs = given.length ? given : Object.keys(CONF).map(a => path.join(SIB, a)
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8')), text = o => JSON.stringify(o, null, 1) + '\n';
 const PKEYS = new Set(SRC.places.map(p => p.key));
 
+/* 옷 색 더하기(2026-12-28) — 색 표는 공방 코드(prompt-spec.js · 신수 casual-text.js)에 있어 파일 끝에 표시 줄로 싼 블록을 붙인다(core 블록처럼). 블록이 실행될 때
+   shades 를 있던 묶음 뒤에, groups 를 여러 색 묶음 앞에 넣는다. 포켓몬(by_hue)은 묶음이 색 갈래라 hue 로 찾고, 묶음 낱말(words)이 없는 글 · 색 둘을 적은 글은 한 색 묶음에 안 넣는다 */
+const CB = '/* ── casual-colors begin — style-atelier shared/data/casual-common.json colors 에서 shared/sync-casual.cjs 가 옮긴 것. 손으로 고치지 않는다 ── */', CE = '/* ── casual-colors end ── */';
+function colorFile(file, c) {
+  const cur = fs.readFileSync(file, 'utf8'), i = cur.indexOf(CB), j = cur.indexOf(CE);
+  const body = (i >= 0 && j > i ? cur.slice(0, i) + cur.slice(j + CE.length) : cur).replace(/\s*$/, '\n');
+  const at = c.at === 'AtelierCasualText' ? "typeof module === 'object' && module.exports ? module.exports : (typeof self !== 'undefined' ? self : this).AtelierCasualText" : "(typeof window !== 'undefined' ? window : globalThis)." + c.at;
+  return body + '\n' + CB + '\n' + `(function (S) {
+  var L = S.OUTFIT_COLORS || (S.CASUAL || {}).colors, HUE = ${JSON.stringify(c.by_hue || null)};
+  var A = ${JSON.stringify(SRC.colors.shades)};
+  var G = ${JSON.stringify(SRC.colors.groups)};
+  if (!L) return;
+  var by = function (k) { return L.filter(function (g) { return g.key === k; })[0]; };
+  var fits = function (g, s) { return g.multi || !g.words || (!/,| and | or /.test(s.en) && g.words.some(function (w) { return new RegExp('\\\\b' + w + '\\\\b').test(s.en); })); };
+  var W = ${JSON.stringify(SRC.colors.words || {})}; if (HUE) Object.keys(W).forEach(function (k) { var g = by(k); if (g && g.words) W[k].forEach(function (w) { if (g.words.indexOf(w) < 0) g.words.push(w); }); });
+  var used = {}; L.forEach(function (g) { (g.shades || []).forEach(function (s) { used[s.key] = 1; }); });
+  var put = function (g, s) { if (g && g.shades && !used[s.key] && fits(g, s)) { used[s.key] = 1; g.shades.push(s); } };
+  Object.keys(A).forEach(function (k) { A[k].forEach(function (s) { put(by(k) || (HUE && k !== 'pattern' ? by(HUE[s.hue]) : null), s); }); });
+  var at = L.length; L.some(function (g, i) { if (g.line) { at = i; return true; } });
+  G.forEach(function (g) { if (by(g.key)) return; var r = { key: g.key, ko: g.ko, en: g.en }; if (HUE) { r.words = g.words; r.card = ''; } r.shades = g.shades; L.splice(at++, 0, r); });
+})(${at});
+` + CE + '\n';
+}
+
 function apply(dir, conf) {
   const f1 = path.join(dir, 'data', 'casual-tree.json'), f2 = path.join(dir, 'data', 'casual-tree-v2.json');
   const t1 = read(f1), t2 = read(f2), errs = [];
@@ -78,7 +102,36 @@ function apply(dir, conf) {
       up(t2.presets, row);
     }
   }
+  /* 옷 꾸밈 · 겨울 자리(2026-12-28) — outfit_style.axes.<축>.options 에 열쇠 단위로(modern 이면 그 공방 비니의 시대 칸), style_set 은 있던 값에 칸만 더하고, style_rates 는 축 칸.
+     winter_wear 는 통째로 — items 는 원본 목록 + winter 를 단 공통 옷 가운데 그 공방에 있는 것, 자리는 그 공방에 있는 것만. 버전2 weather_awkward 의 한여름 줄(⚠)에도 넣는다 */
+  const OS = t2.outfit_style && t2.outfit_style.axes, itemKeys = new Set(t1.outfits.flatMap(f => f.items.map(i => i.key)));
+  if (conf.v2 && OS && SRC.style) {
+    for (const [ax, rows] of Object.entries(SRC.style)) { if (!Array.isArray(rows) || !OS[ax]) continue;
+      for (const r of rows) {
+        const o = JSON.parse(JSON.stringify(r));
+        if (o.fams) { o.fams = [...new Set(o.fams.map(famOf))].filter(k => fams.has(k)); if (!o.fams.length) continue; }
+        if (o.place_any) { o.place_any = o.place_any.filter(x => has.has(x)); if (!o.place_any.length) delete o.place_any; }
+        if (o.modern) { delete o.modern; const b = OS.acc.options.find(x => x.key === 'beanie'); if (b && b.eras) o.eras = b.eras.slice(); }
+        const i = OS[ax].options.findIndex(x => x.key === o.key);
+        if (i >= 0 && OS[ax].options[i].note !== o.note) { errs.push(`꾸밈 ${ax}.${o.key}: 공방에 원래 있던 열쇠와 겹친다`); continue; }
+        if (i >= 0) OS[ax].options[i] = o; else OS[ax].options.push(o);
+      } }
+    for (const [ax, m] of Object.entries(SRC.style_set || {})) for (const [k, v] of Object.entries(m)) { const o = OS[ax] && OS[ax].options.find(x => x.key === k); if (o) Object.assign(o, v); }
+    for (const [ax, v] of Object.entries(SRC.style_rates || {})) if (OS[ax]) Object.assign(OS[ax], v);
+  }
+  if (conf.v2 && SRC.winter_wear) {
+    const w = JSON.parse(JSON.stringify(SRC.winter_wear)), okPlace = x => x[0] === '@' ? t1.groups.some(g => '@' + g.key === x) : !!t2.places[x];
+    w.fams = w.fams.map(famOf).filter(k => fams.has(k));
+    w.items = [...new Set(w.items.concat(SRC.items.filter(i => i.winter).map(i => i.key)))].filter(k => itemKeys.has(k));
+    for (const k of ['hot_places', 'cold_places']) w[k] = w[k].filter(okPlace);
+    t2.winter_wear = w;
+    const hot = new Set(w.hot_places.flatMap(x => x[0] === '@' ? t1.places.filter(p => '@' + p.group === x).map(p => p.key) : [x]));
+    for (const p of t1.places) if (hot.has(p.key) && p.outfits.some(k => !w.fams.includes(k))) p.outfits = p.outfits.filter(k => !w.fams.includes(k));   /* 겨울 갈래를 받던 더운 자리(사막 길)는 그 갈래를 뺀다 — 안 그러면 고를 옷이 없다 */
+    const row = (t2.weather_awkward || []).find(r => r.weather.includes('summer'));
+    if (row) { row.outfits = [...new Set(row.outfits.concat(w.fams))]; row.items = [...new Set(row.items.concat(w.items))]; }
+  }
   const out = [[f1, t1], [f2, t2]];
+  if (conf.colors && SRC.colors) out.push([path.join(dir, conf.colors.file), colorFile(path.join(dir, conf.colors.file), conf.colors)]);
   /* 버전1 표에 없는 세계 글(신수 general_worlds) */
   if (conf.extra_worlds) {
     const fx = path.join(dir, conf.extra_worlds.file), x = read(fx), box = x[conf.extra_worlds.key] || (x[conf.extra_worlds.key] = {});
@@ -100,7 +153,7 @@ for (const d of dirs) {
   const { out, errs } = apply(d, conf);
   if (errs.length) { console.error(name + ':\n  ' + errs.join('\n  ')); bad++; continue; }
   for (const [f, o] of out) {
-    const want = text(o), cur = fs.readFileSync(f, 'utf8');
+    const want = typeof o === 'string' ? o : text(o), cur = fs.readFileSync(f, 'utf8');
     if (cur === want) { same++; continue; }
     if (check) { console.log('다름: ' + name + '/' + path.relative(d, f)); bad++; continue; }
     fs.writeFileSync(f, want); wrote++; console.log('썼다: ' + name + '/' + path.relative(d, f));

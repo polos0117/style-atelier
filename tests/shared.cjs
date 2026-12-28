@@ -67,17 +67,22 @@ let common = '';
     assert(!/\bneon\b/i.test(JSON.stringify(p)), '네온 말: ' + p.key);
   }
   /* 옷 갈래 — 12-13 작업복 · 실내복 · 평상복, 12-14 스트리트 · 수영복 · 운동복 · 란제리풍 · 이브닝 · 레트로 · 파티 · 겨울 · 동탄 · 화보 · 서브컬처(공방에 없는 갈래는 sync 가 건너뛴다) */
-  const FAMS = ['workwear', 'homewear', 'everyday', 'streetwear', 'swimwear', 'active', 'lingerie', 'evening', 'retro', 'party', 'winter_knit', 'dongtan', 'editorial', 'subculture'];   /* 12-14 동물 무늬 · 가죽 · 퍼 열일곱 — 파티 · 겨울 · 동탄 · 화보 · 서브컬처 */
+  const FAMS = ['workwear', 'homewear', 'everyday', 'streetwear', 'swimwear', 'active', 'lingerie', 'evening', 'retro', 'party', 'winter_knit', 'dongtan', 'editorial', 'subculture', 'office', 'outdoor', 'resort', 'gothic'];   /* 12-14 동물 무늬 · 가죽 · 퍼 열일곱 — 파티 · 겨울 · 동탄 · 화보 · 서브컬처 */
   for (const i of X.items) { assert(!keys.has(i.key), '공통 열쇠 겹침: ' + i.key); keys.add(i.key); assert(FAMS.includes(i.family) && i.ko && i.en, '공통 옷 칸: ' + i.key); }
   /* v2 칸(2026-12-14) — 추천의 자세 · 손이 원본 v2 나 공방 표에 있는 열쇠인지는 공방 버전2 검사가 본다. 여기선 열쇠 겹침 · places 가 있으면 비어 있지 않은지만 */
   if (X.v2) { const pk = new Set(); for (const r of X.v2.presets || []) { assert(!pk.has(r.key) && r.posture && (!r.places || r.places.length), '공통 v2 추천 칸: ' + r.key); pk.add(r.key); }
     for (const k of ['postures', 'hands']) { const ks = new Set(); for (const r of X.v2[k] || []) { assert(!ks.has(r.key) && r.en, '공통 v2 ' + k + ' 칸: ' + r.key); ks.add(r.key); } } }
+  /* 꾸밈 · 겨울 자리 · 옷 색(2026-12-28) — 열쇠 겹침 없음, 겨울 말이 든 장신구는 warm, 털은 다 faux-fur, 겨울 옷 말이 든 새 옷은 winter 표시 */
+  for (const ax of ['acc', 'layer', 'material', 'pattern']) { const ks = new Set(); for (const o of X.style[ax]) { assert(!ks.has(o.key) && o.ko && o.en && o.fams.length, '공통 꾸밈 칸: ' + ax + '.' + o.key); ks.add(o.key);
+    for (const k of ['needs', 'clash']) if (o[k]) new RegExp(o[k], 'i'); assert(o.warm || !/earmuff|mitten|muffler|fur|fleece|padded|wool/.test(o.en), '겨울 꾸밈인데 warm 이 없다: ' + o.key); } }
+  for (const i of X.items) { assert(!/(?<!faux[- ])(?<!faux-fox-)\bfur\b/i.test(i.en.replace(/faux-fox-fur|fur-lined/g, '')), '진짜 털 말: ' + i.key); assert(i.winter || i.family === 'winter_knit' || X.winter_wear.items.includes(i.key) || !/earmuff|mitten|muffler|puffer|parka/.test(i.en), '겨울 옷인데 winter 가 없다: ' + i.key); }
+  { const ks = new Set(); for (const s of [...Object.values(X.colors.shades).flat(), ...X.colors.groups.flatMap(g => g.shades)]) { assert(!ks.has(s.key) && s.ko && s.en && s.hue && !/such as/.test(s.en), '공통 옷 색 칸: ' + s.key); ks.add(s.key); } }
   const near = Object.keys(X.ateliers).filter(a => fs.existsSync(path.join(SIB, a)));
   if (near.length) {
     const x = cp.spawnSync('node', [path.join(SH, 'sync-casual.cjs'), '--check', ...near.map(a => path.join(SIB, a))], { encoding: 'utf8' });
     assert.equal(x.status, 0, '공방 일상컷 표가 공통 원본과 다르다 — node shared/sync-casual.cjs 로 맞춘다\n' + x.stdout + x.stderr);
   }
-  common = ` · 공통 일상컷 장소 ${X.places.length} · 옷 ${X.items.length} (공방 ${near.length}곳 표 = 원본)`;
+  common = ` · 공통 일상컷 장소 ${X.places.length} · 옷 ${X.items.length} · 꾸밈 ${['acc', 'layer', 'material', 'pattern'].reduce((n, a) => n + X.style[a].length, 0)} · 옷 색 ${Object.values(X.colors.shades).flat().length + X.colors.groups.flatMap(g => g.shades).length} (공방 ${near.length}곳 표 = 원본)`;
 }
 /* 자유 설계 제출본 · 검사(2026-12-15 지시문 검토 4묶음 — casual-tree-v2.js freeSubmit · freeCheck) */
 let freeOk = '';
