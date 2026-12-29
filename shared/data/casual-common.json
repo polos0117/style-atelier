@@ -2478,6 +2478,180 @@
     "reach_shelf",
     "flower_pick"
    ]
+  },
+  {
+   "key": "paper_marbling",
+   "group": "shop",
+   "ko": "마블링 종이 공방",
+   "en": "a paper marbling studio — shallow trays of swirling ink on a long table by the window, a high stool and sheets drying above tall shelves of pigments",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "workwear",
+    "dongtan",
+    "office"
+   ],
+   "features": [
+    "stool",
+    "table",
+    "shelf_high",
+    "window",
+    "wall",
+    "floor",
+    "indoor",
+    "k_work",
+    "upright"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "구름 먹물 종이방",
+     "en": "a tower workshop where captive clouds tint the ink — shallow trays of swirling ink on a long table by the window, a high stool and sheets drying above tall shelves of pigments"
+    },
+    "steampunk": {
+     "ko": "황동 수조 마블링실",
+     "en": "a gaslit paper shop with brass troughs fed by copper pipes — shallow trays of swirling ink on a long table by the window, a high stool and sheets drying above tall shelves of pigments"
+    },
+    "cyberpunk": {
+     "ko": "공중 잉크 공방",
+     "en": "a high-rise marbling studio with floating color controls — shallow trays of swirling ink on a long table by the window, a high stool and sheets drying above tall shelves of pigments"
+    },
+    "mecha": {
+     "ko": "궤도 제지실",
+     "en": "an orbital paper studio under a curved observation dome — shallow trays of swirling ink on a long table by the window, a high stool and sheets drying above tall shelves of pigments"
+    },
+    "solarpunk": {
+     "ko": "빗물 물들이기방",
+     "en": "a reed paper workshop fed by rooftop rain channels — shallow trays of swirling ink on a long table by the window, a high stool and sheets drying above tall shelves of pigments"
+    },
+    "samguk": {
+     "ko": "한나라 채묵방",
+     "en": "a Han-era courtyard workshop with mulberry paper and stone ink slabs — shallow trays of swirling ink on a long table by the window, a high stool and sheets drying above tall shelves of pigments"
+    }
+   },
+   "acts": [
+    "browse_shelf",
+    "reach_shelf",
+    "sketch"
+   ]
+  },
+  {
+   "key": "mosaic_tray",
+   "group": "shop",
+   "ko": "모자이크 쟁반 공방",
+   "en": "a tabletop mosaic studio — a window above a round table scattered with colored stone chips, half-filled wooden trays, a stool and tall shelves of sorted pieces",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "workwear",
+    "dongtan",
+    "office"
+   ],
+   "features": [
+    "stool",
+    "table",
+    "shelf_high",
+    "window",
+    "wall",
+    "floor",
+    "indoor",
+    "k_work",
+    "upright"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "별돌 쟁반 공방",
+     "en": "a vaulted guild room where fallen stars are cut into inlays — a window above a round table scattered with colored stone chips, half-filled wooden trays, a stool and tall shelves of sorted pieces"
+    },
+    "steampunk": {
+     "ko": "증기 연마 공방",
+     "en": "a gaslamp inlay shop with a belt-driven stone polisher — a window above a round table scattered with colored stone chips, half-filled wooden trays, a stool and tall shelves of sorted pieces"
+    },
+    "cyberpunk": {
+     "ko": "빛 조각 세공실",
+     "en": "a rooftop mosaic bar with illuminated cutting guides — a window above a round table scattered with colored stone chips, half-filled wooden trays, a stool and tall shelves of sorted pieces"
+    },
+    "mecha": {
+     "ko": "달 암석 공방",
+     "en": "a lunar base craft room lined with mineral samples — a window above a round table scattered with colored stone chips, half-filled wooden trays, a stool and tall shelves of sorted pieces"
+    },
+    "solarpunk": {
+     "ko": "자투리 돌 공방",
+     "en": "a garden cooperative turning reclaimed stone into mosaics — a window above a round table scattered with colored stone chips, half-filled wooden trays, a stool and tall shelves of sorted pieces"
+    },
+    "samguk": {
+     "ko": "한나라 옥 상감방",
+     "en": "a Han-era inlay room with jade offcuts and lacquered rims — a window above a round table scattered with colored stone chips, half-filled wooden trays, a stool and tall shelves of sorted pieces"
+    }
+   },
+   "acts": [
+    "browse_shelf",
+    "reach_shelf",
+    "sketch"
+   ]
+  },
+  {
+   "key": "ornament_gallery",
+   "group": "shop",
+   "ko": "겨울 장식 진열실",
+   "en": "a winter ornament showroom — a bare branching display tree hung with tiny bells, a ribbon table by the window, a stool and high shelves of painted ornaments",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "workwear",
+    "dongtan",
+    "office"
+   ],
+   "features": [
+    "stool",
+    "table",
+    "shelf_high",
+    "window",
+    "wall",
+    "floor",
+    "indoor",
+    "k_work",
+    "upright"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "서리 요정 장식점",
+     "en": "a frost court boutique with icicles growing along the rafters — a bare branching display tree hung with tiny bells, a ribbon table by the window, a stool and high shelves of painted ornaments"
+    },
+    "steampunk": {
+     "ko": "태엽 장식점",
+     "en": "a clockwork ornament shop with winding keys and brass garlands — a bare branching display tree hung with tiny bells, a ribbon table by the window, a stool and high shelves of painted ornaments"
+    },
+    "cyberpunk": {
+     "ko": "빛고리 장식점",
+     "en": "a megacity holiday showroom with animated rings of light — a bare branching display tree hung with tiny bells, a ribbon table by the window, a stool and high shelves of painted ornaments"
+    },
+    "mecha": {
+     "ko": "정거장 축제 전시실",
+     "en": "a space station festival gallery overlooking a frozen moon — a bare branching display tree hung with tiny bells, a ribbon table by the window, a stool and high shelves of painted ornaments"
+    },
+    "solarpunk": {
+     "ko": "솔방울 장식점",
+     "en": "a winter conservatory shop filled with pine cones and orange peel stars — a bare branching display tree hung with tiny bells, a ribbon table by the window, a stool and high shelves of painted ornaments"
+    },
+    "samguk": {
+     "ko": "한나라 세밑 장식방",
+     "en": "a Han-era festival stall with red silk knots and carved wooden birds — a bare branching display tree hung with tiny bells, a ribbon table by the window, a stool and high shelves of painted ornaments"
+    }
+   },
+   "acts": [
+    "browse_shelf",
+    "reach_shelf",
+    "sketch"
+   ]
   }
  ],
  "items": [
@@ -3730,6 +3904,402 @@
     "cleavage",
     "allure"
    ]
+  },
+  {
+   "family": "lingerie",
+   "key": "lg_santa_pom",
+   "ko": "산타 모자와 흰 털 속옷·양말",
+   "en": "a floppy Santa hat, a red velvet triangle bra and high-cut briefs edged in white faux-fur with tiny pompom ties, and matching red knee socks with white cuffs",
+   "cls": "bralette",
+   "low": true,
+   "winter": true,
+   "features": [
+    "act_hat",
+    "legwear"
+   ]
+  },
+  {
+   "family": "lingerie",
+   "key": "lg_parcel_cross",
+   "ko": "선물 포장 십자 리본 세트",
+   "en": "broad satin ribbons crossed over a lined plunge bra and low-rise briefs, meeting in a single sculpted gift bow just above the navel",
+   "cls": "harness",
+   "low": true
+  },
+  {
+   "family": "lingerie",
+   "key": "lg_holly_garters",
+   "ko": "호랑가시나무 가터 세트",
+   "en": "an ivy-green demi bra with embroidered holly leaves, high-leg briefs and a narrow garter belt clipped to berry-red stockings",
+   "cls": "garter",
+   "low": true,
+   "winter": true,
+   "features": [
+    "legwear"
+   ]
+  },
+  {
+   "family": "lingerie",
+   "key": "lg_bell_teddy",
+   "ko": "은방울 오픈백 테디",
+   "en": "a backless midnight velvet teddy with a deep V front and a string of tiny silver bells joining the shoulder straps across the bare back",
+   "cls": "bodysuit",
+   "winter": true
+  },
+  {
+   "family": "lingerie",
+   "key": "lg_snow_lace",
+   "ko": "눈꽃 브라렛과 손등 장갑",
+   "en": "a white plunge bralette with six-point lace snowflakes over lined cups, matching tie-side briefs and fingerless lace gloves",
+   "cls": "bralette",
+   "winter": true,
+   "features": [
+    "act_gloves"
+   ]
+  },
+  {
+   "family": "lingerie",
+   "key": "lg_candle_drip",
+   "ko": "촛농 물결 코르셋",
+   "en": "a strapless ivory half-cup corset with a scalloped wax-drip edge, a single flame-shaped clasp and high-cut amber briefs",
+   "cls": "corset",
+   "low": true,
+   "drop": [
+    "strap"
+   ]
+  },
+  {
+   "family": "lingerie",
+   "key": "lg_ribbon_tail",
+   "ko": "연미복 칼라 속옷",
+   "en": "a black satin quarter-length tailcoat open over a white plunge bra, black high-leg briefs and a separate bow-tie collar",
+   "cls": "boudoir",
+   "low": true
+  },
+  {
+   "family": "lingerie",
+   "key": "lg_plum_window",
+   "ko": "매화 창살 보디수트",
+   "en": "a plum silk plunge bodysuit with two large lattice-framed waist openings and a flowering twig embroidered across one hip",
+   "cls": "bodysuit",
+   "low": true
+  },
+  {
+   "family": "lingerie",
+   "key": "lg_fan_pleat",
+   "ko": "부채 주름 속옷",
+   "en": "two lined pleated fans forming a strapless balconette bra, with a smaller fan flaring from one side of the low briefs",
+   "cls": "couture",
+   "drop": [
+    "strap"
+   ]
+  },
+  {
+   "family": "lingerie",
+   "key": "lg_comet_chain",
+   "ko": "혜성 꼬리 체인 세트",
+   "en": "a one-shoulder satin bra with a star clasp and three fine chains trailing diagonally across the bare waist to one side of high-cut briefs",
+   "cls": "jewel",
+   "low": true
+  },
+  {
+   "family": "lingerie",
+   "key": "lg_rosehip_lacing",
+   "ko": "장미 매듭 옆끈 세트",
+   "en": "a low-cut soft bra tied between the cups with a single silk rose and matching narrow briefs with rose knots over both hips",
+   "cls": "minimal",
+   "low": true
+  },
+  {
+   "family": "lingerie",
+   "key": "lg_moon_arch",
+   "ko": "초승달 허리띠 속옷",
+   "en": "a midnight plunge bra with crescent clasps, a narrow waist belt suspended from the cups by two curved straps and separate low briefs",
+   "cls": "harness",
+   "low": true
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_santa_dispatch",
+   "ko": "산타 특급 배달원",
+   "en": "an adult Santa courier costume with a tilted Santa cap, a short red faux-fur trimmed halter top, high-cut velvet shorts, white gloves and a tiny mail pouch on a diagonal belt",
+   "cls": "crop_set",
+   "low": true,
+   "winter": true,
+   "features": [
+    "act_hat",
+    "act_gloves",
+    "strap",
+    "cleavage"
+   ],
+   "drop": [
+    "collar"
+   ]
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_gift_archer",
+   "ko": "선물 활잡이",
+   "en": "an adult festive archer costume with a red plunge leotard slit at the waist, a gold collar, one arm guard and a small back quiver of ribbon-tipped arrows",
+   "cls": "leotard",
+   "low": true,
+   "winter": true,
+   "features": [
+    "strap",
+    "cleavage"
+   ]
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_mistletoe_host",
+   "ko": "겨우살이 무도회 주최자",
+   "en": "an adult ball hostess costume with a mistletoe clasp fastening a split shoulder cape above a strapless emerald bustier and high-leg velvet briefs",
+   "cls": "cape_layer",
+   "low": true,
+   "winter": true,
+   "features": [
+    "cleavage",
+    "act_cape"
+   ],
+   "drop": [
+    "collar"
+   ]
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_frost_chime",
+   "ko": "고드름 차임 연주자",
+   "en": "an adult winter chime performer costume with a silver plunge crop top, bare waist, fitted dance shorts and a row of graduated icicle chimes hanging from one hip",
+   "cls": "crop_set",
+   "low": true,
+   "winter": true,
+   "features": [
+    "strap",
+    "cleavage"
+   ],
+   "drop": [
+    "collar"
+   ]
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_star_crown",
+   "ko": "별 장식 여왕",
+   "en": "an adult tree-top star queen costume with a five-point gold crown and a backless starburst bodysuit with a plunging front and cutaway hips",
+   "cls": "bodysuit",
+   "low": true,
+   "winter": true,
+   "features": [
+    "cleavage"
+   ],
+   "drop": [
+    "collar"
+   ]
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_clock_strike",
+   "ko": "자정 시계 무희",
+   "en": "an adult midnight clock dancer costume with a dial-shaped strapless corset, high-cut shorts, long gloves and two narrow clock-hand tails at the back",
+   "cls": "corset",
+   "low": true,
+   "winter": true,
+   "features": [
+    "act_gloves",
+    "cleavage"
+   ],
+   "drop": [
+    "collar"
+   ]
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_toy_key",
+   "ko": "태엽 인형 무희",
+   "en": "an adult wind-up cabaret dancer costume with a brass key at the back of a plunging velvet leotard, a ruff collar and spiral-striped thigh stockings",
+   "cls": "leotard",
+   "low": true,
+   "winter": true,
+   "features": [
+    "cleavage",
+    "legwear"
+   ]
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_ribbon_magician",
+   "ko": "리본 마술사",
+   "en": "an adult stage magician costume with a tilted top hat, cropped open tails over a plunge halter, high-waisted dance briefs and long ribbons spilling from one cuff",
+   "cls": "tailored",
+   "low": true,
+   "features": [
+    "act_hat",
+    "strap",
+    "cleavage"
+   ],
+   "drop": [
+    "collar"
+   ]
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_moth_lamp",
+   "ko": "달나방 등불지기",
+   "en": "an adult moon moth keeper costume with a split wing cape fastened to a low halter bra, an exposed midriff and high-cut shorts with a lantern charm",
+   "cls": "cape_layer",
+   "low": true,
+   "features": [
+    "strap",
+    "cleavage",
+    "act_cape"
+   ],
+   "drop": [
+    "collar"
+   ]
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_harp_siren",
+   "ko": "하프 세이렌",
+   "en": "an adult siren costume with a harp-shaped shoulder arch, gold cords spanning one open side of a deep V bodysuit and a fin at the opposite hip",
+   "cls": "sculpt",
+   "low": true,
+   "features": [
+    "strap",
+    "cleavage"
+   ],
+   "drop": [
+    "collar"
+   ]
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_harlequin_pair",
+   "ko": "흑백 마름모 광대",
+   "en": "an adult harlequin costume with a diamond-cut plunge top, matching short trunks, a separate pleated collar and mismatched long gloves",
+   "cls": "crop_set",
+   "low": true,
+   "features": [
+    "act_gloves",
+    "strap",
+    "cleavage"
+   ]
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_peacock_train",
+   "ko": "공작 깃 부채 무희",
+   "en": "an adult peacock revue costume with an open-front fan of embroidered tail feathers rising behind a strapless low-cut bustier and high-leg briefs",
+   "cls": "sculpt",
+   "low": true,
+   "features": [
+    "cleavage"
+   ],
+   "drop": [
+    "collar"
+   ]
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_santa_bow",
+   "ko": "산타 모자 매듭 비키니",
+   "en": "a red halter bikini with a tiny folded Santa cap at the center knot, a white scalloped band below the cups and high-cut tie-side bottoms",
+   "cls": "bikini",
+   "low": true
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_holly_ring",
+   "ko": "호랑가시 고리 모노키니",
+   "en": "a deep green plunge monokini joined at one hip by a holly wreath ring with three small red beads",
+   "cls": "hardware",
+   "low": true
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_parcel_tails",
+   "ko": "선물 리본 꼬리 비키니",
+   "en": "a strapless bow bikini with two long ribbon tails floating from the back of its low-rise bottoms",
+   "cls": "bikini",
+   "low": true,
+   "drop": [
+    "strap"
+   ]
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_frost_star",
+   "ko": "눈 결정 절개 수영복",
+   "en": "a white high-leg swimsuit with a six-point snow crystal opening across the stomach and slim straps meeting behind the neck",
+   "cls": "cutout",
+   "low": true
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_peppermint_twirl",
+   "ko": "박하사탕 소용돌이 비키니",
+   "en": "a twisted halter bikini with peppermint spirals radiating from the cup knots and a single twist at the hip",
+   "cls": "drape",
+   "low": true
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_jelly_bells",
+   "ko": "해파리 갓 비키니",
+   "en": "a lilac triangle bikini with translucent bell-shaped flounces over lined cups and fine curling streamers at the hips",
+   "cls": "couture",
+   "low": true
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_ray_wings",
+   "ko": "가오리 날개 수영복",
+   "en": "a backless plunge swimsuit with two pointed manta wings sweeping from the narrow front panel around the hips",
+   "cls": "sculpt",
+   "low": true
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_koi_twins",
+   "ko": "비단잉어 꼬리 비키니",
+   "en": "a low triangle bikini with twin koi tails forming the back straps and overlapping scale embroidery on the tie-side bottoms",
+   "cls": "strappy",
+   "low": true
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_tide_pool",
+   "ko": "조수 웅덩이 수영복",
+   "en": "a plunging one-piece with irregular oval tide pools cut down one side and a narrow bridge over the other hip",
+   "cls": "cutout",
+   "low": true
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_sail_cleat",
+   "ko": "돛과 밧줄 비키니",
+   "en": "an asymmetric sail-shaped bikini top with a rope strap tied to a small brass cleat and matching V-cut bottoms",
+   "cls": "hardware",
+   "low": true
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_reef_fan",
+   "ko": "산호 가지 반두 비키니",
+   "en": "a strapless plunge bikini with branching coral edging above lined cups and an openwork coral fan over one hip",
+   "cls": "sculpt",
+   "low": true,
+   "drop": [
+    "strap"
+   ]
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_eclipse_arc",
+   "ko": "일식 고리 수영복",
+   "en": "a high-leg one-shoulder swimsuit with a deep crescent neckline and a thin gold arc framing a circular open back",
+   "cls": "onepiece",
+   "low": true
   }
  ],
  "v2": {
@@ -5405,6 +5975,118 @@
      "half_kneel"
     ],
     "gaze": "at_prop"
+   },
+   {
+    "key": "ink_rake_use",
+    "prop": "ink_rake",
+    "kind": "both",
+    "hands": "both",
+    "zone": "chest",
+    "ko": "빗살 사이의 잉크 닦기",
+    "en": "cleans the teeth of {prop} with a folded cloth",
+    "grip": {
+     "right": "draws the cloth between the teeth",
+     "left": "holds the comb by its spine"
+    },
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "sit_chair",
+     "sit_edge"
+    ],
+    "gaze": "at_prop"
+   },
+   {
+    "key": "inlay_rosette_use",
+    "prop": "inlay_rosette",
+    "kind": "both",
+    "hands": "both",
+    "zone": "chest",
+    "ko": "꽃잎 조각 끼우기",
+    "en": "fits a petal into {prop}",
+    "grip": {
+     "right": "presses a petal into its recess",
+     "left": "cups the rosette"
+    },
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "sit_chair",
+     "sit_edge"
+    ],
+    "gaze": "at_prop"
+   },
+   {
+    "key": "bell_strand_use",
+    "prop": "bell_strand",
+    "kind": "both",
+    "hands": "both",
+    "zone": "chest",
+    "ko": "방울 사이 간격 맞추기",
+    "en": "spaces the bells evenly along {prop}",
+    "grip": {
+     "right": "slides one bell along the strand",
+     "left": "holds the end taut"
+    },
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "sit_chair",
+     "sit_edge"
+    ],
+    "gaze": "at_prop"
+   },
+   {
+    "key": "winter_globe_use",
+    "prop": "winter_globe",
+    "kind": "both",
+    "hands": "both",
+    "zone": "chest",
+    "ko": "눈구슬 기울이기",
+    "en": "tips {prop} sideways to start a slow swirl of snow",
+    "grip": {
+     "right": "guides the curved top",
+     "left": "supports the base"
+    },
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "sit_chair",
+     "sit_edge"
+    ],
+    "gaze": "at_prop"
    }
   ],
   "events": [
@@ -5865,6 +6547,187 @@
      "full_body",
      "environmental"
     ]
+   },
+   {
+    "key": "cm_ink_peacock",
+    "kind": "discovery",
+    "ko": "먹물 사이로 펼쳐진 공작 꼬리",
+    "en": "her last comb stroke has just opened a fan of peacock eyes across the floating ink",
+    "exprs": [
+     "curious",
+     "proud"
+    ],
+    "places": [
+     "paper_marbling"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_paper_twin",
+    "kind": "mishap",
+    "ko": "한 귀퉁이에 찍힌 거울 무늬",
+    "en": "one wet corner has folded back on itself and she is peeling it up to reveal a mirror print",
+    "exprs": [
+     "surprised",
+     "amused"
+    ],
+    "places": [
+     "paper_marbling"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_ink_island",
+    "kind": "work_moment",
+    "ko": "물감 섬을 가른 맑은 한 방울",
+    "en": "a clear drop from her brush has just split a floating island of blue pigment into two crescents",
+    "exprs": [
+     "focused",
+     "surprised"
+    ],
+    "places": [
+     "paper_marbling"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_stone_wink",
+    "kind": "discovery",
+    "ko": "돌고래 눈에 켜진 빛",
+    "en": "she has just tilted the tray and a glint from a single polished stone makes the mosaic dolphin wink",
+    "exprs": [
+     "soft_smile",
+     "curious"
+    ],
+    "places": [
+     "mosaic_tray"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_chip_dam",
+    "kind": "mishap",
+    "ko": "손날로 막은 돌조각 행렬",
+    "en": "a divider has slipped out of the sorting tray and the edge of her hand is barely stopping a stream of blue chips",
+    "exprs": [
+     "focused",
+     "flustered"
+    ],
+    "places": [
+     "mosaic_tray"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_spiral_join",
+    "kind": "work_moment",
+    "ko": "두 나선이 맞물리는 순간",
+    "en": "she has just slid two mosaic trays together and their half spirals meet in one continuous curl",
+    "exprs": [
+     "proud",
+     "soft_smile"
+    ],
+    "places": [
+     "mosaic_tray"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_bell_echo",
+    "kind": "mishap",
+    "ko": "소매 끝이 울린 종 한 줄",
+    "en": "her cuff has just brushed the lowest bell and a row of tiny bells is swinging one after another",
+    "exprs": [
+     "surprised",
+     "amused"
+    ],
+    "places": [
+     "ornament_gallery"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_bauble_faces",
+    "kind": "discovery",
+    "ko": "장식 공마다 작게 비친 얼굴",
+    "en": "she has leaned between two branches and just spotted her face repeated in a dozen mirrored baubles",
+    "exprs": [
+     "curious",
+     "amused"
+    ],
+    "places": [
+     "ornament_gallery"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_snowglobe_roof",
+    "kind": "stillness",
+    "ko": "눈구슬 지붕에 내려앉는 마지막 눈",
+    "en": "she is watching the last flake settle on the tiny roof inside the snow globe she just turned over",
+    "exprs": [
+     "gentle",
+     "calm"
+    ],
+    "places": [
+     "ornament_gallery"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "modern": true
    }
   ],
   "props": [
@@ -6033,6 +6896,39 @@
      "lighthouse_cliff",
      "sculpture_park"
     ]
+   },
+   {
+    "key": "ink_rake",
+    "ko": "마블링 빗",
+    "en": "a small marbling comb",
+    "places": [
+     "paper_marbling"
+    ]
+   },
+   {
+    "key": "inlay_rosette",
+    "ko": "꽃무늬 상감판",
+    "en": "a palm-sized mosaic rosette",
+    "places": [
+     "mosaic_tray"
+    ]
+   },
+   {
+    "key": "bell_strand",
+    "ko": "방울 장식 줄",
+    "en": "a short garland of tiny bells",
+    "places": [
+     "ornament_gallery"
+    ]
+   },
+   {
+    "key": "winter_globe",
+    "ko": "겨울 눈구슬",
+    "en": "a snow globe with a tiny cabin",
+    "places": [
+     "ornament_gallery"
+    ],
+    "modern": true
    }
   ],
   "prop_places": {
@@ -6351,6 +7247,86 @@
      },
      "solarpunk": {
       "en": "a wicker picnic basket"
+     }
+    }
+   },
+   "ink_rake": {
+    "ko": "마블링 빗",
+    "worlds": {
+     "fantasy": {
+      "en": "a carved horn marbling comb"
+     },
+     "steampunk": {
+      "en": "a brass marbling comb"
+     },
+     "cyberpunk": {
+      "en": "a glass marbling comb with glowing teeth"
+     },
+     "mecha": {
+      "en": "a titanium marbling comb"
+     },
+     "solarpunk": {
+      "en": "a bamboo marbling comb"
+     }
+    }
+   },
+   "inlay_rosette": {
+    "ko": "꽃무늬 상감판",
+    "worlds": {
+     "fantasy": {
+      "en": "a starstone mosaic rosette"
+     },
+     "steampunk": {
+      "en": "a brass-rimmed mosaic rosette"
+     },
+     "cyberpunk": {
+      "en": "a luminous mosaic rosette"
+     },
+     "mecha": {
+      "en": "a lunar stone mosaic rosette"
+     },
+     "solarpunk": {
+      "en": "a recycled glass mosaic rosette"
+     }
+    }
+   },
+   "bell_strand": {
+    "ko": "방울 장식 줄",
+    "worlds": {
+     "fantasy": {
+      "en": "a strand of silver fairy bells"
+     },
+     "steampunk": {
+      "en": "a chain of brass sleigh bells"
+     },
+     "cyberpunk": {
+      "en": "a strand of light-trimmed bells"
+     },
+     "mecha": {
+      "en": "a string of alloy bells"
+     },
+     "solarpunk": {
+      "en": "a hemp cord of clay bells"
+     }
+    }
+   },
+   "winter_globe": {
+    "ko": "겨울 눈구슬",
+    "worlds": {
+     "fantasy": {
+      "en": "an enchanted snow globe with a little tower"
+     },
+     "steampunk": {
+      "en": "a brass-based snow globe with a cottage"
+     },
+     "cyberpunk": {
+      "en": "a luminous snow globe with a tiny skyscraper"
+     },
+     "mecha": {
+      "en": "a snow globe with a miniature moon base"
+     },
+     "solarpunk": {
+      "en": "a recycled glass snow globe with a treehouse"
      }
     }
    }
