@@ -35,6 +35,7 @@
   - `v2.events` · `v2.props` · `v2.prop_uses` — 열쇠 단위로 더한다. `modern: true` 는 공방 칸 `modern` 의 시대로 바뀐다. `v2.prop_places` 는 그 공방에 있는 소품에 새 장소를 덧붙인다.
   - `v2.world_props` — 도시 · 신수 `data/world-props.json`(공방 칸 `world_props`). `v2.similar_places` — 공방 칸 `similar` 파일의 `similar_places.groups`.
   - 공방 칸 `skip` — 이미 제 것이 있는 공방은 그 장소 · 사건 · 소품을 받지 않는다(원소 보석 세공 · 조향실, 포켓몬 사건 · 소품, 삼국 · 원소 비눗방울 같은 여섯).
+- 옷 칸 `cls`(그 갈래의 실루엣 종류) · `drop`(갈래 기본 특징 가운데 이 옷엔 없는 것 → 버전2 `outfit_features.remove`) — 2026-12-29 필수 갈래 옷 열여섯과 같이.
 - 대조는 `node tests/shared.cjs`(원본 모양 + `--check`). 옮긴 뒤엔 공방마다 일상컷 트리 · 계획기 검사를 돌리고 공방마다 커밋한다.
 
 ## 지금 맞추는 것

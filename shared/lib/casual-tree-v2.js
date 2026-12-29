@@ -151,6 +151,14 @@
      winterItem — 겨울 옷인가(갈래 fams 전부 · items). hotPlace — 물가 · 목욕 · 한여름 자리(hot_places). hotSeason — 계절 · 날씨 열쇠가 더운 철(hot_season 정규식).
      coldCut — 추운 장면: 늘 추운 자리(cold_places)이거나 겨울 옷을 입은 컷. 더운 철 · hotPlace 면 아니다 */
   function winterItem(t, ofam, itemKey) { var w = t.v2.winter_wear; return !!w && (has(w.fams, ofam) || (!!itemKey && has(w.items, itemKey))); }
+  /* 덮는 옷(2026-12-29) — 표 winter_wear.covered { 옷 열쇠: 노출 단계 }. 산타 롬퍼 · 북극곰 점프수트 · 긴소매 수영복처럼 몸을 덮는 재단이 노출 갈래에 들어와도 지시문이 「깊은 목선 · 가장 드러난 판」 을 시키지 않는다 — 노출 축을 그 단계로 낮추고 상황 노출 · 드러내기 · 비치는 데니어를 뺀다(놀이터 kidsScene 과 같은 꼴) */
+  function coveredLevel(t, scene) { var c = (t.v2.winter_wear || {}).covered; return (c && scene && scene.item && c[scene.item]) || ''; }
+  function coverScene(t, scene) {
+    var lv = coveredLevel(t, scene), ax = (scene && scene.axes) || {}; if (!lv) return scene;
+    if (ax.skin_exposure !== 'low') scene.axes = Object.assign({}, ax, { skin_exposure: lv });
+    ['situ', 'ofreeSitu', 'expose', 'denier'].forEach(function (k) { if (scene[k]) scene[k] = ''; });
+    return scene;
+  }
   function hotPlace(t, place) { var w = t.v2.winter_wear; return !!w && !!place && has(memo(t, 'winter', 'hot', function () { return expand(t, w.hot_places || []); }), place); }
   function hotSeason(t, scene) { var w = t.v2.winter_wear; return !!w && !!w.hot_season && new RegExp(w.hot_season, 'i').test([scene.season, scene.weather, scene.cityWeather].filter(Boolean).join(' ').replace(/_/g, ' ')); }
   /* 계절 열쇠 목록 → 겨울 옷에 맞는 것만: 추운 철(cold_season)이 있으면 그것, 없으면 더운 철만 뺀 것, 그것도 없으면 그대로 */
@@ -440,7 +448,7 @@
     });
     /* 옷은 프레이밍보다 먼저 고르지만, 가까운 컷이 허리 아래 옷을 거른다 */
     if (next.item && !unlocked(next, 'item') && why(t, next, 'item', next.item, game)) next.item = '';
-    return next;
+    return coverScene(t, next);
   }
   /* 칸 하나를 바꾼다 — 두 손 자세는 다른 손도 같은 값, 두 손 자세를 풀면 다른 손은 다시 고른다.
      두 손 소품 동작에서 한 손을 풀면 남은 손은 소품을 든 채 한 손 동작으로 바뀐다. 손 · 소품을 바꾸면 추천의 소품 꼴은 푼다 */
@@ -1044,7 +1052,7 @@
   /* 상황 노출이 그 장면에 되나(2026-11-13) — 상황 표의 줄(row: 공방 낱말 표 CASUAL.situations · SITUATIONS)에 조건이 있으면 본다:
      needs · needs_any(장소 특징) · not_has(있으면 안 되는 특징 — 바람은 실내가 아닌 곳) · groups 또는 place_rx(더운 곳 — 장소 묶음이나 장소 글) · postures · frames. 옷에 맞는지는 부르는 쪽(fit · skip) */
   function situOk(t, scene, row) {
-    if (!row) return false;
+    if (!row || coveredLevel(t, scene)) return false;   /* 덮는 옷엔 상황 노출 없음 */
     var hs = placeHas(t, scene.place), pl = place(t, scene.place) || {};
     if (!placeOk(row, hs)) return false;
     if (row.not_has && row.not_has.some(function (x) { return has(hs, x); })) return false;
@@ -1129,6 +1137,6 @@
   root.AtelierCasualTreeV2 = { EVENT_FRAMES: EVENT_FRAMES, eventRowOf: eventRowOf, eventPose: eventPose, eventRepose: eventRepose, EVENT_POSE_OK: EVENT_POSE_OK, EVENT_BODY_OFF: EVENT_BODY_OFF, eventOk: eventOk, eventCands: eventCands, propFits: propFits, aspectFor: aspectFor, aspectSize: aspectSize, ASPECT_SIZES: ASPECT_SIZES, situOk: situOk, extras: extras, sideLook: sideLook, turns: turns, turnText: turnText, spreadTurns: spreadTurns, styleOpts: styleOpts, styleText: styleText, patternText: patternText, spreadStyles: spreadStyles, eventOutfitOk: eventOutfitOk, presetBreadth: presetBreadth, presetBias: presetBias, presetOnce: presetOnce, itemClass: itemClass, classLean: classLean, aux: aux, auxOk: auxOk, ambience: ambience, moments: moments, momentOk: momentOk, ORDER: ORDER, REQUIRED: REQUIRED, BODY: BODY, make: make, backLook: backLook, backLock: backLock, rearNear: rearNear, rearWhere: rearWhere, armText: armText, fitOutfit: fitOutfit, frameQuota: frameQuota, frameAlloc: frameAlloc, frameCap: frameCap, freeSubmit: freeSubmit, freeCheck: freeCheck, FREE_SUBMIT_DROP: FREE_SUBMIT_DROP, propAction: propAction, farSignTail: farSignTail,
     era: era, place: place, family: family, item: item, posture: posture, support: support, hand: hand, leg: leg, legText: legText, kidsOutfitOk: kidsOutfitOk, prop: prop, use: use, preset: preset,
     frame: frame, lens: lens, placeHas: placeHas, placeOk: placeOk, bannedV2: bannedV2, companionAt: companionAt, animalsAt: animalsAt, expand: expand, propAt: propAt, farBanned: farBanned, features: features, awkward: awkward,
-    candidates: candidates, allPlaces: allPlaces, weatherAwkward: weatherAwkward, winterItem: winterItem, hotPlace: hotPlace, hotSeason: hotSeason, winterSeasons: winterSeasons, coldCut: coldCut, useFits: useFits, uses: uses, sceneFeatures: sceneFeatures, signatureHold: signatureHold, FEATURES: FEATURES, propSides: propSides, why: why, choices: choices, unlocked: unlocked, repair: repair, set: set,
+    candidates: candidates, allPlaces: allPlaces, weatherAwkward: weatherAwkward, winterItem: winterItem, coveredLevel: coveredLevel, hotPlace: hotPlace, hotSeason: hotSeason, winterSeasons: winterSeasons, coldCut: coldCut, useFits: useFits, uses: uses, sceneFeatures: sceneFeatures, signatureHold: signatureHold, FEATURES: FEATURES, propSides: propSides, why: why, choices: choices, unlocked: unlocked, repair: repair, set: set,
     applyPreset: applyPreset, presetOk: presetOk, presets: presets, random: random, isV1: isV1, fromV1: fromV1 };
 })(typeof window !== 'undefined' ? window : globalThis);

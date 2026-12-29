@@ -3468,6 +3468,268 @@
    "features": [
     "heels"
    ]
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_santa_romper",
+   "ko": "산타 플러시 롬퍼",
+   "en": "a Santa costume cut as a cosy long-sleeved plush romper in bright red with soft white faux-fur cuffs and hem, a wide black belt, ribbed white tights and a floppy Santa hat",
+   "low": true,
+   "cls": "jumpsuit",
+   "features": [
+    "legwear",
+    "act_hat"
+   ],
+   "drop": [
+    "allure",
+    "collar"
+   ],
+   "winter": true
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_santa_cape",
+   "ko": "산타 털 망토 + 벨벳 원피스",
+   "en": "a Santa costume with a short hooded red cape edged in white faux fur, tied with a big bow over a long-sleeved red velvet dress, white gloves and lace-up boots",
+   "low": true,
+   "cls": "cape_layer",
+   "features": [
+    "act_cape",
+    "act_gloves"
+   ],
+   "drop": [
+    "allure",
+    "collar"
+   ],
+   "winter": true
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_santa_coat",
+   "ko": "산타 후드 롱코트",
+   "en": "a Santa costume with a long fitted red velvet coat, its hood and wide hem trimmed in white faux fur, brass buttons and a wide black belt over cream knit tights and tall boots",
+   "low": true,
+   "cls": "tailored",
+   "features": [
+    "act_coat",
+    "legwear"
+   ],
+   "drop": [
+    "allure",
+    "collar"
+   ],
+   "winter": true
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_reindeer_knit",
+   "ko": "루돌프 니트 셋업",
+   "en": "a reindeer costume with a felt antler headband and a small red bow, a fluffy cocoa-brown knit sweater with a cream front, a matching knit skirt, thick tights and ankle boots",
+   "low": true,
+   "cls": "crop_set",
+   "features": [
+    "legwear",
+    "act_ears"
+   ],
+   "drop": [
+    "allure",
+    "collar"
+   ],
+   "winter": true
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_snow_queen",
+   "ko": "눈의 여왕 망토 드레스",
+   "en": "a snow queen costume with a long ice-blue velvet gown, a sweeping white cape with a deep faux-fur collar, silver snowflake embroidery and a slim crystal tiara",
+   "low": true,
+   "cls": "gown",
+   "features": [
+    "act_cape",
+    "act_train"
+   ],
+   "drop": [
+    "allure"
+   ],
+   "winter": true
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_polar_bear",
+   "ko": "북극곰 후드 점프수트",
+   "en": "a polar bear costume cut as a belted cream plush jumpsuit with a round-eared hood, big paw-shaped mittens, a sky-blue knit scarf and soft boots",
+   "low": true,
+   "cls": "jumpsuit",
+   "features": [
+    "act_ears",
+    "act_gloves"
+   ],
+   "drop": [
+    "allure",
+    "collar"
+   ],
+   "winter": true
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_snow_bunny",
+   "ko": "눈토끼 후드 케이프",
+   "en": "a snow bunny costume with a white plush cape and long soft ears on its hood, over a pale pink ribbed knit dress, white tights and pompom boots",
+   "low": true,
+   "cls": "cape_layer",
+   "features": [
+    "act_ears",
+    "act_cape",
+    "legwear"
+   ],
+   "drop": [
+    "allure",
+    "collar"
+   ],
+   "winter": true
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_nutcracker",
+   "ko": "호두까기 병정",
+   "en": "a nutcracker costume with a cropped red parade jacket in gold braid and big gold buttons, high-waisted white shorts over opaque white tights, tall black boots and a plumed hat",
+   "low": true,
+   "cls": "tailored",
+   "features": [
+    "collar",
+    "act_hat",
+    "legwear"
+   ],
+   "drop": [
+    "allure"
+   ],
+   "winter": true
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_gingerbread_baker",
+   "ko": "진저브레드 제빵사",
+   "en": "a gingerbread baker costume with a ginger-brown knit dress piped in white like icing, big candy-coloured buttons, a frilled white apron and a small striped hair bow",
+   "low": true,
+   "cls": "mini_dress",
+   "features": [
+    "act_apron"
+   ],
+   "drop": [
+    "allure",
+    "collar"
+   ],
+   "winter": true
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_ice_show",
+   "ko": "빙판 공연 의상",
+   "en": "an ice show costume with a long-sleeved midnight-blue velvet skating dress, white faux fur at the cuffs and hem, scattered crystal snowflakes, opaque tights and white knit ear warmers",
+   "low": true,
+   "cls": "mini_dress",
+   "features": [
+    "legwear",
+    "act_stage"
+   ],
+   "drop": [
+    "allure",
+    "collar"
+   ],
+   "winter": true
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_elf_helper",
+   "ko": "산타의 요정 조수",
+   "en": "a Santa's helper costume with a belted green velvet tunic, a zigzag red collar with tiny bells, red-and-white striped tights, curled-toe ankle boots and a pointed green hat",
+   "low": true,
+   "cls": "mini_dress",
+   "features": [
+    "legwear",
+    "collar",
+    "act_hat"
+   ],
+   "drop": [
+    "allure"
+   ],
+   "winter": true
+  },
+  {
+   "family": "roleplay",
+   "key": "rp_new_year_eve",
+   "ko": "새해 전야 진행자",
+   "en": "a New Year's Eve host costume with a long-sleeved champagne-gold sequin mini dress, a white faux-fur shawl, sheer black tights, a glittering star headband and heels",
+   "low": true,
+   "cls": "mini_dress",
+   "features": [
+    "legwear",
+    "heels",
+    "act_sequin"
+   ],
+   "drop": [
+    "allure",
+    "collar"
+   ],
+   "winter": true
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_candy_stripe",
+   "ko": "빨강 · 흰 줄무늬 원피스 수영복",
+   "en": "a scoop-neck one-piece swimsuit in red-and-white candy-cane stripes with a slim white belt",
+   "low": true,
+   "cls": "onepiece",
+   "features": [],
+   "drop": [
+    "allure"
+   ]
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_nordic_longsleeve",
+   "ko": "노르딕 무늬 긴소매 수영복",
+   "en": "a long-sleeved zip-front one-piece swimsuit printed with a navy-and-white Nordic snowflake pattern across the yoke",
+   "low": true,
+   "cls": "sporty",
+   "features": [
+    "act_rash"
+   ],
+   "drop": [
+    "cleavage",
+    "allure",
+    "strap"
+   ]
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_velvet_highneck",
+   "ko": "벨벳 하이넥 수영복",
+   "en": "a sleeveless high-neck one-piece swimsuit in deep green stretch velvet with a small gold button at the nape",
+   "low": true,
+   "cls": "divehigh",
+   "features": [],
+   "drop": [
+    "cleavage",
+    "allure",
+    "strap"
+   ]
+  },
+  {
+   "family": "swimwear",
+   "key": "sw_plush_robe",
+   "ko": "수영복 + 후드 플러시 가운",
+   "en": "a simple navy one-piece swimsuit under a long hooded white plush robe tied loosely at the waist, with soft slippers",
+   "low": true,
+   "cls": "coverup",
+   "features": [
+    "act_coverup",
+    "act_robe"
+   ],
+   "drop": [
+    "cleavage",
+    "allure"
+   ]
   }
  ],
  "v2": {
@@ -6897,7 +7159,7 @@
   }
  },
  "winter_wear": {
-  "note": "겨울 옷 · 겨울 소품의 자리(2026-12-28). fams 갈래 전부와 items 는 겨울 옷 — hot_places(물가 · 목욕 · 한여름 자리)에선 고르지 않고, hot_season(계절 · 날씨 열쇠)엔 그 계절을 피한다. cold_places 는 늘 추운 자리(눈밭 · 빙판). warm 꾸밈은 추운 장면(계절 · 날씨 · cold_places)이거나 겨울 옷을 입은 컷에서만, cool 꾸밈은 더운 철 · hot_places 만 빼고. cold_season — 도시 · 신수 계획기가 겨울 옷 컷의 계절을 이 가운데서 먼저 고른다",
+  "note": "겨울 옷 · 겨울 소품의 자리(2026-12-28). fams 갈래 전부와 items 는 겨울 옷 — hot_places(물가 · 목욕 · 한여름 자리)에선 고르지 않고, hot_season(계절 · 날씨 열쇠)엔 그 계절을 피한다. cold_places 는 늘 추운 자리(눈밭 · 빙판). warm 꾸밈은 추운 장면(계절 · 날씨 · cold_places)이거나 겨울 옷을 입은 컷에서만, cool 꾸밈은 더운 철 · hot_places 만 빼고. cold_season — 도시 · 신수 계획기가 겨울 옷 컷의 계절을 이 가운데서 먼저 고른다 · 2026-12-29 크리스마스 파티 옷과 그 변형도 겨울 옷(한여름 물가에 나오던 것) · covered 는 덮는 옷 → 노출 단계(lib/casual-tree-v2.js coverScene)",
   "fams": [
    "winter_knit"
   ],
@@ -6913,7 +7175,14 @@
    "fleece_joggers",
    "rt_leopard_swing_coat",
    "ev_leopard_fur_coat",
-   "sw_puffer_crop"
+   "sw_puffer_crop",
+   "santa_party",
+   "rp_santa_party_corset",
+   "rp_santa_party_leotard",
+   "rp_santa_party_gown",
+   "rp_santa_party_jumpsuit",
+   "rp_santa_party_bodysuit",
+   "rp_santa_party_crop_set"
   ],
   "hot_season": "summer|monsoon|tsuyu|jangma|plum_rain|songkran|carnival|muggy|heat|(^| )hot( |$)|(^| )warm( |$)|(^| )rainy( |$)",
   "cold_season": "winter|autumn|cold|new year|tet|(^| )cool( |$)",
@@ -6949,7 +7218,25 @@
    "fx_ice",
    "nation_snowfield",
    "pw_snow"
-  ]
+  ],
+  "covered": {
+   "rp_santa_romper": "low",
+   "rp_santa_cape": "low",
+   "rp_santa_coat": "low",
+   "rp_reindeer_knit": "low",
+   "rp_snow_queen": "low",
+   "rp_polar_bear": "low",
+   "rp_snow_bunny": "low",
+   "rp_nutcracker": "low",
+   "rp_gingerbread_baker": "low",
+   "rp_ice_show": "low",
+   "rp_elf_helper": "low",
+   "rp_new_year_eve": "low",
+   "sw_candy_stripe": "moderate",
+   "sw_nordic_longsleeve": "moderate",
+   "sw_velvet_highneck": "moderate",
+   "sw_plush_robe": "moderate"
+  }
  },
  "colors": {
   "note": "옷 색 더하기(2026-12-28) — shades 는 있던 묶음 뒤에, groups 는 새 묶음(무늬 · 투톤 같은 여러 색 묶음 앞). 포켓몬은 묶음이 색 갈래라 hue 로 찾아 넣고, 그 묶음 낱말이 없는 글은 건너뛴다",

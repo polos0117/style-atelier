@@ -94,11 +94,13 @@ function apply(dir, conf) {
   for (const s of SRC.items) {
     const fam = t1.outfits.find(f => f.key === famOf(s.family));
     if (!fam) continue;   /* 그 갈래가 없는 공방(책 공방 작업복)은 건너뛴다 */
-    const it = { key: s.key, ko: s.ko, en: s.en }; if (s.low) it.low = true; it.start_median = true;   /* 새로 더한 옷도 가운데 값에서(2026-12-14) */
+    const it = { key: s.key, ko: s.ko, en: s.en }; if (s.low) it.low = true; if (s.cls && (fam.classes || []).some(c => c.key === s.cls)) it.cls = s.cls; it.start_median = true;   /* 새로 더한 옷도 가운데 값에서(2026-12-14) */
     const i = fam.items.findIndex(x => x.key === s.key);
     if (i >= 0) fam.items[i] = it; else fam.items.push(it);
     const add = (s.features || []).filter(x => ofWords.has(x));
     if (t2.outfit_features && t2.outfit_features.add) { if (add.length) t2.outfit_features.add[s.key] = add; else delete t2.outfit_features.add[s.key]; }
+    /* drop(2026-12-29) — 갈래 기본 특징 가운데 이 옷엔 없는 것(몸을 덮는 역할극 옷의 allure 등) */
+    if (t2.outfit_features && t2.outfit_features.remove) { const d = (s.drop || []).filter(x => (t2.outfit_features.defaults[fam.key] || []).includes(x) && !add.includes(x)); if (d.length) t2.outfit_features.remove[s.key] = d; else delete t2.outfit_features.remove[s.key]; }
   }
   /* 버전2 자세 · 손 · 추천(2026-12-14) — 공방 칸 v2 가 참인 곳만. 원본 열쇠는 원본이 이긴다 */
   if (conf.v2 && SRC.v2) {
@@ -150,6 +152,7 @@ function apply(dir, conf) {
     w.fams = w.fams.map(famOf).filter(k => fams.has(k));
     w.items = [...new Set(w.items.concat(SRC.items.filter(i => i.winter).map(i => i.key)))].filter(k => itemKeys.has(k));
     for (const k of ['hot_places', 'cold_places']) w[k] = w[k].filter(okPlace);
+    if (w.covered) w.covered = Object.fromEntries(Object.entries(w.covered).filter(([k]) => itemKeys.has(k)));
     t2.winter_wear = w;
     const hot = new Set(w.hot_places.flatMap(x => x[0] === '@' ? t1.places.filter(p => '@' + p.group === x).map(p => p.key) : [x]));
     for (const p of t1.places) if (hot.has(p.key) && p.outfits.some(k => !w.fams.includes(k))) p.outfits = p.outfits.filter(k => !w.fams.includes(k));   /* 겨울 갈래를 받던 더운 자리(사막 길)는 그 갈래를 뺀다 — 안 그러면 고를 옷이 없다 */
