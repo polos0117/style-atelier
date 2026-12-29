@@ -77,6 +77,12 @@ let common = '';
     for (const k of ['needs', 'clash']) if (o[k]) new RegExp(o[k], 'i'); assert(o.warm || !/earmuff|mitten|muffler|fur|fleece|padded|wool/.test(o.en), '겨울 꾸밈인데 warm 이 없다: ' + o.key); } }
   for (const i of X.items) { assert(!/(?<!faux[- ])(?<!faux-fox-)\bfur\b/i.test(i.en.replace(/faux-fox-fur|fur-lined/g, '')), '진짜 털 말: ' + i.key); assert(i.winter || i.family === 'winter_knit' || X.winter_wear.items.includes(i.key) || !/earmuff|mitten|muffler|puffer|parka/.test(i.en), '겨울 옷인데 winter 가 없다: ' + i.key); }
   { const ks = new Set(); for (const s of [...Object.values(X.colors.shades).flat(), ...X.colors.groups.flatMap(g => g.shades)]) { assert(!ks.has(s.key) && s.ko && s.en && s.hue && !/such as/.test(s.en), '공통 옷 색 칸: ' + s.key); ks.add(s.key); } }
+  /* 겨울 옷 표에 예전 노출 단계가 남아 있어도 적용하지 않는다. */
+  require(path.join(SH, 'lib', 'casual-tree-v2.js'));
+  const winterTree = { v2: { winter_wear: X.winter_wear } };
+  for (const item of Object.keys(X.winter_wear.covered)) {
+    assert.equal(globalThis.AtelierCasualTreeV2.coveredLevel(winterTree, { item }), '', item);
+  }
   /* 공통 사건 · 소품(2026-12-28) — 열쇠 겹침 없음, 사건의 장소 · 비슷한 곳은 공통 장소이거나 공방 장소(옮길 때 거른다), 소품마다 동작과 다섯 세계 글 */
   { const V = X.v2, dup = l => new Set(l.map(x => x.key)).size === l.length;
     assert(dup(V.events) && dup(V.props) && dup(V.prop_uses), '공통 사건 · 소품 · 동작 열쇠 겹침');
