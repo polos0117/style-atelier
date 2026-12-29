@@ -77,12 +77,20 @@ let common = '';
     for (const k of ['needs', 'clash']) if (o[k]) new RegExp(o[k], 'i'); assert(o.warm || !/earmuff|mitten|muffler|fur|fleece|padded|wool/.test(o.en), '겨울 꾸밈인데 warm 이 없다: ' + o.key); } }
   for (const i of X.items) { assert(!/(?<!faux[- ])(?<!faux-fox-)\bfur\b/i.test(i.en.replace(/faux-fox-fur|fur-lined/g, '')), '진짜 털 말: ' + i.key); assert(i.winter || i.family === 'winter_knit' || X.winter_wear.items.includes(i.key) || !/earmuff|mitten|muffler|puffer|parka/.test(i.en), '겨울 옷인데 winter 가 없다: ' + i.key); }
   { const ks = new Set(); for (const s of [...Object.values(X.colors.shades).flat(), ...X.colors.groups.flatMap(g => g.shades)]) { assert(!ks.has(s.key) && s.ko && s.en && s.hue && !/such as/.test(s.en), '공통 옷 색 칸: ' + s.key); ks.add(s.key); } }
+  /* 공통 사건 · 소품(2026-12-28) — 열쇠 겹침 없음, 사건의 장소 · 비슷한 곳은 공통 장소이거나 공방 장소(옮길 때 거른다), 소품마다 동작과 다섯 세계 글 */
+  { const V = X.v2, dup = l => new Set(l.map(x => x.key)).size === l.length;
+    assert(dup(V.events) && dup(V.props) && dup(V.prop_uses), '공통 사건 · 소품 · 동작 열쇠 겹침');
+    for (const e of V.events) assert(e.ko && e.en && !/[.]$/.test(e.en) && e.exprs.length >= 2 && (!e.places || e.places.length) && (e.places || e.needs || e.needs_any), '공통 사건 ' + e.key);
+    /* 과한 표정 없음(사용자 2026-12-01 「눈을 감고 크게 웃는 등의 과도한 표정 등을 덜 써줬으면 해」) — 공방 사건 검사와 같은 규칙을 원본에서 먼저 · 졸림 · 지침만 있으면 일상컷에 쓸 표정이 없다 */
+    for (const e of V.events) assert(!/laugh|giggl|shriek|scream|squeal|gasp|yell(?!ow)|mouth (wide|open)|eyes (squeezed|shut|closed)|jaw drop/i.test(e.en + ' ' + (e.world || '')) && !e.exprs.some(x => /^laughing/.test(x)) && e.exprs.some(x => !['sleepy', 'exhausted'].includes(x)), '공통 사건 과한 표정 ' + e.key);
+    for (const p of V.props) assert(p.ko && p.en && p.places.length && new Set(p.places).size === p.places.length && V.prop_uses.some(u => u.prop === p.key) && ['fantasy', 'steampunk', 'cyberpunk', 'mecha', 'solarpunk'].every(w => V.world_props[p.key].worlds[w].en), '공통 소품 ' + p.key);
+    const pk = new Set(X.places.map(p => p.key)); for (const [k, g] of Object.entries(V.similar_places)) assert(g.why && g.places.length >= 2 && g.places.every(p => pk.has(p)), '비슷한 곳 ' + k); }
   const near = Object.keys(X.ateliers).filter(a => fs.existsSync(path.join(SIB, a)));
   if (near.length) {
     const x = cp.spawnSync('node', [path.join(SH, 'sync-casual.cjs'), '--check', ...near.map(a => path.join(SIB, a))], { encoding: 'utf8' });
     assert.equal(x.status, 0, '공방 일상컷 표가 공통 원본과 다르다 — node shared/sync-casual.cjs 로 맞춘다\n' + x.stdout + x.stderr);
   }
-  common = ` · 공통 일상컷 장소 ${X.places.length} · 옷 ${X.items.length} · 꾸밈 ${['acc', 'layer', 'material', 'pattern'].reduce((n, a) => n + X.style[a].length, 0)} · 옷 색 ${Object.values(X.colors.shades).flat().length + X.colors.groups.flatMap(g => g.shades).length} (공방 ${near.length}곳 표 = 원본)`;
+  common = ` · 공통 일상컷 장소 ${X.places.length} · 사건 ${X.v2.events.length} · 소품 ${X.v2.props.length} · 옷 ${X.items.length} · 꾸밈 ${['acc', 'layer', 'material', 'pattern'].reduce((n, a) => n + X.style[a].length, 0)} · 옷 색 ${Object.values(X.colors.shades).flat().length + X.colors.groups.flatMap(g => g.shades).length} (공방 ${near.length}곳 표 = 원본)`;
 }
 /* 자유 설계 제출본 · 검사(2026-12-15 지시문 검토 4묶음 — casual-tree-v2.js freeSubmit · freeCheck) */
 let freeOk = '';

@@ -47,14 +47,27 @@ function colorFile(file, c) {
 ` + CE + '\n';
 }
 
+/* 손으로 줄을 맞춘 세계 소품 사전(도시) — 파일 전체 꼴은 그대로 두고 공통 소품만 props 끝에 표준 꼴로. 도구가 넣은 덩어리는 끝에 몰려 있어 다시 돌려도 같다 */
+function lineProps(cur, x, keys) {
+  const row = k => '  ' + JSON.stringify(k) + ': { "ko": ' + JSON.stringify(x.props[k].ko) + ', "worlds": {\n' + Object.entries(x.props[k].worlds).map(([w, v]) => '   ' + JSON.stringify(w) + ': { "en": ' + JSON.stringify(v.en) + ' }').join(',\n') + ' } }';
+  const first = keys.map(k => cur.indexOf('\n  ' + JSON.stringify(k) + ': {')).filter(i => i >= 0), tail = cur.lastIndexOf('\n }');
+  const head = cur.slice(0, first.length ? Math.min(...first) : tail).replace(/,\s*$/, '');
+  const t = head + ',\n' + keys.map(row).join(',\n') + cur.slice(tail);
+  if (JSON.stringify(JSON.parse(t)) !== JSON.stringify(x)) throw new Error('세계 소품 사전에 공통 소품을 넣은 꼴이 어긋났다 — 공통 소품 뒤에 손으로 넣은 것이 있는지 본다');
+  return t;
+}
+
 function apply(dir, conf) {
   const f1 = path.join(dir, 'data', 'casual-tree.json'), f2 = path.join(dir, 'data', 'casual-tree-v2.json');
   const t1 = read(f1), t2 = read(f2), errs = [];
   const fams = new Set(t1.outfits.map(f => f.key)), alias = conf.alias || {}, famOf = k => alias[k] || k;
   const has = new Set(Object.keys(t2.has || {})), worlds = conf.worlds || [];
   const ofWords = new Set(Object.values((t2.outfit_features || {}).defaults || {}).flat().concat(Object.values((t2.outfit_features || {}).add || {}).flat()));
+  /* skip(2026-12-28) — 이미 제 것이 있는 공방은 그 공통 장소 · 사건 · 소품을 받지 않는다(원소 보석 세공대 · 조향실, 포켓몬 사건 · 소품) */
+  const skip = { places: [], events: [], props: [], ...(conf.skip || {}) };
   /* 장소 */
   for (const s of SRC.places) {
+    if (skip.places.includes(s.key)) continue;
     const p = { key: s.key, group: s.group, ko: s.ko, en: s.en, eras: conf.eras.slice(), outfits: s.outfits.map(famOf).filter(k => fams.has(k)) };
     const w = {}; for (const k of worlds) if (s.worlds[k]) w[k] = s.worlds[k];
     if (Object.keys(w).length) p.worlds = w;
@@ -94,8 +107,21 @@ function apply(dir, conf) {
     for (const [pl, fs_] of Object.entries(V.place_has || {})) if (t2.places[pl]) for (const x of fs_) if (!t2.places[pl].includes(x)) t2.places[pl].push(x);
     for (const r of V.postures || []) up(t2.postures, r);
     for (const r of V.hands || []) up(t2.hands, r);
-    for (const r of V.prop_uses || []) up(t2.prop_uses, r);   /* 소품 동작(2026-12-15 — sig_work: 두 손으로 직업 도구를 쓰는 직업컷, 쥐는 자리는 장면 메모가) */
+    /* 소품(2026-12-28) — modern 이면 공방 칸 modern 의 시대. prop_places 는 그 공방에 있는 소품에 새 장소를 덧붙인다 */
+    const okAt = x => x[0] === '@' ? t1.groups.some(g => '@' + g.key === x) : !!t2.places[x];
+    for (const r of V.props || []) { if (skip.props.includes(r.key)) continue; const { modern, ...o } = JSON.parse(JSON.stringify(r)); o.places = o.places.filter(okAt); if (modern) o.eras = (conf.modern || conf.eras).slice(); o.start_median = true; up(t2.props, o); }
+    for (const [k, ps] of Object.entries(V.prop_places || {})) { const o = t2.props.find(x => x.key === k); if (o) for (const x of ps) if (okAt(x) && !o.places.includes(x) && !o.places.includes('@' + (t1.places.find(p => p.key === x) || {}).group)) o.places.push(x); }
+    for (const r of V.prop_uses || []) if (!skip.props.includes(r.prop)) up(t2.prop_uses, r);   /* 소품 동작(2026-12-15 — sig_work: 두 손으로 직업 도구를 쓰는 직업컷, 쥐는 자리는 장면 메모가) */
     for (const [k, ps] of Object.entries(V.hand_postures || {})) { const h = t2.hands.find(x => x.key === k); if (h && h.postures) for (const x of ps) if (!h.postures.includes(x)) h.postures.push(x); }
+    /* 사건(2026-12-28) — places 는 그 공방에 있는 장소만(하나도 없으면 뺀다), 특징 낱말은 그 공방 has 에 있는 것만 받는다 */
+    for (const r of V.events || []) {
+      if (skip.events.includes(r.key)) continue;
+      const { modern, ...o } = JSON.parse(JSON.stringify(r));
+      if (o.places) { o.places = o.places.filter(okAt); if (!o.places.length) continue; }
+      for (const k of ['needs', 'needs_any', 'not_has']) for (const x of o[k] || []) if (!has.has(x)) errs.push(`사건 ${o.key}: 이 공방에 없는 장소 특징 ${x}`);
+      if (modern) o.eras = (conf.modern || conf.eras).slice();
+      up(t2.events, o);
+    }
     for (const r of V.presets || []) {
       const row = JSON.parse(JSON.stringify(r));
       if (row.places) { row.places = row.places.filter(x => t2.places[x]); if (!row.places.length) { const i = t2.presets.findIndex(x => x.key === row.key); if (i >= 0) t2.presets.splice(i, 1); continue; } }
@@ -132,11 +158,23 @@ function apply(dir, conf) {
   }
   const out = [[f1, t1], [f2, t2]];
   if (conf.colors && SRC.colors) out.push([path.join(dir, conf.colors.file), colorFile(path.join(dir, conf.colors.file), conf.colors)]);
+  /* 세계 소품 사전(도시 · 신수 data/world-props.json) — 원본 world_props 의 세계 가운데 그 공방이 쓰는 것만. 도시 파일은 손으로 줄을 맞춰 두어 끝에만 넣는다 */
+  if (conf.world_props && SRC.v2.world_props) {
+    const f = path.join(dir, conf.world_props), cur = fs.readFileSync(f, 'utf8'), x = JSON.parse(cur), ws = new Set(worlds.concat((conf.extra_worlds || {}).worlds || [])), plain = cur === text(x);
+    for (const [k, v] of Object.entries(SRC.v2.world_props)) x.props[k] = { ko: v.ko, worlds: Object.fromEntries(Object.entries(v.worlds).filter(([w]) => ws.has(w))) };
+    out.push([f, plain ? text(x) : lineProps(cur, x, Object.keys(SRC.v2.world_props))]);
+  }
   /* 버전1 표에 없는 세계 글(신수 general_worlds) */
   if (conf.extra_worlds) {
     const fx = path.join(dir, conf.extra_worlds.file), x = read(fx), box = x[conf.extra_worlds.key] || (x[conf.extra_worlds.key] = {});
     for (const s of SRC.places) { const w = {}; for (const k of conf.extra_worlds.worlds) if (s.worlds[k]) w[k] = s.worlds[k]; if (Object.keys(w).length) box[s.key] = w; }
     out.push([fx, x]);
+  }
+  /* 그려 놓으면 같은 곳(similar_places) — 그 공방에 있는 장소가 둘 이상일 때만 */
+  if (conf.similar && SRC.v2.similar_places) {
+    const f = path.join(dir, conf.similar), prev = out.find(([g]) => g === f), x = prev ? prev[1] : read(f), box = x.similar_places.groups;
+    for (const [k, v] of Object.entries(SRC.v2.similar_places)) { const ps = v.places.filter(p => t2.places[p]); if (ps.length >= 2) box[k] = { places: ps, why: v.why }; else delete box[k]; }
+    if (!prev) out.push([f, x]);
   }
   return { out, errs };
 }

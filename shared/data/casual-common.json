@@ -14,7 +14,12 @@
    "colors": {
     "file": "lib/prompt-spec.js",
     "at": "AtelierSpec"
-   }
+   },
+   "modern": [
+    "now"
+   ],
+   "world_props": "data/world-props.json",
+   "similar": "data/casual-variety.json"
   },
   "bestiary-atelier": {
    "eras": [
@@ -37,7 +42,12 @@
    "colors": {
     "file": "lib/casual-text.js",
     "at": "AtelierCasualText"
-   }
+   },
+   "modern": [
+    "now"
+   ],
+   "world_props": "data/world-props.json",
+   "similar": "data/bestiary-casual.json"
   },
   "sam-atelier": {
    "eras": [
@@ -52,7 +62,22 @@
    "colors": {
     "file": "lib/prompt-spec.js",
     "at": "AtelierSpec"
-   }
+   },
+   "modern": [
+    "now",
+    "heritage"
+   ],
+   "skip": {
+    "props": [
+     "bubble_wand",
+     "instant_photo",
+     "ice_pop",
+     "watermelon",
+     "yarn_ball",
+     "kite"
+    ]
+   },
+   "similar": "data/casual-variety.json"
   },
   "element-atelier": {
    "eras": [
@@ -67,7 +92,26 @@
    "colors": {
     "file": "lib/prompt-spec.js",
     "at": "AtelierSpec"
-   }
+   },
+   "modern": [
+    "now",
+    "site"
+   ],
+   "skip": {
+    "places": [
+     "jewel_bench",
+     "perfume_lab"
+    ],
+    "props": [
+     "bubble_wand",
+     "instant_photo",
+     "ice_pop",
+     "watermelon",
+     "yarn_ball",
+     "kite"
+    ]
+   },
+   "similar": "data/casual-variety.json"
   },
   "pkm-atelier": {
    "eras": [
@@ -95,7 +139,35 @@
      "brown": "brown",
      "grey": "grey"
     }
-   }
+   },
+   "skip": {
+    "props": [
+     "bubble_wand",
+     "instant_photo",
+     "ice_pop",
+     "watermelon",
+     "yarn_ball",
+     "kite",
+     "map",
+     "letter",
+     "vinyl",
+     "lunchbox",
+     "picnic_basket"
+    ],
+    "events": [
+     "cm_beam_bump",
+     "cm_kite_down",
+     "cm_cup_save",
+     "cm_vending_spill",
+     "cm_strap_doze",
+     "cm_cable_knot",
+     "cm_map_upside",
+     "cm_photo_prints",
+     "cm_desk_nod",
+     "cm_letter_seal"
+    ]
+   },
+   "similar": "data/casual-variety.json"
   },
   "game-atelier": {
    "eras": [
@@ -1813,6 +1885,599 @@
     "take_photo",
     "sketch"
    ]
+  },
+  {
+   "key": "weaving_studio",
+   "group": "studio",
+   "ko": "직조 · 염색 공방",
+   "en": "a bright weaving and dyeing studio — a tall wooden floor loom with a half-finished cloth and a low bench, skeins of dyed yarn hanging along the wall, a worktable of thread bobbins and a wide window of daylight",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "homewear",
+    "retro",
+    "streetwear",
+    "dongtan",
+    "winter_knit"
+   ],
+   "features": [
+    "stool",
+    "worktable",
+    "table",
+    "shelf_high",
+    "window",
+    "wall",
+    "floor",
+    "indoor",
+    "k_work",
+    "upright"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "무지개 실 직조방",
+     "en": "a high-fantasy weaving studio — a tall carved floor loom with a half-finished shimmering cloth and a low bench, skeins of faintly glowing dyed yarn hanging along the wall, a worktable of wooden bobbins and a wide arched window of daylight"
+    },
+    "steampunk": {
+     "ko": "황동 직조기 공방",
+     "en": "a storybook gaslamp weaving studio — a tall loom with polished brass gears, a half-finished cloth and a low bench, skeins of dyed yarn hanging along the wall, a worktable of thread bobbins and a tall paned window of daylight"
+    },
+    "cyberpunk": {
+     "ko": "빛실 직조실",
+     "en": "a sleek weaving studio high in the megacity — a tall white floor loom with a half-finished cloth threaded with fine light-fibre and a low bench, skeins of dyed yarn hanging along the wall, a worktable of bobbins and a wide glass window"
+    },
+    "mecha": {
+     "ko": "정착지 직물실",
+     "en": "a textile bay in a colony craft deck — a tall white frame loom with a half-finished cloth and a low bench, skeins of dyed yarn hanging along the wall, a worktable of bobbins and a wide viewport of soft daylight"
+    },
+    "solarpunk": {
+     "ko": "풀빛 염색 공방",
+     "en": "a weaving and plant-dye studio of mass timber and glass — a tall floor loom with a half-finished cloth and a low bench, skeins of leaf-dyed yarn hanging along the wall, a worktable of bobbins and a window onto green terraces"
+    },
+    "samguk": {
+     "ko": "한나라 비단 직조방",
+     "en": "a Han-era silk-weaving room — a tall wooden loom with a half-finished patterned silk and a low bench, skeins of dyed silk hanging along the wall, a worktable of bobbins and a wide lattice window of daylight"
+    }
+   },
+   "acts": [
+    "knitting",
+    "browse_shelf",
+    "reach_shelf"
+   ]
+  },
+  {
+   "key": "smithy_visit",
+   "group": "studio",
+   "ko": "대장간 체험 공방",
+   "en": "a tidy hands-on smithy — a glowing brick forge behind a low rail, an anvil on a wooden block, a worktable laid out with small finished hooks and bells, hammers hanging in rows on the wall and a tall open window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "retro",
+    "streetwear",
+    "dongtan"
+   ],
+   "features": [
+    "stool",
+    "worktable",
+    "table",
+    "shelf_high",
+    "window",
+    "wall",
+    "floor",
+    "indoor",
+    "k_work",
+    "upright"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "마을 대장간",
+     "en": "a high-fantasy village smithy — a glowing stone forge behind a low rail, a rune-carved anvil on a wooden block, a worktable laid out with small finished charms and bells, hammers hanging in rows on the wall and a tall arched window"
+    },
+    "steampunk": {
+     "ko": "증기 대장간",
+     "en": "a storybook gaslamp smithy — a glowing brick forge with a polished copper hood behind a low rail, an anvil on a wooden block, a worktable laid out with small brass hooks and bells, hammers hanging in rows on the wall and a tall paned window"
+    },
+    "cyberpunk": {
+     "ko": "고층 금속 공방",
+     "en": "a sleek metalwork studio high in the megacity — a compact glowing forge behind a glass rail, a dark anvil on a steel block, a worktable laid out with small finished hooks and bells, hammers hanging in rows on a lit wall and a tall window"
+    },
+    "mecha": {
+     "ko": "기체 정비 대장간",
+     "en": "a small forge bay beside a mech hangar — a compact glowing forge behind a low rail, an anvil on an alloy block, a worktable laid out with small finished hooks and bells, hammers hanging in rows on the wall and a tall viewport"
+    },
+    "solarpunk": {
+     "ko": "햇빛 대장간",
+     "en": "a sun-powered smithy of timber and brick — a clean glowing forge behind a low rail, an anvil on a wooden block, a worktable laid out with small finished hooks and bells, hammers hanging in rows on the wall and a tall window onto a garden"
+    },
+    "samguk": {
+     "ko": "한나라 대장간",
+     "en": "a Han-era smithy — a glowing clay forge behind a low rail, an iron anvil on a wooden block, a worktable laid out with small finished bronze hooks and bells, hammers hanging in rows on the wall and a tall lattice window"
+    }
+   },
+   "acts": [
+    "take_photo",
+    "sketch",
+    "browse_shelf"
+   ]
+  },
+  {
+   "key": "jewel_bench",
+   "group": "studio",
+   "ko": "보석 세공 공방",
+   "en": "a small jeweller's studio — a curved wooden bench with a stool and a bright angled lamp, trays of loose coloured stones, a glass cabinet of finished rings along the wall and a tall window of soft daylight",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "dongtan",
+    "streetwear",
+    "workwear"
+   ],
+   "features": [
+    "stool",
+    "worktable",
+    "table",
+    "shelf_high",
+    "window",
+    "wall",
+    "floor",
+    "indoor",
+    "k_work",
+    "upright"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "마법석 세공방",
+     "en": "a high-fantasy gemcutter's studio — a curved carved bench with a stool and a floating light-crystal lamp, trays of softly glowing coloured stones, a glass cabinet of finished rings along the wall and a tall arched window"
+    },
+    "steampunk": {
+     "ko": "가스등 보석방",
+     "en": "a storybook gaslamp jeweller's studio — a curved mahogany bench with a stool and a polished brass angled lamp, trays of loose coloured stones, a glass cabinet of finished rings along the wall and a tall paned window"
+    },
+    "cyberpunk": {
+     "ko": "빛의 보석 공방",
+     "en": "a sleek jeweller's studio high in the megacity — a curved white bench with a stool and a slim angled lamp, trays of loose light-catching stones, a lit glass cabinet of finished rings along the wall and a tall window"
+    },
+    "mecha": {
+     "ko": "결정 세공실",
+     "en": "a crystal-cutting room in an orbital colony — a curved white bench with a stool and an angled lamp, trays of loose coloured crystals, a glass cabinet of finished rings along the wall and a tall viewport"
+    },
+    "solarpunk": {
+     "ko": "유리 온실 보석방",
+     "en": "a jeweller's studio of timber and glass — a curved wooden bench with a stool and an angled lamp, trays of loose sea-glass and coloured stones, a glass cabinet of finished rings along the wall and a tall window onto green leaves"
+    },
+    "samguk": {
+     "ko": "한나라 옥 세공방",
+     "en": "a Han-era jade carver's room — a curved wooden bench with a stool and a bronze oil lamp, trays of loose jade and coloured stones, a lacquered cabinet of finished rings and pendants along the wall and a tall lattice window"
+    }
+   },
+   "acts": [
+    "bead_craft",
+    "browse_shelf",
+    "sketch"
+   ]
+  },
+  {
+   "key": "doll_hospital",
+   "group": "studio",
+   "ko": "인형 수선실",
+   "en": "a cosy doll and teddy-bear repair shop — shelves of mended bears and porcelain dolls waiting in rows, a worktable with buttons in jars, thread and stuffing, a cushioned stool and a warm lamp by the window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "homewear",
+    "retro",
+    "streetwear",
+    "dongtan",
+    "winter_knit"
+   ],
+   "features": [
+    "stool",
+    "worktable",
+    "table",
+    "shelf_high",
+    "window",
+    "wall",
+    "floor",
+    "indoor",
+    "k_work",
+    "upright"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "움직이는 인형 수선실",
+     "en": "a high-fantasy doll mender's room — shelves of mended bears and little wooden puppets waiting in rows, a worktable with buttons in jars, silver thread and stuffing, a cushioned stool and a warm lantern by the arched window"
+    },
+    "steampunk": {
+     "ko": "태엽 인형 수선실",
+     "en": "a storybook gaslamp doll hospital — shelves of mended bears and wind-up dolls waiting in rows, a worktable with tiny brass gears and buttons in jars, thread and stuffing, a cushioned stool and a warm gas lamp by the window"
+    },
+    "cyberpunk": {
+     "ko": "봉제 로봇 수선실",
+     "en": "a cosy plush-toy repair shop tucked into the megacity — lit shelves of mended bears and small plush robots waiting in rows, a worktable with buttons in jars, thread and stuffing, a cushioned stool and a warm lamp by the window"
+    },
+    "mecha": {
+     "ko": "정착지 인형 수선실",
+     "en": "a cosy toy-mending room in a colony — shelves of mended bears and small plush robots waiting in rows, a worktable with buttons in jars, thread and stuffing, a cushioned stool and a warm lamp by the viewport"
+    },
+    "solarpunk": {
+     "ko": "고쳐 쓰는 인형방",
+     "en": "a cosy toy repair shop of timber and glass — shelves of mended bears and cloth dolls waiting in rows, a worktable with buttons in jars, thread and stuffing, a cushioned stool and a warm lamp by a window of green leaves"
+    },
+    "samguk": {
+     "ko": "한나라 인형 만드는 방",
+     "en": "a Han-era doll maker's room — shelves of cloth tigers and painted wooden figures waiting in rows, a worktable with silk scraps, thread and stuffing, a cushioned stool and a warm oil lamp by the lattice window"
+    }
+   },
+   "acts": [
+    "reach_shelf",
+    "browse_shelf",
+    "bead_craft"
+   ]
+  },
+  {
+   "key": "wood_shop",
+   "group": "studio",
+   "ko": "목공방",
+   "en": "a sunlit woodworking studio — a long workbench with a vice and a half-finished chair, chisels and planes hanging in rows on the wall, pale curls of wood shavings on the floor, a tall stool and a wide window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "retro",
+    "streetwear",
+    "dongtan"
+   ],
+   "features": [
+    "stool",
+    "worktable",
+    "table",
+    "shelf_high",
+    "window",
+    "wall",
+    "floor",
+    "indoor",
+    "k_work",
+    "upright"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "숲의 목공방",
+     "en": "a high-fantasy woodworker's studio inside a great tree — a long workbench with a half-finished carved chair, chisels and planes hanging in rows on the wall, pale curls of wood shavings on the floor, a tall stool and a wide round window"
+    },
+    "steampunk": {
+     "ko": "놋쇠 선반 목공방",
+     "en": "a storybook gaslamp woodworking studio — a long workbench with a polished brass vice and a half-finished chair, chisels and planes hanging in rows on the wall, pale curls of wood shavings on the floor, a tall stool and a wide paned window"
+    },
+    "cyberpunk": {
+     "ko": "고층 목공방",
+     "en": "a sleek woodworking studio high in the megacity — a long workbench with a steel vice and a half-finished chair of pale wood, chisels and planes on a lit wall, curls of wood shavings on the floor, a tall stool and a wide window"
+    },
+    "mecha": {
+     "ko": "정착지 목공실",
+     "en": "a woodworking bay in a colony garden deck — a long white workbench with a vice and a half-finished chair of pale wood, chisels and planes hanging in rows on the wall, curls of wood shavings on the floor, a tall stool and a wide viewport"
+    },
+    "solarpunk": {
+     "ko": "마을 공유 목공방",
+     "en": "a shared woodworking studio of mass timber and glass — a long workbench with a vice and a half-finished chair, chisels and planes hanging in rows on the wall, pale curls of wood shavings on the floor, a tall stool and a wide window onto trees"
+    },
+    "samguk": {
+     "ko": "한나라 목수의 방",
+     "en": "a Han-era carpenter's workshop — a long wooden workbench with a half-finished low table, chisels and planes hanging in rows on the wall, pale curls of wood shavings on the floor, a tall stool and a wide lattice window"
+    }
+   },
+   "acts": [
+    "sketch",
+    "paint_canvas",
+    "reach_shelf"
+   ]
+  },
+  {
+   "key": "clock_repair",
+   "group": "shop",
+   "ko": "시계방",
+   "en": "an old clock shop — dozens of wall clocks and tall pendulum clocks ticking along dark wood panels, a narrow counter with an open pocket watch under a small lamp, a high stool and a bay window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "dongtan",
+    "winter_knit"
+   ],
+   "features": [
+    "stool",
+    "table",
+    "shelf_high",
+    "window",
+    "wall",
+    "floor",
+    "indoor",
+    "k_public",
+    "upright"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "달과 별 시계방",
+     "en": "a high-fantasy clock shop — dozens of wall clocks with moon and star faces and tall pendulum clocks along carved wood panels, a narrow counter with an open pocket watch under a small light-crystal, a high stool and a bay window"
+    },
+    "steampunk": {
+     "ko": "태엽 시계방",
+     "en": "a storybook gaslamp clock shop — dozens of polished brass wall clocks and tall pendulum clocks along dark wood panels, a narrow counter with an open pocket watch under a small gas lamp, a high stool and a bay window"
+    },
+    "cyberpunk": {
+     "ko": "골동 시계방",
+     "en": "an antique clock shop tucked into the megacity — dozens of old wall clocks and tall pendulum clocks along dark panels edged with soft light, a narrow counter with an open pocket watch under a small lamp, a high stool and a rain-streaked bay window"
+    },
+    "mecha": {
+     "ko": "함선 시계실",
+     "en": "a chronometer shop in an orbital colony — dozens of round ship's clocks and tall pendulum clocks along pale panels, a narrow counter with an open pocket watch under a small lamp, a high stool and a wide viewport"
+    },
+    "solarpunk": {
+     "ko": "해시계 시계방",
+     "en": "a clock shop of timber and glass — dozens of wooden wall clocks and tall pendulum clocks along pale panels, a narrow counter with an open pocket watch under a small lamp, a high stool and a bay window full of leaves"
+    },
+    "samguk": {
+     "ko": "한나라 물시계 방",
+     "en": "a Han-era timekeeper's room — tall bronze water clocks and sundial plates along dark wood panels, a narrow counter with an open bronze gauge beside a small oil lamp, a high stool and a wide lattice window"
+    }
+   },
+   "acts": [
+    "browse_shelf",
+    "reach_shelf",
+    "counter_pickup"
+   ]
+  },
+  {
+   "key": "glass_workshop",
+   "group": "studio",
+   "ko": "유리 공방",
+   "en": "a glassblowing studio open to visitors — a round furnace mouth glowing orange behind a waist-high rail, shelves of coloured glass vases and floats catching the light, a cooling table of small ornaments and a high window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "retro",
+    "streetwear",
+    "dongtan"
+   ],
+   "features": [
+    "worktable",
+    "table",
+    "shelf_high",
+    "window",
+    "wall",
+    "floor",
+    "indoor",
+    "k_work",
+    "upright",
+    "rail_waist"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "요정 불 유리 공방",
+     "en": "a high-fantasy glassblowing studio — a round furnace mouth glowing with golden fire behind a waist-high rail, shelves of coloured glass bottles and floats catching the light, a cooling table of small ornaments and a high arched window"
+    },
+    "steampunk": {
+     "ko": "구리 가마 유리 공방",
+     "en": "a storybook gaslamp glassblowing studio — a round copper-hooped furnace mouth glowing orange behind a waist-high brass rail, shelves of coloured glass vases and lamps catching the light, a cooling table of small ornaments and a high paned window"
+    },
+    "cyberpunk": {
+     "ko": "고층 유리 공방",
+     "en": "a sleek glassblowing studio high in the megacity — a round furnace mouth glowing orange behind a waist-high rail, lit shelves of coloured glass vases and floats, a cooling table of small ornaments and a high window over the towers"
+    },
+    "mecha": {
+     "ko": "정착지 유리 공방",
+     "en": "a glassblowing bay in a colony craft deck — a round furnace mouth glowing orange behind a waist-high rail, shelves of coloured glass vases and floats catching the light, a cooling table of small ornaments and a high viewport"
+    },
+    "solarpunk": {
+     "ko": "햇빛 유리 공방",
+     "en": "a solar-furnace glass studio of timber and brick — a round furnace mouth glowing orange behind a waist-high rail, shelves of coloured glass vases and floats catching the light, a cooling table of small ornaments and a high window"
+    },
+    "samguk": {
+     "ko": "한나라 유리 공방",
+     "en": "a Han-era glassmaker's workshop — a round clay furnace mouth glowing orange behind a waist-high rail, shelves of coloured glass cups and beads catching the light, a cooling table of small ornaments and a high lattice window"
+    }
+   },
+   "acts": [
+    "take_photo",
+    "browse_shelf",
+    "art_view"
+   ]
+  },
+  {
+   "key": "herb_shop",
+   "group": "shop",
+   "ko": "약초방",
+   "en": "an old herbalist's shop — a whole wall of small wooden drawers, bundles of dried herbs hanging overhead, a long counter with a brass scale and paper packets, a tall stool and a sunny shopfront window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "homewear",
+    "dongtan",
+    "winter_knit",
+    "office"
+   ],
+   "features": [
+    "stool",
+    "table",
+    "shelf_high",
+    "window",
+    "wall",
+    "floor",
+    "indoor",
+    "k_public",
+    "upright"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "마녀의 약초방",
+     "en": "a high-fantasy herbalist's shop — a whole wall of small wooden drawers, bundles of faintly glowing dried herbs hanging overhead, a long counter with a brass scale and paper packets, a tall stool and a sunny round window"
+    },
+    "steampunk": {
+     "ko": "가스등 약초방",
+     "en": "a storybook gaslamp apothecary — a whole wall of small wooden drawers with polished brass handles, bundles of dried herbs hanging overhead, a long counter with a brass scale and paper packets, a tall stool and a sunny shopfront window"
+    },
+    "cyberpunk": {
+     "ko": "뒷골목 약초방",
+     "en": "an old herbalist's shop deep in the megacity — a whole wall of small softly lit drawers, bundles of dried herbs hanging overhead, a long counter with a brass scale and paper packets, a tall stool and a glowing shopfront window"
+    },
+    "mecha": {
+     "ko": "정착지 약초실",
+     "en": "a herbalist's shop in a colony garden dome — a whole wall of small white drawers, bundles of dried herbs hanging overhead, a long counter with a small scale and paper packets, a tall stool and a sunny viewport"
+    },
+    "solarpunk": {
+     "ko": "텃밭 약초방",
+     "en": "a herbalist's shop of timber and glass — a whole wall of small wooden drawers, bundles of dried herbs hanging overhead, a long counter with a brass scale and paper packets, a tall stool and a sunny window onto a kitchen garden"
+    },
+    "samguk": {
+     "ko": "한나라 약방",
+     "en": "a Han-era herbalist's shop — a whole wall of small wooden drawers, bundles of dried herbs hanging overhead, a long counter with a bronze hand scale and folded cloth packets, a tall stool and a sunny lattice window"
+    }
+   },
+   "acts": [
+    "browse_shelf",
+    "reach_shelf",
+    "counter_pickup"
+   ]
+  },
+  {
+   "key": "radio_booth",
+   "group": "studio",
+   "ko": "라디오 부스",
+   "en": "a small radio booth at night — a round table with a big studio microphone on a swing arm, foam-panelled walls, a padded chair, a small red lamp above the door and a wide glass window onto the control room",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "streetwear",
+    "retro",
+    "office",
+    "dongtan",
+    "winter_knit"
+   ],
+   "features": [
+    "chair",
+    "soft",
+    "table",
+    "glass_wall",
+    "wall",
+    "floor",
+    "indoor",
+    "k_work",
+    "upright"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "목소리 수정 방송실",
+     "en": "a high-fantasy story-telling booth — a round table with a large voice-carrying crystal on a curved silver arm, quilted velvet walls, a padded chair, a small red lantern above the door and a wide window onto the scribes' room"
+    },
+    "steampunk": {
+     "ko": "전파 살롱 방송실",
+     "en": "a storybook gaslamp wireless booth — a round table with a big polished brass microphone on a swing arm, quilted velvet walls, a padded chair, a small red lamp above the door and a wide glass window onto the dial room"
+    },
+    "cyberpunk": {
+     "ko": "심야 해적 방송실",
+     "en": "a small late-night radio booth in the megacity — a round table with a slim studio microphone on a swing arm, dark padded walls edged with soft light, a padded chair, a small red lamp above the door and a wide glass window onto the control room"
+    },
+    "mecha": {
+     "ko": "함선 방송실",
+     "en": "a small ship's broadcast booth in an orbital colony — a round table with a microphone on a swing arm, pale padded walls, a padded chair, a small red lamp above the door and a wide glass window onto the control room"
+    },
+    "solarpunk": {
+     "ko": "마을 라디오 부스",
+     "en": "a small community radio booth of timber and cork — a round table with a big microphone on a swing arm, cork-panelled walls, a padded chair, a small red lamp above the door and a wide glass window onto a planted control room"
+    },
+    "samguk": {
+     "ko": "이야기꾼의 방",
+     "en": "a Han-era storyteller's room — a round table with a large bronze echo bowl on a wooden stand, silk-hung walls, a cushioned chair, a small red lantern above the door and a wide lattice window onto the listeners' hall"
+    }
+   },
+   "acts": [
+    "take_photo",
+    "rest_seat",
+    "play_instrument"
+   ]
+  },
+  {
+   "key": "perfume_lab",
+   "group": "shop",
+   "ko": "조향실",
+   "en": "a perfumer's studio — tiered shelves of small amber bottles curving around a semicircular desk, a fan of paper scent strips in a glass, a velvet stool and tall sheer curtains glowing with daylight",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "dongtan",
+    "homewear"
+   ],
+   "features": [
+    "stool",
+    "table",
+    "shelf_high",
+    "window",
+    "wall",
+    "floor",
+    "indoor",
+    "k_work",
+    "upright"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "꽃의 정수 조향실",
+     "en": "a high-fantasy perfumer's studio — tiered shelves of small glowing flower-essence bottles curving around a semicircular carved desk, a fan of paper scent strips in a glass, a velvet stool and tall sheer curtains glowing with daylight"
+    },
+    "steampunk": {
+     "ko": "증류기 조향실",
+     "en": "a storybook gaslamp perfumer's studio — tiered shelves of small amber bottles curving around a semicircular mahogany desk with a little copper still, a fan of paper scent strips in a glass, a velvet stool and tall sheer curtains glowing with daylight"
+    },
+    "cyberpunk": {
+     "ko": "향기 합성실",
+     "en": "a sleek perfumer's studio high in the megacity — tiered lit shelves of small clear bottles curving around a semicircular glass desk, a fan of paper scent strips in a glass, a velvet stool and tall sheer curtains over the skyline"
+    },
+    "mecha": {
+     "ko": "정착지 조향실",
+     "en": "a perfumer's studio in a colony garden deck — tiered white shelves of small amber bottles curving around a semicircular desk, a fan of paper scent strips in a glass, a velvet stool and tall sheer curtains glowing with daylight"
+    },
+    "solarpunk": {
+     "ko": "온실 조향실",
+     "en": "a perfumer's studio beside a greenhouse — tiered timber shelves of small amber bottles curving around a semicircular desk, a fan of paper scent strips in a glass, a velvet stool and tall sheer curtains glowing green with leaves"
+    },
+    "samguk": {
+     "ko": "한나라 향방",
+     "en": "a Han-era incense blender's room — tiered lacquered shelves of small ceramic jars curving around a semicircular desk, a fan of thin wooden scent slips in a cup, a cushioned stool and tall gauze curtains glowing with daylight"
+    }
+   },
+   "acts": [
+    "browse_shelf",
+    "reach_shelf",
+    "flower_pick"
+   ]
   }
  ],
  "items": [
@@ -2806,7 +3471,7 @@
   }
  ],
  "v2": {
-  "note": "버전2 표(자세 · 손 · 추천) — 2026-12-14 사용자 「응 순서대로 진행해줘」(사다리 · 패들보드 무릎 · 사이드 플랭크 · 출발대 · 커튼콜 인사 · 지휘 · 계단 내려오기, 손 커튼 걷기 · 지휘봉 첫 박). ateliers 의 v2 가 참인 공방만. has 는 없을 때만 더하고, place_has 는 그 장소가 있으면 특징을 덧붙인다. hand_postures 는 이미 있는 손이 받는 자세에 덧붙인다. presets.places 는 그 공방에 있는 장소만(없으면 그 추천을 넣지 않는다) · 2026-12-15 다리 자세 열(사용자 「새 다리 자세 진행」 — 지시문 검토 구도 제안: 하반신이 보이는 컷에 다리 동작이 서기 · 걷기뿐) — 한쪽 다리 뒤로 접기 · 징검다리 · 웅덩이 뛰기 · 해먹 · 벤치 눕기 · 빙글 돌기 · 뛰어오르기 · 달리기 · 얕은 물 차기 · 앉아 구두 신기, 장소 특징 stones · hammock · bench · wade(place_has) · 2026-12-15 prop_uses(소품 동작 — sig_work)",
+  "note": "버전2 표(자세 · 손 · 추천) — 2026-12-14 사용자 「응 순서대로 진행해줘」(사다리 · 패들보드 무릎 · 사이드 플랭크 · 출발대 · 커튼콜 인사 · 지휘 · 계단 내려오기, 손 커튼 걷기 · 지휘봉 첫 박). ateliers 의 v2 가 참인 공방만. has 는 없을 때만 더하고, place_has 는 그 장소가 있으면 특징을 덧붙인다. hand_postures 는 이미 있는 손이 받는 자세에 덧붙인다. presets.places 는 그 공방에 있는 장소만(없으면 그 추천을 넣지 않는다) · 2026-12-15 다리 자세 열(사용자 「새 다리 자세 진행」 — 지시문 검토 구도 제안: 하반신이 보이는 컷에 다리 동작이 서기 · 걷기뿐) — 한쪽 다리 뒤로 접기 · 징검다리 · 웅덩이 뛰기 · 해먹 · 벤치 눕기 · 빙글 돌기 · 뛰어오르기 · 달리기 · 얕은 물 차기 · 앉아 구두 신기, 장소 특징 stones · hammock · bench · wade(place_has) · 2026-12-15 prop_uses(소품 동작 — sig_work) · 2026-12-28 1순위 공통 컷(사용자 「main 올리고 1순위도 진행」) — events(사건) · props(소품) · prop_places(있던 소품에 새 장소) · world_props(도시 · 신수 세계 소품 사전) · similar_places(그려 놓으면 같은 곳). modern 은 공방 칸 modern 의 시대로 바뀌고, 이미 제 것이 있는 공방은 skip 으로 뺀다",
   "has": {
    "podium": {
     "ko": "지휘대",
@@ -3828,8 +4493,1606 @@
     ],
     "note": "2026-12-15 사용자 작업 지시문 「자세-모순-고치기」 C-4 · C-5 — sig_both 의 「오른손 한쪽 · 왼손 다른 쪽」 은 두 손으로 일하는(연주 · 깎기 · 새기기 · 크랭크) 직업컷 글과 부딪혔다. 손 자리는 직업컷 장면 메모(activity)가 정한다",
     "own_only": true
+   },
+   {
+    "key": "wand_dip",
+    "prop": "bubble_wand",
+    "kind": "both",
+    "hands": "both",
+    "zone": "chest",
+    "ko": "막대를 비눗물에 담근다",
+    "en": "dips {prop} into its little bottle of soap",
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "lean_wall",
+     "lean_rail",
+     "walk",
+     "step_up",
+     "sit_chair",
+     "sit_edge",
+     "sit_sideways",
+     "sit_lean",
+     "recline",
+     "sit_floor",
+     "kneel",
+     "half_kneel",
+     "squat"
+    ],
+    "stage": "prep",
+    "stage_ko": "준비",
+    "grip": {
+     "right": "dips the wand",
+     "left": "holds the bottle"
+    }
+   },
+   {
+    "key": "wand_blow",
+    "prop": "bubble_wand",
+    "kind": "raise",
+    "hands": "one",
+    "zone": "face",
+    "ko": "비눗방울을 분다",
+    "en": "blows a stream of bubbles through {prop}",
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "lean_wall",
+     "lean_rail",
+     "walk",
+     "step_up",
+     "sit_chair",
+     "sit_edge",
+     "sit_sideways",
+     "sit_lean",
+     "recline",
+     "sit_floor",
+     "kneel",
+     "half_kneel",
+     "squat"
+    ],
+    "stage": "doing",
+    "stage_ko": "하는 중",
+    "space": "mouth"
+   },
+   {
+    "key": "photo_light",
+    "prop": "instant_photo",
+    "kind": "raise",
+    "hands": "one",
+    "zone": "face",
+    "ko": "인화지를 빛에 비춰 본다",
+    "en": "holds {prop} up to the light, checking how it developed",
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "lean_wall",
+     "lean_rail",
+     "walk",
+     "step_up",
+     "sit_chair",
+     "sit_edge",
+     "sit_sideways",
+     "sit_lean",
+     "recline",
+     "sit_floor",
+     "kneel",
+     "half_kneel",
+     "squat"
+    ],
+    "stage": "doing",
+    "stage_ko": "하는 중",
+    "gaze": "at_prop"
+   },
+   {
+    "key": "photo_album",
+    "prop": "instant_photo",
+    "kind": "both",
+    "hands": "both",
+    "zone": "waist",
+    "ko": "사진 모서리를 앨범에 끼운다",
+    "en": "slips the corner of {prop} into an album",
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "sit_chair",
+     "sit_edge",
+     "sit_sideways",
+     "sit_lean",
+     "recline",
+     "sit_floor",
+     "kneel",
+     "half_kneel",
+     "squat",
+     "lean_counter"
+    ],
+    "stage": "finish",
+    "stage_ko": "마무리",
+    "grip": {
+     "right": "slips the photo in",
+     "left": "holds the album open"
+    },
+    "gaze": "at_prop",
+    "needs_any": [
+     "table",
+     "worktable",
+     "floor"
+    ]
+   },
+   {
+    "key": "pop_unwrap",
+    "prop": "ice_pop",
+    "kind": "both",
+    "hands": "both",
+    "zone": "chest",
+    "ko": "아이스바 포장을 벗긴다",
+    "en": "peels the wrapper off {prop}",
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "lean_wall",
+     "lean_rail",
+     "walk",
+     "step_up",
+     "sit_chair",
+     "sit_edge",
+     "sit_sideways",
+     "sit_lean",
+     "recline",
+     "sit_floor",
+     "kneel",
+     "half_kneel",
+     "squat"
+    ],
+    "stage": "prep",
+    "stage_ko": "준비",
+    "grip": {
+     "right": "peels the wrapper",
+     "left": "holds the stick"
+    }
+   },
+   {
+    "key": "pop_bite",
+    "prop": "ice_pop",
+    "kind": "raise",
+    "hands": "one",
+    "zone": "face",
+    "ko": "아이스바를 한 입 문다",
+    "en": "bites the corner off {prop}",
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "lean_wall",
+     "lean_rail",
+     "walk",
+     "step_up",
+     "sit_chair",
+     "sit_edge",
+     "sit_sideways",
+     "sit_lean",
+     "recline",
+     "sit_floor",
+     "kneel",
+     "half_kneel",
+     "squat"
+    ],
+    "stage": "doing",
+    "stage_ko": "하는 중",
+    "space": "mouth"
+   },
+   {
+    "key": "melon_bite",
+    "prop": "watermelon",
+    "kind": "both",
+    "hands": "both",
+    "zone": "face",
+    "ko": "수박을 두 손으로 들고 베어 문다",
+    "en": "bites into {prop} held in both hands",
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "lean_wall",
+     "lean_rail",
+     "walk",
+     "step_up",
+     "sit_chair",
+     "sit_edge",
+     "sit_sideways",
+     "sit_lean",
+     "recline",
+     "sit_floor",
+     "kneel",
+     "half_kneel",
+     "squat"
+    ],
+    "stage": "doing",
+    "stage_ko": "하는 중",
+    "grip": {
+     "right": "holds the right end of the rind",
+     "left": "holds the left end"
+    },
+    "space": "mouth"
+   },
+   {
+    "key": "melon_offer",
+    "prop": "watermelon",
+    "kind": "hold",
+    "hands": "one",
+    "zone": "chest",
+    "ko": "수박 한 조각을 내민다",
+    "en": "holds {prop} out toward the camera",
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "lean_wall",
+     "lean_rail",
+     "walk",
+     "step_up",
+     "sit_chair",
+     "sit_edge",
+     "sit_sideways",
+     "sit_lean",
+     "recline",
+     "sit_floor",
+     "kneel",
+     "half_kneel",
+     "squat"
+    ],
+    "stage": "prep",
+    "stage_ko": "준비"
+   },
+   {
+    "key": "yarn_wind",
+    "prop": "yarn_ball",
+    "kind": "both",
+    "hands": "both",
+    "zone": "chest",
+    "ko": "털실을 감아 뭉치를 만든다",
+    "en": "winds loose yarn onto {prop}",
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "sit_chair",
+     "sit_edge",
+     "sit_sideways",
+     "sit_lean",
+     "recline",
+     "sit_floor",
+     "kneel",
+     "half_kneel",
+     "squat"
+    ],
+    "stage": "prep",
+    "stage_ko": "준비",
+    "grip": {
+     "right": "winds the yarn",
+     "left": "turns the ball"
+    }
+   },
+   {
+    "key": "yarn_knit",
+    "prop": "yarn_ball",
+    "kind": "both",
+    "hands": "both",
+    "zone": "chest",
+    "ko": "뜨개질을 한다",
+    "en": "knits a few rows from {prop} on two needles",
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "sit_chair",
+     "sit_edge",
+     "sit_sideways",
+     "sit_lean",
+     "recline",
+     "sit_floor",
+     "kneel",
+     "half_kneel",
+     "squat"
+    ],
+    "stage": "doing",
+    "stage_ko": "하는 중",
+    "grip": {
+     "right": "works the right needle",
+     "left": "holds the left needle"
+    }
+   },
+   {
+    "key": "kite_tail",
+    "prop": "kite",
+    "kind": "both",
+    "hands": "both",
+    "zone": "waist",
+    "ko": "무릎을 꿇고 연 꼬리를 묶는다",
+    "en": "kneels to tie the tail onto {prop} laid on the grass",
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "sit_floor",
+     "kneel",
+     "half_kneel",
+     "squat"
+    ],
+    "stage": "prep",
+    "stage_ko": "준비",
+    "grip": {
+     "right": "ties the knot",
+     "left": "holds the kite frame"
+    },
+    "gaze": "at_prop"
+   },
+   {
+    "key": "kite_launch",
+    "prop": "kite",
+    "kind": "raise",
+    "hands": "one",
+    "zone": "overhead",
+    "ko": "연을 바람에 띄워 올린다",
+    "en": "lifts {prop} overhead into the wind to launch it",
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "walk",
+     "step_up"
+    ],
+    "stage": "doing",
+    "stage_ko": "하는 중"
+   },
+   {
+    "key": "kite_knot",
+    "prop": "kite",
+    "kind": "both",
+    "hands": "both",
+    "zone": "waist",
+    "ko": "감아 들인 연줄의 매듭을 푼다",
+    "en": "picks at a knot in the wound-in line of {prop}",
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "sit_chair",
+     "sit_edge",
+     "sit_sideways",
+     "sit_lean",
+     "recline",
+     "sit_floor",
+     "kneel",
+     "half_kneel",
+     "squat"
+    ],
+    "stage": "finish",
+    "stage_ko": "마무리",
+    "grip": {
+     "right": "picks at the knot",
+     "left": "holds the reel"
+    },
+    "gaze": "at_prop"
+   },
+   {
+    "key": "map_open",
+    "prop": "map",
+    "grip": {
+     "right": "holds the right edge of the map",
+     "left": "holds the left edge of the map"
+    },
+    "kind": "both",
+    "hands": "both",
+    "zone": "chest",
+    "ko": "지도를 두 손으로 펼친다",
+    "en": "unfolds {prop} in both hands in front of her",
+    "gaze": "down",
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "lean_wall",
+     "lean_rail",
+     "walk",
+     "lean_counter",
+     "sit_chair",
+     "sit_edge",
+     "sit_floor",
+     "sit_lean",
+     "sit_sideways",
+     "step_up"
+    ]
+   },
+   {
+    "key": "letter_read",
+    "prop": "letter",
+    "grip": {
+     "right": "holds the right edge of the page",
+     "left": "holds the left edge of the page"
+    },
+    "kind": "both",
+    "hands": "both",
+    "zone": "chest",
+    "ko": "편지를 두 손으로 읽는다",
+    "en": "reads {prop} held in both hands",
+    "gaze": "down",
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body"
+    ],
+    "postures": [
+     "stand",
+     "lean_wall",
+     "lean_rail",
+     "walk",
+     "lean_counter",
+     "sit_chair",
+     "sit_edge",
+     "sit_floor",
+     "sit_lean",
+     "kneel",
+     "squat",
+     "recline",
+     "lie_side",
+     "lie_front",
+     "sit_sideways",
+     "half_kneel",
+     "step_up"
+    ]
+   },
+   {
+    "key": "vinyl_both",
+    "prop": "vinyl",
+    "grip": {
+     "right": "fingertips on the record edge",
+     "left": "holds the sleeve"
+    },
+    "kind": "both",
+    "hands": "both",
+    "zone": "chest",
+    "ko": "레코드판을 두 손으로 든다",
+    "en": "holds {prop} half out of its sleeve in both hands",
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body"
+    ],
+    "postures": [
+     "stand",
+     "lean_wall",
+     "lean_rail",
+     "walk",
+     "lean_counter",
+     "sit_chair",
+     "sit_edge",
+     "sit_floor",
+     "sit_lean",
+     "kneel",
+     "squat",
+     "recline",
+     "lie_side",
+     "lie_front",
+     "sit_sideways",
+     "half_kneel",
+     "step_up"
+    ]
+   },
+   {
+    "key": "lunchbox_pack",
+    "prop": "lunchbox",
+    "kind": "both",
+    "hands": "both",
+    "zone": "chest",
+    "ko": "도시락에 주먹밥을 담는다",
+    "en": "packs rice balls into {prop}",
+    "grip": {
+     "right": "sets a rice ball in place",
+     "left": "holds the box steady"
+    },
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "stand",
+     "lean_counter",
+     "sit_chair",
+     "sit_edge",
+     "sit_floor",
+     "kneel",
+     "sit_lean",
+     "sit_sideways",
+     "half_kneel"
+    ],
+    "gaze": "at_prop",
+    "needs_any": [
+     "table",
+     "worktable",
+     "rail_waist"
+    ]
+   },
+   {
+    "key": "picnic_unpack",
+    "prop": "picnic_basket",
+    "kind": "both",
+    "hands": "both",
+    "zone": "waist",
+    "ko": "바구니에서 도시락을 꺼낸다",
+    "en": "unpacks sliced fruit from {prop} onto the blanket",
+    "grip": {
+     "right": "lifts out a small container",
+     "left": "holds the basket lid open"
+    },
+    "frames": [
+     "face_close",
+     "detail",
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ],
+    "postures": [
+     "sit_floor",
+     "kneel",
+     "half_kneel"
+    ],
+    "gaze": "at_prop"
    }
-  ]
+  ],
+  "events": [
+   {
+    "key": "pl_loom_thread",
+    "kind": "mishap",
+    "ko": "옷소매에 걸려 방을 가로지른 실 한 가닥",
+    "en": "a loose thread from the loom has caught on her cuff and unspooled halfway across the room — she is holding her wrist up and following the trail back with her eyes",
+    "exprs": [
+     "surprised",
+     "amused",
+     "flustered"
+    ],
+    "places": [
+     "weaving_studio"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "pl_smithy_bell",
+    "kind": "discovery",
+    "ko": "직접 두드린 작은 종의 첫소리",
+    "en": "the little bell she hammered herself has just rung for the first time — she is holding it up by its loop close to her ear, listening until the note fades",
+    "exprs": [
+     "proud",
+     "soft_smile",
+     "curious"
+    ],
+    "places": [
+     "smithy_visit"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "pl_jewel_roll",
+    "kind": "mishap",
+    "ko": "핀셋에서 튀어 나간 작은 보석",
+    "en": "a tiny gem has sprung out of her tweezers and skittered across the bench — she has clapped a cupped hand over it just before the edge",
+    "exprs": [
+     "surprised",
+     "relieved",
+     "focused"
+    ],
+    "places": [
+     "jewel_bench"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "pl_doll_button",
+    "kind": "stillness",
+    "ko": "낡은 곰 인형에 달아 준 새 단추 눈",
+    "en": "she has just finished sewing a new button eye onto an old teddy bear and is holding it out at arm's length, straightening one of its ears",
+    "exprs": [
+     "gentle",
+     "soft_smile",
+     "proud"
+    ],
+    "places": [
+     "doll_hospital"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "pl_wood_ribbon",
+    "kind": "discovery",
+    "ko": "끊기지 않고 말려 나온 대팻밥",
+    "en": "a long curl of wood shaving has come off the plane in one unbroken ribbon — she is holding it up stretched between both hands against the light",
+    "exprs": [
+     "proud",
+     "amused",
+     "curious"
+    ],
+    "places": [
+     "wood_shop"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "pl_clock_chorus",
+    "kind": "mishap",
+    "ko": "한꺼번에 울린 벽시계들",
+    "en": "every clock on the wall has just struck the hour at once — she has flinched with her shoulders up and one hand over an ear, looking around at them all",
+    "exprs": [
+     "surprised",
+     "amused",
+     "half_smile"
+    ],
+    "places": [
+     "clock_repair"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "pl_glass_lopsided",
+    "kind": "craft_fail",
+    "ko": "한쪽으로 기운 유리 장식",
+    "en": "the glass ornament she blew has come out comically lopsided — she is turning it by its stem in the light, one eyebrow raised at it",
+    "exprs": [
+     "amused",
+     "half_smile",
+     "unimpressed"
+    ],
+    "places": [
+     "glass_workshop"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "pl_herb_sneeze",
+    "kind": "mishap",
+    "ko": "약초 서랍 앞에서 나오려는 재채기",
+    "en": "she has leaned too close to an open drawer of ground pepper and is holding back a sneeze, nose wrinkled, one finger pressed under it",
+    "exprs": [
+     "flustered",
+     "amused",
+     "surprised"
+    ],
+    "places": [
+     "herb_shop"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "pl_radio_onair",
+    "kind": "work_moment",
+    "ko": "말하는 도중에 켜진 빨간 불",
+    "en": "the little red lamp above the door has just come on while she was still chatting across the table — she has stopped mid-word with one finger raised, glancing up at the lamp",
+    "exprs": [
+     "surprised",
+     "half_smile",
+     "flustered"
+    ],
+    "places": [
+     "radio_booth"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "pl_perfume_wrong",
+    "kind": "mishap",
+    "ko": "향이 너무 센 종이 한 장",
+    "en": "she has sniffed the wrong scent strip and pulled her head back sharply, nose wrinkled, holding it away between two fingers",
+    "exprs": [
+     "mildly_annoyed",
+     "amused",
+     "surprised"
+    ],
+    "places": [
+     "perfume_lab"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_beam_bump",
+    "kind": "mishap",
+    "ko": "낮은 문틀에 쿵 부딪친 이마",
+    "en": "she has just bumped her forehead on a low doorway beam and is ducking, rubbing the spot",
+    "world": "a friend winces beside her",
+    "exprs": [
+     "flustered",
+     "mildly_annoyed"
+    ],
+    "needs": [
+     "indoor"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_kite_down",
+    "kind": "encounter",
+    "ko": "나무에 걸린 연 내려 주기",
+    "en": "she has worked a tangled kite free of a tree branch and is handing it down to its grateful owner",
+    "exprs": [
+     "soft_smile",
+     "gentle",
+     "proud"
+    ],
+    "needs": [
+     "sky"
+    ],
+    "needs_any": [
+     "k_nature",
+     "k_public"
+    ],
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_cup_save",
+    "kind": "challenge",
+    "ko": "떨어지는 찻잔을 바닥 직전에 받기",
+    "en": "she has lunged and caught a falling teacup an inch above the floor, the tea still splashing in mid-air",
+    "world": "the person who dropped it is frozen with both hands still out",
+    "exprs": [
+     "focused",
+     "surprised",
+     "confident"
+    ],
+    "needs": [
+     "indoor",
+     "floor"
+    ],
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_vending_spill",
+    "kind": "mishap",
+    "ko": "톡 쳤더니 쏟아진 자판기 캔",
+    "en": "she has given a stuck vending machine one light tap and every can inside has come tumbling out at once",
+    "world": "bystanders bend to catch them",
+    "exprs": [
+     "surprised",
+     "flustered"
+    ],
+    "places": [
+     "street_station",
+     "subway_platform",
+     "travel_rural_station",
+     "travel_airport",
+     "ferry_terminal",
+     "street_laundromat",
+     "laundromat",
+     "bowling_lane",
+     "campus_lawn",
+     "street_bus_stop",
+     "sports_locker",
+     "vending_alley",
+     "pc_bang",
+     "ice_rink",
+     "ballpark_stands"
+    ],
+    "modern": true,
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_strap_doze",
+    "kind": "stillness",
+    "ko": "손잡이 잡고 선 채 졸기",
+    "en": "she has dozed off standing up, still holding the overhead strap, her head drooping onto a stranger's shoulder",
+    "world": "the stranger has frozen stiffly",
+    "exprs": [
+     "sleepy",
+     "calm",
+     "exhausted"
+    ],
+    "needs": [
+     "strap_rail"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_cable_knot",
+    "kind": "mishap",
+    "ko": "주머니에서 엉킨 이어폰 줄 풀기",
+    "en": "her wired earphones have come out of her pocket in a tight knot — she is picking at it with her fingernails, the plug dangling from the tangle",
+    "exprs": [
+     "mildly_annoyed",
+     "focused",
+     "amused"
+    ],
+    "modern": true,
+    "needs_any": [
+     "k_street",
+     "k_vehicle",
+     "k_work"
+    ],
+    "not_has": [
+     "k_water"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_map_upside",
+    "kind": "breakdown",
+    "ko": "펼친 종이 지도를 거꾸로 돌려 보기",
+    "en": "she has stopped at a street corner with a big paper map unfolded wide in both hands, turning it the other way up and glancing at the street sign above her",
+    "exprs": [
+     "pensive",
+     "mildly_annoyed",
+     "determined"
+    ],
+    "needs": [
+     "sky"
+    ],
+    "needs_any": [
+     "k_street"
+    ],
+    "frames": [
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_photo_prints",
+    "kind": "discovery",
+    "ko": "막 찾아온 인화 사진 넘겨 보기",
+    "en": "she is flipping through a freshly developed envelope of paper photos and has stopped at one, holding it a little closer",
+    "exprs": [
+     "nostalgic",
+     "soft_smile",
+     "curious"
+    ],
+    "modern": true,
+    "needs_any": [
+     "k_street",
+     "k_private"
+    ],
+    "not_has": [
+     "k_water",
+     "k_sauna"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_desk_nod",
+    "kind": "work_moment",
+    "ko": "일하다 책상에 볼 대고 잠들기",
+    "en": "she has nodded off over her work, cheek resting on the desk, pencil still in hand",
+    "world": "a coworker's finger is about to tap her shoulder",
+    "exprs": [
+     "sleepy",
+     "exhausted",
+     "calm"
+    ],
+    "needs": [
+     "k_work"
+    ],
+    "needs_any": [
+     "worktable",
+     "table"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   },
+   {
+    "key": "cm_letter_seal",
+    "kind": "stillness",
+    "ko": "손편지 봉투 봉하기",
+    "en": "she is pressing the flap of a handwritten envelope shut with her thumb, the address written out in her own hand",
+    "exprs": [
+     "gentle",
+     "calm",
+     "wistful"
+    ],
+    "needs": [
+     "table"
+    ],
+    "needs_any": [
+     "k_private",
+     "k_work"
+    ],
+    "frames": [
+     "chest_up",
+     "waist_up",
+     "three_quarter",
+     "full_body",
+     "environmental"
+    ]
+   }
+  ],
+  "props": [
+   {
+    "key": "bubble_wand",
+    "ko": "비눗방울 막대",
+    "en": "a bubble wand with a little bottle of soap",
+    "places": [
+     "@street",
+     "@travel",
+     "@water",
+     "@home"
+    ]
+   },
+   {
+    "key": "instant_photo",
+    "ko": "즉석 사진",
+    "en": "a freshly printed instant photo",
+    "places": [
+     "@home",
+     "@travel",
+     "@street",
+     "@studio",
+     "@night",
+     "@evening",
+     "@animal",
+     "@amusement",
+     "photo_studio",
+     "festival_booth",
+     "glamping_tent",
+     "theme_cafe"
+    ],
+    "modern": true
+   },
+   {
+    "key": "ice_pop",
+    "ko": "아이스바",
+    "en": "an ice pop on a wooden stick",
+    "places": [
+     "@street",
+     "@water",
+     "@sports",
+     "@home",
+     "@travel",
+     "zoo_walk",
+     "@amusement",
+     "waterpark_wave",
+     "waterpark_slide",
+     "ballpark_stands",
+     "campus_lawn"
+    ],
+    "modern": true
+   },
+   {
+    "key": "watermelon",
+    "ko": "수박 한 조각",
+    "en": "a wedge of watermelon",
+    "places": [
+     "@water",
+     "@home",
+     "@travel",
+     "@street"
+    ]
+   },
+   {
+    "key": "yarn_ball",
+    "ko": "털실 뭉치",
+    "en": "a ball of soft yarn",
+    "places": [
+     "@home",
+     "@studio",
+     "@travel"
+    ]
+   },
+   {
+    "key": "kite",
+    "ko": "연",
+    "en": "a paper kite on a string",
+    "places": [
+     "street_park",
+     "travel_coast",
+     "travel_lookout",
+     "campus_lawn",
+     "lavender_field"
+    ]
+   },
+   {
+    "key": "map",
+    "ko": "종이 지도",
+    "en": "a folded paper map",
+    "places": [
+     "@travel",
+     "street_station",
+     "street_market",
+     "travel_airport",
+     "car_kerb",
+     "camper_van",
+     "tram_stop",
+     "bike_riverside",
+     "ferry_terminal",
+     "funicular_car"
+    ]
+   },
+   {
+    "key": "letter",
+    "ko": "편지",
+    "en": "a handwritten letter",
+    "places": [
+     "@home",
+     "street_cafe",
+     "library_reading",
+     "train_sleeper",
+     "travel_lodge",
+     "street_office",
+     "street_diner",
+     "breakfast_corner",
+     "dining_car",
+     "ferry_terminal"
+    ]
+   },
+   {
+    "key": "vinyl",
+    "ko": "레코드판",
+    "en": "a vinyl record",
+    "places": [
+     "home_living",
+     "home_bedroom",
+     "night_jazz",
+     "night_livehouse",
+     "street_shop",
+     "record_shop",
+     "listening_room",
+     "radio_booth"
+    ],
+    "modern": true
+   },
+   {
+    "key": "lunchbox",
+    "ko": "2단 도시락",
+    "en": "a two-tier lunchbox",
+    "places": [
+     "home_kitchen",
+     "home_living",
+     "street_park",
+     "campus_lawn",
+     "park_pond",
+     "breakfast_corner",
+     "lecture_hall"
+    ]
+   },
+   {
+    "key": "picnic_basket",
+    "ko": "소풍 바구니",
+    "en": "a picnic basket",
+    "places": [
+     "street_park",
+     "park_pond",
+     "campus_lawn",
+     "travel_coast",
+     "travel_lookout",
+     "lavender_field",
+     "blossom_lane",
+     "ginkgo_avenue",
+     "orchard_pick",
+     "vineyard_rows",
+     "lighthouse_cliff",
+     "sculpture_park"
+    ]
+   }
+  ],
+  "prop_places": {
+   "embroidery": [
+    "weaving_studio",
+    "doll_hospital"
+   ],
+   "hammer": [
+    "smithy_visit",
+    "wood_shop"
+   ],
+   "pocket_watch": [
+    "clock_repair"
+   ],
+   "magnifier": [
+    "jewel_bench",
+    "clock_repair"
+   ],
+   "eyeglasses": [
+    "jewel_bench",
+    "clock_repair",
+    "doll_hospital",
+    "herb_shop"
+   ],
+   "notebook": [
+    "radio_booth",
+    "perfume_lab",
+    "herb_shop",
+    "clock_repair",
+    "listening_room"
+   ],
+   "cup": [
+    "radio_booth",
+    "herb_shop",
+    "listening_room",
+    "clock_repair"
+   ],
+   "sketchbook": [
+    "jewel_bench",
+    "wood_shop",
+    "glass_workshop"
+   ],
+   "teapot": [
+    "herb_shop"
+   ],
+   "storage_box": [
+    "clock_repair",
+    "herb_shop",
+    "perfume_lab"
+   ],
+   "flower_bucket": [
+    "perfume_lab"
+   ],
+   "loose_flowers": [
+    "perfume_lab",
+    "herb_shop"
+   ],
+   "headphones": [
+    "radio_booth",
+    "listening_room"
+   ],
+   "scent_strip": [
+    "perfume_lab"
+   ],
+   "cloth": [
+    "clock_repair",
+    "glass_workshop"
+   ],
+   "phone": [
+    "clock_repair",
+    "perfume_lab"
+   ],
+   "camera": [
+    "smithy_visit",
+    "glass_workshop"
+   ]
+  },
+  "similar_places": {
+   "cm_lamp_bench": {
+    "places": [
+     "jewel_bench",
+     "clock_repair"
+    ],
+    "why": "작은 등 아래 세밀한 손일 책상 — 보석 세공대 · 시계방"
+   },
+   "cm_glow_furnace": {
+    "places": [
+     "smithy_visit",
+     "glass_workshop"
+    ],
+    "why": "난간 너머 주황빛 가마 — 대장간 · 유리 공방"
+   },
+   "cm_bottle_shelves": {
+    "places": [
+     "perfume_lab",
+     "candle_workshop"
+    ],
+    "why": "작은 병 선반과 은은한 향의 작업실 — 조향실 · 향초 공방"
+   }
+  },
+  "world_props": {
+   "bubble_wand": {
+    "ko": "비눗방울 막대",
+    "worlds": {
+     "fantasy": {
+      "en": "a carved wooden bubble wand"
+     },
+     "steampunk": {
+      "en": "a polished brass bubble wand"
+     },
+     "cyberpunk": {
+      "en": "a slim bubble wand with a tiny light in its handle"
+     },
+     "mecha": {
+      "en": "a white bubble wand"
+     },
+     "solarpunk": {
+      "en": "a bamboo bubble wand"
+     }
+    }
+   },
+   "instant_photo": {
+    "ko": "즉석 사진",
+    "worlds": {
+     "fantasy": {
+      "en": "a small enchanted picture card whose image is still slowly appearing"
+     },
+     "steampunk": {
+      "en": "a freshly developed sepia picture card"
+     },
+     "cyberpunk": {
+      "en": "a freshly printed instant photo with a faint holographic edge"
+     },
+     "mecha": {
+      "en": "a freshly printed instant photo"
+     },
+     "solarpunk": {
+      "en": "a freshly printed instant photo on recycled paper"
+     }
+    }
+   },
+   "ice_pop": {
+    "ko": "아이스바",
+    "worlds": {
+     "fantasy": {
+      "en": "a frost-kissed frozen fruit ice on a wooden stick"
+     },
+     "steampunk": {
+      "en": "a frozen fruit ice on a wooden stick"
+     },
+     "cyberpunk": {
+      "en": "a bright two-colour ice pop on a stick"
+     },
+     "mecha": {
+      "en": "an ice pop on a stick"
+     },
+     "solarpunk": {
+      "en": "a garden-fruit ice pop on a wooden stick"
+     }
+    }
+   },
+   "watermelon": {
+    "ko": "수박 한 조각",
+    "worlds": {
+     "fantasy": {
+      "en": "a wedge of watermelon"
+     },
+     "steampunk": {
+      "en": "a wedge of watermelon"
+     },
+     "cyberpunk": {
+      "en": "a wedge of watermelon"
+     },
+     "mecha": {
+      "en": "a wedge of watermelon"
+     },
+     "solarpunk": {
+      "en": "a wedge of watermelon"
+     }
+    }
+   },
+   "yarn_ball": {
+    "ko": "털실 뭉치",
+    "worlds": {
+     "fantasy": {
+      "en": "a ball of soft faintly shimmering yarn"
+     },
+     "steampunk": {
+      "en": "a ball of soft yarn"
+     },
+     "cyberpunk": {
+      "en": "a ball of soft yarn threaded with fine light-fibre"
+     },
+     "mecha": {
+      "en": "a ball of soft yarn"
+     },
+     "solarpunk": {
+      "en": "a ball of soft plant-dyed yarn"
+     }
+    }
+   },
+   "kite": {
+    "ko": "연",
+    "worlds": {
+     "fantasy": {
+      "en": "a painted silk dragon kite on a string"
+     },
+     "steampunk": {
+      "en": "a paper kite with thin brass ribs on a string"
+     },
+     "cyberpunk": {
+      "en": "a paper kite with a glowing tail on a string"
+     },
+     "mecha": {
+      "en": "a light solar-film kite on a string"
+     },
+     "solarpunk": {
+      "en": "a paper kite on a string"
+     }
+    }
+   },
+   "map": {
+    "ko": "종이 지도",
+    "worlds": {
+     "fantasy": {
+      "en": "a folded parchment map"
+     },
+     "steampunk": {
+      "en": "a folded linen-backed map"
+     },
+     "cyberpunk": {
+      "en": "a folded paper map with softly glowing lines"
+     },
+     "mecha": {
+      "en": "a folded colony map"
+     },
+     "solarpunk": {
+      "en": "a folded paper map"
+     }
+    }
+   },
+   "letter": {
+    "ko": "편지",
+    "worlds": {
+     "fantasy": {
+      "en": "a handwritten parchment letter"
+     },
+     "steampunk": {
+      "en": "a handwritten letter"
+     },
+     "cyberpunk": {
+      "en": "a rare handwritten paper letter"
+     },
+     "mecha": {
+      "en": "a handwritten letter"
+     },
+     "solarpunk": {
+      "en": "a handwritten letter"
+     }
+    }
+   },
+   "vinyl": {
+    "ko": "레코드판",
+    "worlds": {
+     "fantasy": {
+      "en": "a round engraved song disc"
+     },
+     "steampunk": {
+      "en": "a polished shellac gramophone record"
+     },
+     "cyberpunk": {
+      "en": "a vinyl record"
+     },
+     "mecha": {
+      "en": "a vinyl record"
+     },
+     "solarpunk": {
+      "en": "a vinyl record"
+     }
+    }
+   },
+   "lunchbox": {
+    "ko": "2단 도시락",
+    "worlds": {
+     "fantasy": {
+      "en": "a two-tier carved wooden lunchbox"
+     },
+     "steampunk": {
+      "en": "a two-tier enamel lunch tin"
+     },
+     "cyberpunk": {
+      "en": "a two-tier lunchbox"
+     },
+     "mecha": {
+      "en": "a two-tier lunchbox"
+     },
+     "solarpunk": {
+      "en": "a two-tier bamboo lunchbox"
+     }
+    }
+   },
+   "picnic_basket": {
+    "ko": "소풍 바구니",
+    "worlds": {
+     "fantasy": {
+      "en": "a woven willow picnic basket"
+     },
+     "steampunk": {
+      "en": "a wicker picnic basket with polished brass clasps"
+     },
+     "cyberpunk": {
+      "en": "a picnic basket"
+     },
+     "mecha": {
+      "en": "a picnic basket"
+     },
+     "solarpunk": {
+      "en": "a wicker picnic basket"
+     }
+    }
+   }
+  }
  },
  "style": {
   "note": "옷 꾸밈 더하기(2026-12-28 사용자 「일상컷 의상이랑 색상등도 더 늘려줘 … 드레스, 털옷,털모자,목도리,귀마개,장갑 등등」) — 버전2 표 outfit_style.axes.<축>.options 에 열쇠 단위로. warm 은 추운 장면만(아래 winter_wear), modern 은 그 공방 비니(beanie)의 시대 칸을 따라간다",

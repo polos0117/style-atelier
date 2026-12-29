@@ -31,6 +31,10 @@
   - `style` — 버전2 표 `outfit_style.axes.<축>.options` 에 열쇠 단위로 더한다. `modern: true` 는 그 공방 비니의 시대 칸을 따라간다. `style_set` 은 있던 값에 칸만 더하고(민무늬 무게 6 → 10 — 무늬가 늘어도 민무늬가 열에 셋은 넘게), `style_rates` 는 축 칸(`warm_rate`).
   - `winter_wear` — 겨울 옷 갈래 · 옷(`winter: true` 를 단 새 옷 포함), 더운 철 `hot_season`, 추운 철 `cold_season`, 물가 · 목욕 · 사막 자리 `hot_places`, 늘 추운 자리 `cold_places`. 모듈이 겨울 옷은 더운 자리에서 안 뽑고(`choices`), 털모자 · 목도리 · 귀마개 · 장갑(`warm`)은 추운 장면이나 겨울 옷에만, `warm_rate` 몫만큼 먼저 붙인다. 도시 · 신수 계획기는 겨울 옷 컷의 계절을 추운 철에서 먼저 고른다(`winterSeasons`).
   - `colors` — 색 표는 공방 코드에 있어 `ateliers.<공방>.colors.file` 끝에 `casual-colors` 표시 줄로 싼 블록을 붙인다. 손으로 고치지 않는다. 포켓몬은 묶음이 색 갈래라 `by_hue` 로 찾고, 묶음 낱말이 없는 글은 넣지 않는다.
+- 2026-12-29(사용자 「main 올리고 1순위도 진행」) — 직업컷에 되풀이되던 곳을 「구경 · 체험」 장소 열로, 포켓몬 · 삼국 · 원소에만 있던 사건 · 소품을 공통으로. 장소 39 · 사건 20 · 소품 11.
+  - `v2.events` · `v2.props` · `v2.prop_uses` — 열쇠 단위로 더한다. `modern: true` 는 공방 칸 `modern` 의 시대로 바뀐다. `v2.prop_places` 는 그 공방에 있는 소품에 새 장소를 덧붙인다.
+  - `v2.world_props` — 도시 · 신수 `data/world-props.json`(공방 칸 `world_props`). `v2.similar_places` — 공방 칸 `similar` 파일의 `similar_places.groups`.
+  - 공방 칸 `skip` — 이미 제 것이 있는 공방은 그 장소 · 사건 · 소품을 받지 않는다(원소 보석 세공 · 조향실, 포켓몬 사건 · 소품, 삼국 · 원소 비눗방울 같은 여섯).
 - 대조는 `node tests/shared.cjs`(원본 모양 + `--check`). 옮긴 뒤엔 공방마다 일상컷 트리 · 계획기 검사를 돌리고 공방마다 커밋한다.
 
 ## 지금 맞추는 것
